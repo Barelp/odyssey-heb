@@ -239,7 +239,33 @@
       "slug": "book-06",
       "title": "שִׁיר שִׁשִּׁי (ζ – זֵטָא)",
       "intro": "book-06/index.html",
-      "pages": []
+      "pages": [
+        {
+          "num": 1,
+          "title": "הַחֲלוֹם שֶׁשָּׁלְחָה אַתֵנָה לְנַאוּסִיקָאָה",
+          "path": "book-06/page-01.html"
+        },
+        {
+          "num": 2,
+          "title": "הַכְּבִיסָה וּמִשְׂחַק הַכַּדּוּר עַל גְּדַת הַנָּהָר",
+          "path": "book-06/page-02.html"
+        },
+        {
+          "num": 3,
+          "title": "יְקִיצַת אוֹדִיסֵאוּס וּנְאוּם הַתַּחֲנוּנִים",
+          "path": "book-06/page-03.html"
+        },
+        {
+          "num": 4,
+          "title": "הַכְנָסַת הָאוֹרְחִים וְזֹהַר אוֹדִיסֵאוּס",
+          "path": "book-06/page-04.html"
+        },
+        {
+          "num": 5,
+          "title": "עֲצַת נַאוּסִיקָאָה וְהַתְּפִלָּה בְּחֻרְשַׁת אַתֵנָה",
+          "path": "book-06/page-05.html"
+        }
+      ]
     },
     {
       "num": 7,
@@ -523,7 +549,7 @@
     if (!hasPages && !addedIntroOnlyHeader) {
       const grp = document.createElement('div');
       grp.className = 'ody-drawer-group-title';
-      grp.textContent = 'מבואות שירים 6–8 (עמודי הקריאה בקרוב)';
+      grp.textContent = 'מבואות שירים 7–8 (עמודי הקריאה בקרוב)';
       box.appendChild(grp);
       addedIntroOnlyHeader = true;
     }
