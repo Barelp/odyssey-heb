@@ -190,6 +190,34 @@
           "path": "book-04/page-10.html"
         }
       ]
+    },
+    {
+      "num": 5,
+      "slug": "book-05",
+      "title": "שִׁיר חֲמִישִׁי (ε – אֶפְּסִילוֹן)",
+      "intro": "book-05/index.html",
+      "pages": []
+    },
+    {
+      "num": 6,
+      "slug": "book-06",
+      "title": "שִׁיר שִׁשִּׁי (ζ – זֵטָא)",
+      "intro": "book-06/index.html",
+      "pages": []
+    },
+    {
+      "num": 7,
+      "slug": "book-07",
+      "title": "שִׁיר שְׁבִיעִי (η – אֵטָא)",
+      "intro": "book-07/index.html",
+      "pages": []
+    },
+    {
+      "num": 8,
+      "slug": "book-08",
+      "title": "שִׁיר שְׁמִינִי (θ – תֵּטָא)",
+      "intro": "book-08/index.html",
+      "pages": []
     }
   ]
 };
@@ -324,14 +352,16 @@
     bLink.textContent = book.title + ' — מבוא';
     box.appendChild(bLink);
 
-    const pWrap = document.createElement('div');
-    pWrap.className = 'ody-drawer-pages';
-    book.pages.forEach(pg => {
-      const pl = document.createElement('a');
-      pl.href = root + pg.path;
-      pl.textContent = `עמוד ${pg.num}: ${pg.title}`;
-      pWrap.appendChild(pl);
-    });
-    box.appendChild(pWrap);
+    if (book.pages && book.pages.length > 0) {
+      const pWrap = document.createElement('div');
+      pWrap.className = 'ody-drawer-pages';
+      book.pages.forEach(pg => {
+        const pl = document.createElement('a');
+        pl.href = root + pg.path;
+        pl.textContent = `עמוד ${pg.num}: ${pg.title}`;
+        pWrap.appendChild(pl);
+      });
+      box.appendChild(pWrap);
+    }
   });
 })();

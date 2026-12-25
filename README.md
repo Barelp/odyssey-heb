@@ -7,6 +7,7 @@
 - `intro.html` — מבוא כללי
 - `about.html` — אודות המהדורה
 - `book-01/` עד `book-04/` — עמוד המבוא (`index.html`) ועמודי הקריאה (`page-01.html` וכו')
+- `book-05/` עד `book-08/` — עמודי המבוא (`index.html`) לשירים החמישי עד השמיני
 - `data/toc.json` — אינדקס מרכזי של כל השירים והעמודים
 - `assets/js/site-nav.js` — תפריט ניווט צף (תוכן העניינים) עם נתוני תוכן העניינים מוטמעים ישירות בקובץ (מסונכרן עם `data/toc.json` ו־`index.html`)
 - `.nojekyll` — מבטיח הגשה ישירה ב־GitHub Pages ללא עיבוד Jekyll

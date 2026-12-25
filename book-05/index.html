@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>האודיסאה להומרוס — מבוא לשיר החמישי (ε – אפסילון)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;700;900&family=Heebo:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-parchment: #f7f2e7;
+      --bg-card: #fcf9f2;
+      --bg-sidebar: #efe7d6;
+      --ink-primary: #231d18;
+      --ink-secondary: #5a4d41;
+      --accent-terracotta: #8b3a2b;
+      --accent-gold: #b08338;
+      --accent-olive: #4a5d4e;
+      --border-subtle: #d8ccb8;
+      --highlight-bg: #f3e2c2;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Heebo', sans-serif;
+      background-color: var(--bg-parchment);
+      color: var(--ink-primary);
+      line-height: 1.75;
+      background-image: radial-gradient(rgba(176, 131, 56, 0.08) 1px, transparent 0);
+      background-size: 24px 24px;
+    }
+
+    /* סרגל עליון */
+    header.book-header {
+      background: linear-gradient(135deg, #2b211a 0%, #3e2f24 100%);
+      color: #f7f2e7;
+      padding: 1.8rem 2.2rem;
+      border-bottom: 4px solid var(--accent-gold);
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.65rem;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.18);
+    }
+
+    .header-eyebrow {
+      display: inline-block;
+      background-color: rgba(176, 131, 56, 0.16);
+      color: #f4dfb6;
+      border: 1px solid var(--accent-gold);
+      padding: 0.3rem 0.9rem;
+      border-radius: 6px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      letter-spacing: 0.3px;
+    }
+
+    header.book-header h1 {
+      font-family: 'Frank Ruhl Libre', serif;
+      font-size: 2.35rem;
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: 0.5px;
+      color: #f4dfb6;
+    }
+
+    header.book-header p {
+      font-size: 1rem;
+      color: #d6c7b2;
+      max-width: 900px;
+      line-height: 1.5;
+    }
+
+    @media (max-width: 600px) {
+      header.book-header {
+        padding: 1.35rem 1.25rem;
+      }
+      header.book-header h1 {
+        font-size: 1.75rem;
+      }
+      header.book-header p {
+        font-size: 0.92rem;
+      }
+    }
+
+    .greek-meander {
+      height: 10px;
+      background-color: var(--accent-terracotta);
+      background-image: repeating-linear-gradient(
+        90deg,
+        transparent,
+        transparent 10px,
+        rgba(247, 242, 231, 0.35) 10px,
+        rgba(247, 242, 231, 0.35) 12px
+      );
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 2rem auto;
+      padding: 0 1.5rem 4rem;
+    }
+
+    /* תקציר השיר */
+    .song-overview {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-right: 6px solid var(--accent-terracotta);
+      border-radius: 12px;
+      padding: 2rem 2.5rem;
+      margin-bottom: 2.5rem;
+      box-shadow: 0 6px 20px rgba(35, 29, 24, 0.06);
+      display: grid;
+      grid-template-columns: 1.4fr 0.6fr;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    @media (max-width: 850px) {
+      .song-overview {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .song-overview h2 {
+      font-family: 'Frank Ruhl Libre', serif;
+      font-size: 2rem;
+      color: var(--accent-terracotta);
+      margin-bottom: 0.65rem;
+    }
+
+    .song-overview p {
+      font-size: 1.02rem;
+      color: var(--ink-secondary);
+    }
+
+    .stats-box {
+      background: var(--bg-sidebar);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 1.2rem 1.4rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .stat-row {
+      display: flex;
+      justify-content: space-between;
+      border-bottom: 1px dashed var(--border-subtle);
+      padding-bottom: 0.4rem;
+      font-size: 0.92rem;
+      gap: 0.75rem;
+    }
+
+    .stat-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .stat-row strong {
+      color: var(--accent-terracotta);
+      text-align: left;
+    }
+
+    /* כותרות חלקים */
+    .section-heading {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin: 2.5rem 0 1.4rem;
+      border-bottom: 2px solid var(--accent-gold);
+      padding-bottom: 0.5rem;
+    }
+
+    .section-heading .badge {
+      background-color: var(--accent-terracotta);
+      color: #fff;
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 0.25rem 0.75rem;
+      border-radius: 4px;
+    }
+
+    .section-heading h2 {
+      font-family: 'Frank Ruhl Libre', serif;
+      font-size: 1.7rem;
+      color: var(--ink-primary);
+    }
+
+    /* כרטיסי תוכן העניינים לפי עמודים */
+    .toc-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 1.15rem;
+    }
+
+    .toc-card {
+      background: linear-gradient(to left, #fcf9f2, #f8efe0);
+      border: 1px solid var(--border-subtle);
+      border-right: 5px solid var(--accent-terracotta);
+      border-radius: 10px;
+      padding: 1.4rem 1.8rem;
+      box-shadow: 0 4px 12px rgba(35, 29, 24, 0.05);
+      display: grid;
+      grid-template-columns: 150px 1fr 220px;
+      gap: 1.5rem;
+      align-items: center;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .toc-card:hover {
+      transform: translateX(-4px);
+      box-shadow: 0 6px 18px rgba(35, 29, 24, 0.1);
+    }
+
+    @media (max-width: 900px) {
+      .toc-card {
+        grid-template-columns: 1fr;
+        gap: 0.8rem;
+      }
+    }
+
+    .page-num-box {
+      text-align: center;
+      background: var(--accent-terracotta);
+      color: #fff;
+      border: 1px solid var(--accent-terracotta);
+      border-radius: 8px;
+      padding: 0.75rem 0.5rem;
+    }
+
+    .page-num-box .page-label {
+      display: block;
+      font-family: 'Frank Ruhl Libre', serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+    }
+
+    .page-num-box .lines-range {
+      display: block;
+      font-size: 0.8rem;
+      opacity: 0.92;
+      margin-top: 0.15rem;
+    }
+
+    .toc-content h3 {
+      font-family: 'Frank Ruhl Libre', serif;
+      font-size: 1.35rem;
+      color: var(--ink-primary);
+      margin-bottom: 0.35rem;
+    }
+
+    .toc-content p {
+      font-size: 0.94rem;
+      color: var(--ink-secondary);
+      line-height: 1.6;
+    }
+
+    .toc-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      border-right: 1px dashed var(--border-subtle);
+      padding-right: 1rem;
+      font-size: 0.84rem;
+    }
+
+    @media (max-width: 900px) {
+      .toc-meta {
+        border-right: none;
+        border-top: 1px dashed var(--border-subtle);
+        padding-right: 0;
+        padding-top: 0.75rem;
+      }
+    }
+
+    .status-badge {
+      display: inline-block;
+      padding: 0.22rem 0.65rem;
+      border-radius: 4px;
+      font-weight: 700;
+      font-size: 0.78rem;
+      width: fit-content;
+      background-color: #f3e2c2;
+      color: #6b4c1a;
+      border: 1px solid #d5b47a;
+    }
+
+    .location-tag {
+      color: var(--ink-secondary);
+    }
+
+    .location-tag strong {
+      color: var(--accent-terracotta);
+    }
+
+    /* מפתח מושגים מרכזיים בשיר */
+    .themes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.2rem;
+    }
+
+    .theme-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-top: 4px solid var(--accent-gold);
+      border-radius: 8px;
+      padding: 1.3rem 1.5rem;
+    }
+
+    .theme-card h4 {
+      font-family: 'Frank Ruhl Libre', serif;
+      font-size: 1.2rem;
+      color: var(--accent-terracotta);
+      margin-bottom: 0.45rem;
+    }
+
+    .theme-card p {
+      font-size: 0.92rem;
+      color: var(--ink-secondary);
+    }
+
+    /* כפתורי ניווט תחתונים בין שירים */
+    nav.chapter-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-top: 2.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      background-color: #2b211a;
+      color: #f4dfb6;
+      text-decoration: none;
+      padding: 0.85rem 1.5rem;
+      border-radius: 8px;
+      border: 1px solid var(--accent-gold);
+      font-size: 0.96rem;
+      font-weight: 500;
+      transition: background-color 0.2s ease, transform 0.15s ease;
+      box-shadow: 0 4px 12px rgba(35, 29, 24, 0.16);
+    }
+
+    .nav-btn:hover {
+      background-color: #3e2f24;
+      transform: translateY(-2px);
+    }
+
+    .nav-btn small {
+      display: block;
+      font-size: 0.74rem;
+      color: #d6c7b2;
+      font-weight: 400;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="book-header">
+    <span class="header-eyebrow">הָאוֹדִיסֵאָה לְהוֹמֵרוֹס • מָבוֹא לַשִּׁיר הַחֲמִישִׁי (ε – אֶפְּסִילוֹן)</span>
+    <h1>אוֹגִיגְיָה וְהָרַפְסוֹדָה: שִׁחְרוּר אוֹדִיסֵאוּס</h1>
+    <p>הוויתור על האלמות אצל קליפסו, בניית הרפסודה, סערת האימים של פוסידון והעלייה לחוף ארץ הפיאקים</p>
+  </header>
+  <div class="greek-meander"></div>
+
+  <main class="container">
+    <!-- מבוא לשיר -->
+    <section class="song-overview">
+      <div>
+        <h2>מִבְנֵה הַשִּׁיר הַחֲמִישִׁי (ε – אֶפְּסִילוֹן)</h2>
+        <p>
+          לָרִאשׁוֹנָה בָּאֶפּוֹס מוֹפִיעַ אוֹדִיסֵאוּס בְּשָׂר וָדָם! לְאַחַר מוֹעֶצֶת אֵלִים שְׁנִיָּה שׁוֹלֵחַ זֵאוּס אֶת הֶרְמֵס לְשַׁחְרֵר אֶת הַגִּבּוֹר מִכִּלְאוֹ שֶׁל הַנִּימְפָה קָלִיפְּסוֹ. אוֹדִיסֵאוּס מְוַתֵּר עַל אַלְמָוֶת לְמַעַן פֶּנֶלוֹפָּה וְאִיתָקָה, בּוֹנֶה רַפְסוֹדָה בְּמוֹ יָדָיו, וְנֶאֱבָק בִּסְעָרַת אֵימִים שֶׁל פּוֹסֵידוֹן עַד לְעֲלִיָּתוֹ הַדְּרָמָטִית אֶל חוֹף אִי הַפַּיָּאקִים (סְכֶרְיָה).
+        </p>
+      </div>
+      <div class="stats-box">
+        <div class="stat-row"><span>זִירוֹת הִתְרַחֲשׁוּת:</span> <strong>אוֹלִימְפּוּס • אִי קָלִיפְּסוֹ (אוֹגִיגְיָה) • הַיָּם • סְכֶרְיָה</strong></div>
+        <div class="stat-row"><span>דְּמוּיוֹת מֶרְכָּזִיּוֹת:</span> <strong>אוֹדִיסֵאוּס, קָלִיפְּסוֹ, הֶרְמֵס, פּוֹסֵידוֹן, אִינוֹ־לֵוּקוֹתֵאָה</strong></div>
+        <div class="stat-row"><span>הֶקֵּף הַשִּׁיר:</span> <strong>493 שׁוּרוֹת (7 עַמּוּדִים)</strong></div>
+        <div class="stat-row"><span>צִיר מֶרְכָּזִי:</span> <strong>בְּחִירָה בָּאֱנוֹשִׁיּוּת וּמַאֲבָק בַּטֶּבַע</strong></div>
+      </div>
+    </section>
+
+    <!-- רשימת העמודים -->
+    <div class="section-heading">
+      <span class="badge">מַפְתֵּחַ הָעַמּוּדִים</span>
+      <h2>חֲלֻקַּת הַשִּׁיר הַחֲמִישִׁי (ε – אֶפְּסִילוֹן) לְעַמּוּדֵי קְרִיאָה מְאֻיָּרִים</h2>
+    </div>
+
+    <div class="toc-grid">
+      <!-- עמוד 1 -->
+      <article class="toc-card">
+        <div class="page-num-box">
+          <span class="page-label">עַמּוּד 1</span>
+          <span class="lines-range">שׁוּרוֹת 1–84</span>
+        </div>
+        <div class="toc-content">
+          <h3>מוֹעֶצֶת הָאֵלִים הַשְּׁנִיָּה וּמְעוּף הֶרְמֵס לְאוֹגִיגְיָה</h3>
+          <p>זֵאוּס שׁוֹלֵחַ אֶת הֶרְמֵס עַל גַּלֵּי הַיָּם כְּשַׁחַף אֶל מְעָרַת קָלִיפְּסוֹ רֵיחָנִית הָאַרְזִים. אוֹדִיסֵאוּס נִמְצָא עַל הַחוֹף, מִתְיַפֵּחַ וְצוֹפֶה לַיָּם.</p>
+        </div>
+        <div class="toc-meta">
+          <span class="status-badge">בַּתִּכְנוּן</span>
+          <span class="location-tag"><strong>זִירָה:</strong> אוֹלִימְפּוּס ← אוֹגִיגְיָה</span>
+        </div>
+      </article>
+      <!-- עמוד 2 -->
+      <article class="toc-card">
+        <div class="page-num-box">
+          <span class="page-label">עַמּוּד 2</span>
+          <span class="lines-range">שׁוּרוֹת 85–147</span>
+        </div>
+        <div class="toc-content">
+          <h3>צַו זֵאוּס וּמְחָאַת קָלִיפְּסוֹ עַל קִנְאַת הָאֵלִים</h3>
+          <p>הֶרְמֵס מוֹסֵר אֶת צַו זֵאוּס. קָלִיפְּסוֹ מַצְלִיפָה בַּאֲצִילוּת נֶגֶד מוּסָר הָאֵלִים הַכָּפוּל (דְּוּגְמַת אֵאוֹס וְדֵמֵטֵר), אַךְ נִכְנַעַת לַגְּזֵרָה וּמַבְטִיחָה לְסַיֵּעַ.</p>
+        </div>
+        <div class="toc-meta">
+          <span class="status-badge">בַּתִּכְנוּן</span>
+          <span class="location-tag"><strong>זִירָה:</strong> מְעָרַת קָלִיפְּסוֹ</span>
+        </div>
+      </article>
+      <!-- עמוד 3 -->
+      <article class="toc-card">
+        <div class="page-num-box">
+          <span class="page-label">עַמּוּד 3</span>
+          <span class="lines-range">שׁוּרוֹת 148–227</span>
+        </div>
+        <div class="toc-content">
+          <h3>בְּכִי אוֹדִיסֵאוּס וּבְחִירָתוֹ בְּחַיֵּי אֱנוֹשׁ עַל אַלְמָוֶת</h3>
+          <p>אוֹדִיסֵאוּס הַחַשְׁדָן מַשְׁבִּיעַ אֶת קָלִיפְּסוֹ בְּנַהַר הַסְּטִיקְס. הִיא מַצִּיעָה לוֹ חַיֵּי נֶצַח, אַךְ הוּא בּוֹחֵר בִּפְנֵי אִשְׁתּוֹ בַּת־הַתְּמוּתָה וּבַזִּקְנָה בְּאִיתָקָה.</p>
+        </div>
+        <div class="toc-meta">
+          <span class="status-badge">בַּתִּכְנוּן</span>
+          <span class="location-tag"><strong>זִירָה:</strong> חוֹף אוֹגִיגְיָה</span>
+        </div>
+      </article>
+      <!-- עמוד 4 -->
+      <article class="toc-card">
+        <div class="page-num-box">
+          <span class="page-label">עַמּוּד 4</span>
+          <span class="lines-range">שׁוּרוֹת 228–281</span>
+        </div>
+        <div class="toc-content">
+          <h3>בְּנִיַּת הָרַפְסוֹדָה וְהַהַפְלָגָה לְאוֹר הַכּוֹכָבִים</h3>
+          <p>קָלִיפְּסוֹ מְסַפֶּקֶת קַרְדֹּם, מַקְדֵּחַ וַאֲרִיגֵי מִפְרָשׂ. אוֹדִיסֵאוּס כּוֹרֵת עֵצִים, בּוֹנֶה רַפְסוֹדָה בְּאַרְבָּעָה יָמִים, וּמְנַוֵּט בַּיָּם עַל פִּי הַפְּלֵיָאדוֹת וְהַדֻּבָּה.</p>
+        </div>
+        <div class="toc-meta">
+          <span class="status-badge">בַּתִּכְנוּן</span>
+          <span class="location-tag"><strong>זִירָה:</strong> חוֹף אוֹגִיגְיָה ← הַיָּם</span>
+        </div>
+      </article>
+      <!-- עמוד 5 -->
+      <article class="toc-card">
+        <div class="page-num-box">
+          <span class="page-label">עַמּוּד 5</span>
+          <span class="lines-range">שׁוּרוֹת 282–364</span>
+        </div>
+        <div class="toc-content">
+          <h3>סְעָרַת פּוֹסֵידוֹן וְצָעִיף הָאֵלָה אִינוֹ־לֵוּקוֹתֵאָה</h3>
+          <p>בַּיּוֹם הַ־18 רוֹאֶה פּוֹסֵידוֹן אֶת אוֹדִיסֵאוּס וּמְשַׁסֶּה בּוֹ סְעָרַת אֵימִים. הָרַפְסוֹדָה נִשְׁבֶּרֶת; אֵלַת הַיָּם לֵוּקוֹתֵאָה מַעֲנִיקָה לוֹ צָעִיף קָסוּם כְּדֵי לִשְׂחוֹת אֶל הַחוֹף.</p>
+        </div>
+        <div class="toc-meta">
+          <span class="status-badge">בַּתִּכְנוּן</span>
+          <span class="location-tag"><strong>זִירָה:</strong> הַיָּם הַסּוֹעֵר</span>
+        </div>
+      </article>
+      <!-- עמוד 6 -->
+      <article class="toc-card">
+        <div class="page-num-box">
+          <span class="page-label">עַמּוּד 6</span>
+          <span class="lines-range">שׁוּרוֹת 365–450</span>
+        </div>
+        <div class="toc-content">
+          <h3>הַשְּׁחִיָּה בַּגַּלִּים, הַסְּלָעִים וְהַתְּחִנָּה לְאֵל הַנָּהָר</h3>
+          <p>שְׁנֵי יָמִים וּשְׁנֵי לֵילוֹת נֶאֱבָק אוֹדִיסֵאוּס בַּגַּלִּים עָרוֹם וְחָבוּל, נִפְצָע עַל הַשּׁוּנִית וּמִתְפַּלֵּל לְאֵל הַנָּהָר הַמֵּאֵט אֶת זְרִימָתוֹ וּמַצִּיל אוֹתוֹ.</p>
+        </div>
+        <div class="toc-meta">
+          <span class="status-badge">בַּתִּכְנוּן</span>
+          <span class="location-tag"><strong>זִירָה:</strong> חוֹף סְכֶרְיָה</span>
+        </div>
+      </article>
+      <!-- עמוד 7 -->
+      <article class="toc-card">
+        <div class="page-num-box">
+          <span class="page-label">עַמּוּד 7</span>
+          <span class="lines-range">שׁוּרוֹת 451–493</span>
+        </div>
+        <div class="toc-content">
+          <h3>הַזַּיִת הַכָּפוּל וְשֵׁנַת הַיְּשׁוּעָה תַּחַת עֲרֵמַת הֶעָלִים</h3>
+          <p>אוֹדִיסֵאוּס מַשְׁלִיךְ אֶת הַצָּעִיף לַיָּם, כּוֹרֵעַ וּמְנַשֵּׁק אֶת הָאֲדָמָה. הוּא מִתְכַּסֶּה בְּעָלִים תַּחַת שְׁנֵי עֲצֵי זַיִת מִשְׁתַּלְּבִים, וְאַתֵנָה מַרְדִּימָה אוֹתוֹ בְּשֵׁנָה מְתוּקָה.</p>
+        </div>
+        <div class="toc-meta">
+          <span class="status-badge">בַּתִּכְנוּן</span>
+          <span class="location-tag"><strong>זִירָה:</strong> חֹרֶשׁ, אִי סְכֶרְיָה</span>
+        </div>
+      </article>
+    </div>
+
+    <!-- מפתח נושאים מרכזיים בשיר -->
+    <div class="section-heading">
+      <span class="badge">צִירֵי הָעֹמֶק</span>
+      <h2>מוֹטִיבִים מֶרְכָּזִיִּים לְמַעֲקָב בְּמַהֲלַךְ הַשִּׁיר הַחֲמִישִׁי (ε – אֶפְּסִילוֹן)</h2>
+    </div>
+
+    <div class="themes-grid">
+      <div class="theme-card">
+        <h4>1. וִתּוּר עַל אַלְמָוֶת לְמַעַן הַבַּיִת</h4>
+        <p>כַּאֲשֶׁר אוֹדִיסֵאוּס מַעֲדִיף אֶת פֶּנֶלוֹפָּה הַמְּזַקֶּנֶת עַל פְּנֵי קָלִיפְּסוֹ הָאֵלָה, הוּא מַגְדִּיר אֶת גְּבוּרַת הָאֱנוֹשׁ בַּהֶוְוָיָה הַחֲמִירִית.</p>
+      </div>
+      <div class="theme-card">
+        <h4>2. אוֹדִיסֵאוּס כְּיּוֹצֵר וְאֻמָּן</h4>
+        <p>הַמַּעֲקָב הַמְּפֹרָט אַחַר בְּנִיַּת הָרַפְסוֹדָה מֵאִיר אֶת תְּבוּנַת כַּפָּיו שֶׁל אוֹדִיסֵאוּס וְאֶת חֲשִׁיבוּת הַמְּלָאכָה הַטֶּכְנִית.</p>
+      </div>
+      <div class="theme-card">
+        <h4>3. סִמְלִיּוּת הַלֵּידָה מֵחָדָשׁ</h4>
+        <p>טְבִיעָתוֹ עָרוֹם מִכָּל כְּסוּת וְשֵׁינָתוֹ בְּשִׂיחֵי הָעָלִים כְּנִצּוֹץ אֵשׁ בָּאֵפֶר מְסַמְּלִים אֶת מָחוֹק זֶהוּתוֹ וּתְחִלַּת שִׁיבָתוֹ.</p>
+      </div>
+      <div class="theme-card">
+        <h4>4. רַחֲמֵי אֵלִים זֻטָּרִים מוּל פּוֹסֵידוֹן</h4>
+        <p>הָאֵלָה לֵוּקוֹתֵאָה וְאֵל הַנָּהָר מַדְגִּימִים כִּי לְצַד כֹּחַ הָאוֹלִימְפּוּס הַפְּרָאִי פּוֹעֲלוֹת בַּטֶּבַע גַּם יְשׁוּיוֹת חוֹמְלוֹת.</p>
+      </div>
+    </div>
+
+    <!-- ניווט תחתון בין שירים -->
+    <nav class="chapter-nav" aria-label="ניווט בין שירים">
+      <a class="nav-btn" href="../book-04/index.html">
+        <span>→</span>
+        <span>
+          <small>חזרה אל</small>
+          מבוא שיר רביעי (δ)
+        </span>
+      </a>
+      <a class="nav-btn" href="../book-06/index.html">
+        <span>
+          <small>המשך אל</small>
+          מבוא שיר שישי (ζ)
+        </span>
+        <span>←</span>
+      </a>
+    </nav>
+  </main>
+
+  <script src="../assets/js/site-nav.js" data-root="../"></script>
+</body>
+</html>
