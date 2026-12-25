@@ -8,7 +8,7 @@
 - `about.html` — אודות המהדורה
 - `book-01/` עד `book-04/` — עמוד המבוא (`index.html`) ועמודי הקריאה (`page-01.html` וכו')
 - `data/toc.json` — אינדקס מרכזי של כל השירים והעמודים
-- `assets/js/site-nav.js` — תפריט ניווט צף (תוכן העניינים) הקורא מ־`data/toc.json`
+- `assets/js/site-nav.js` — תפריט ניווט צף (תוכן העניינים) עם נתוני תוכן העניינים מוטמעים ישירות בקובץ (מסונכרן עם `data/toc.json` ו־`index.html`)
 - `.nojekyll` — מבטיח הגשה ישירה ב־GitHub Pages ללא עיבוד Jekyll
 
 ## פריסה ב־GitHub Pages
