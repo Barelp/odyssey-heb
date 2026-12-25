@@ -303,6 +303,44 @@
       }
     }
 
+    /* הדמויות המרכזיות */
+    .characters-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.1rem;
+      margin-bottom: 2rem;
+    }
+
+    .character-card {
+      background: var(--bg-sidebar);
+      border: 1px solid var(--border-subtle);
+      border-right: 4px solid var(--accent-olive);
+      border-radius: 8px;
+      padding: 1.1rem 1.25rem;
+    }
+
+    .character-role {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--accent-olive);
+      display: block;
+      margin-bottom: 0.2rem;
+    }
+
+    .character-card h3 {
+      font-family: 'Frank Ruhl Libre', serif;
+      font-size: 1.24rem;
+      color: var(--ink-primary);
+      margin-bottom: 0.35rem;
+    }
+
+    .character-card p {
+      font-size: 0.93rem;
+      color: var(--ink-secondary);
+      line-height: 1.65;
+      margin-bottom: 0;
+    }
+
     /* מפתח מושגים מרכזיים בשיר הראשון */
     .themes-grid {
       display: grid;
@@ -510,6 +548,33 @@
 <div class="toc-desc">טֵלֵמָאכוֹס מוֹדִיעַ לַמְּחַזְּרִים הַמֻּפְתָּעִים עַל כִּנּוּס הָאֲסֵפָה מָחָר. מַנְהִיגֵי הַמְּחַזְּרִים, אַנְטִינוֹאוֹס וְאֵוּרִימָכוֹס, מְנַסִּים לְהַקְנִיטוֹ וּלְגַלּוֹת מִי הָיָה הָאוֹרֵחַ הַמִּסְתּוֹרִי. בַּלַּיְלָה מְלַוָּה אוֹתוֹ הָאֹמֶנֶת אֶוּרִיקְלֵיאָה לְמִטָּתוֹ וְהוּא מְהַרְהֵר בְּמַסָּעוֹ.</div>
 </a>
 </nav>
+<!-- הדמויות המרכזיות -->
+<div class="section-heading">
+<span class="badge">דְּמוּיוֹת</span>
+<h2>הַדְּמוּיוֹת הַמֶּרְכָּזִיּוֹת</h2>
+</div>
+<section aria-label="הדמויות המרכזיות" class="characters-grid">
+<article class="character-card">
+<span class="character-role">האלה המדריכה</span>
+<h3>אַתֵנָה (בִּדְמוּת מֶנְטֵס)</h3>
+<p>יוזמת את שחרורו של אודיסאוס במועצת האלים שבאולימפוס, ולאחר מכן יורדת אל איתקה בדמות מנטס מלך הטפים כדי להפיח בטלמאכוס אומץ ולהתוות בפניו תכנית פעולה.</p>
+</article>
+<article class="character-card">
+<span class="character-role">בנו של אודיסאוס</span>
+<h3>טֵלֵמָאכוֹס</h3>
+<p>פותח את השיר כנער מיוסר וחסר אונים מול פלישת המחזרים, אך בהשראת אתנה מפגין הכנסת אורחים מופתית (קסניה), נוטל פיקוד על הבית ומכריז על כינוס אספת העם.</p>
+</article>
+<article class="character-card">
+<span class="character-role">אשת אודיסאוס</span>
+<h3>פֶּנֶלוֹפָּה</h3>
+<p>יורדת מחדרה שטופת דמעות למשמע שירת פמיוס על שיבת היוונים מטרויה, ומגלמת את הנאמנות והגעגוע המתמשכים אל בעלה הנעדר בעיצומה של המהומה בארמון.</p>
+</article>
+<article class="character-card">
+<span class="character-role">מלך האלים</span>
+<h3>זֶאוּס</h3>
+<p>פותח את מועצת האלים בהרהור מוסרי על גורל אייגיסתוס ואחריות בני האדם למעשיהם, ומאשר את שליחת הרמס אל קליפסו לשחרורו של אודיסאוס.</p>
+</article>
+</section>
 <!-- מפתח נושאים מרכזיים בשיר הראשון -->
 <div class="section-heading">
 <span class="badge">צִירֵי הָעֹמֶק</span>

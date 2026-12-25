@@ -301,6 +301,44 @@
       line-height: 1.5;
     }
 
+    /* הדמויות המרכזיות */
+    .characters-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .character-card {
+      background: var(--parchment-deep);
+      border: 1px solid var(--border);
+      border-right: 4px solid var(--olive);
+      border-radius: 10px;
+      padding: 18px 20px;
+    }
+
+    .character-role {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--olive);
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .character-card h3 {
+      margin: 0 0 6px;
+      font-family: 'Frank Ruhl Libre', serif;
+      font-size: 1.24rem;
+      color: var(--espresso);
+    }
+
+    .character-card p {
+      margin: 0;
+      font-size: 0.93rem;
+      color: var(--ink-soft);
+      line-height: 1.65;
+    }
+
 
 .lightbox {
       display: none;
@@ -495,6 +533,29 @@
 <div class="toc-desc">הַקְרָבַת פָּרָה בַּת־שָׁנָה שֶׁקַּרְנֶיהָ צֻפּוּ בְּזָהָב, רְחִיצַת טֵלֵמָאכוֹס בִּידֵי פּוֹלִיקַסְטָה, וְהַמַּסָּע בַּמֶּרְכָּבָה דֶּרֶךְ פֶרַאי לְעֵבֶר סְפַּרְטָה.</div>
 </a>
 </nav>
+<h2 class="section-heading">הַדְּמוּיוֹת הַמֶּרְכָּזִיּוֹת</h2>
+<section aria-label="הדמויות המרכזיות" class="characters-grid">
+<article class="character-card">
+<span class="character-role">מלך פילוס הזקן</span>
+<h3>נֶסְטוֹר</h3>
+<p>זקן הגיבורים היוונים ששבו מטרויה ומופת של יראת שמים והכנסת אורחים. פורש בפני טלמאכוס את סיפורי השיבה של האכאים, את רצח אגממנון ואת נקמת אורסטס, ומקריב לאתנה פרה מצופת־קרניים.</p>
+</article>
+<article class="character-card">
+<span class="character-role">האורח המבקש את אביו</span>
+<h3>טֵלֵמָאכוֹס</h3>
+<p>נוחת לראשונה מחוץ לאיתקה כנער ביישן המהסס לדבר בפני זקנים, אך בעידוד אתנה נושא את שאלתו בביטחון ויוצא בסיום השיר כאורח מכובד במרכבה אל ספרטה.</p>
+</article>
+<article class="character-card">
+<span class="character-role">האלה המדריכה</span>
+<h3>אַתֵנָה (בִּדְמוּת מֶנְטוֹר)</h3>
+<p>מלווה את טלמאכוס אל חוף הזבח של פוסיידון, נוסכת בו אומץ ומנווטת את שיחתו עם נסטור; בסיום האירוח מתגלה בנס כשהיא פורחת מעל הארמון כנשר־ים.</p>
+</article>
+<article class="character-card">
+<span class="character-role">בנו הצעיר של נסטור</span>
+<h3>פֵּיסִיסְטְרָטוֹס</h3>
+<p>מקדם ראשון את פני האורחים בחוף ומעניק להם את גביע הנסך בדרך ארץ מופתית; הופך לבן־לווייתו הקרוב של טלמאכוס ונוהג לצדו במרכבה דרך פראי אל ארמון מנלאוס.</p>
+</article>
+</section>
 <h2 class="section-heading">דְּגָשִׁים וּמוֹטִיבִים מֶרְכָּזִיִּים</h2>
 <section aria-label="דגשים מרכזיים" class="themes-grid">
 <article class="theme-card">

@@ -297,6 +297,44 @@
       }
     }
 
+    /* הדמויות המרכזיות */
+    .characters-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.1rem;
+      margin-bottom: 2rem;
+    }
+
+    .character-card {
+      background: var(--bg-sidebar);
+      border: 1px solid var(--border-subtle);
+      border-right: 4px solid var(--accent-olive);
+      border-radius: 8px;
+      padding: 1.1rem 1.25rem;
+    }
+
+    .character-role {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--accent-olive);
+      display: block;
+      margin-bottom: 0.2rem;
+    }
+
+    .character-card h3 {
+      font-family: 'Frank Ruhl Libre', serif;
+      font-size: 1.24rem;
+      color: var(--ink-primary);
+      margin-bottom: 0.35rem;
+    }
+
+    .character-card p {
+      font-size: 0.93rem;
+      color: var(--ink-secondary);
+      line-height: 1.65;
+      margin-bottom: 0;
+    }
+
     /* מפתח מושגים מרכזיים בשיר */
     .themes-grid {
       display: grid;
@@ -495,6 +533,33 @@
 <div class="toc-desc">אַתֵנָה שׁוֹאֶלֶת סְפִינָה מִנּוֹאֶמוֹן, מַרְדִּימָה אֶת הַמְּחַזְּרִים וּמְגַיֶּסֶת עֶשְׂרִים חוֹתְרִים. הַסְּפִינָה מַפְלִיגָה אֶל תּוֹךְ הַלַּיְלָה תַּחַת רוּחַ מַעֲרָבִית טוֹבָה וְנֵסֶךְ יַיִן לָאֵלִים.</div>
 </a>
 </nav>
+<!-- הדמויות המרכזיות -->
+<div class="section-heading">
+<span class="badge">דְּמוּיוֹת</span>
+<h2>הַדְּמוּיוֹת הַמֶּרְכָּזִיּוֹת</h2>
+</div>
+<section aria-label="הדמויות המרכזיות" class="characters-grid">
+<article class="character-card">
+<span class="character-role">יורש העצר של איתקה</span>
+<h3>טֵלֵמָאכוֹס</h3>
+<p>עובר מן ההחלטה אל המעשה: מכנס את אספת העם הראשונה מזה עשרים שנה, מתעמת בפומבי עם המחזרים, ומארגן בחשאי את הפלגת הלילה אל פילוס וספרטה.</p>
+</article>
+<article class="character-card">
+<span class="character-role">מנהיג המחזרים</span>
+<h3>אַנְטִינוֹאוֹס</h3>
+<p>החצוף והתוקפני שבין המחזרים. מנסה להטיל את האשמה על עורמת פנלופה ותכריך לארטס, ודורש מטלמאכוס לגרש את אמו מן הארמון ולכפות עליה נישואין מחדש.</p>
+</article>
+<article class="character-card">
+<span class="character-role">האלה המלווה</span>
+<h3>אַתֵנָה (בִּדְמוּת מֶנְטוֹר)</h3>
+<p>נגלית לטלמאכוס על שפת הים בדמות מנטור — ידידו הוותיק של אודיסאוס — משיגה עבורו ספינה וצוות חותרים, מרדימה את המחזרים ומלווה את ההפלגה.</p>
+</article>
+<article class="character-card">
+<span class="character-role">האומנת הנאמנה</span>
+<h3>אֶוּרִיקְלֵיאָה</h3>
+<p>שומרת האוצר והמחסן של בית אודיסאוס. למרות חששה הכבד לגורלו של טלמאכוס, היא מכינה לו צידה לדרך ונשבעת לשמור על צאתו בסוד מפני פנלופה.</p>
+</article>
+</section>
 <!-- מפתח נושאים מרכזיים בשיר -->
 <div class="section-heading">
 <span class="badge">צִירֵי הָעֹמֶק</span>

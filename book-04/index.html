@@ -294,6 +294,44 @@
       line-height: 1.5;
     }
 
+    /* הדמויות המרכזיות */
+    .characters-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .character-card {
+      background: var(--parchment-deep);
+      border: 1px solid var(--border);
+      border-right: 4px solid var(--olive);
+      border-radius: 10px;
+      padding: 18px 20px;
+    }
+
+    .character-role {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--olive);
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .character-card h3 {
+      margin: 0 0 6px;
+      font-family: 'Frank Ruhl Libre', serif;
+      font-size: 1.24rem;
+      color: var(--espresso);
+    }
+
+    .character-card p {
+      margin: 0;
+      font-size: 0.93rem;
+      color: var(--ink-soft);
+      line-height: 1.65;
+    }
+
 
 .footer-note {
       text-align: center;
@@ -474,6 +512,29 @@
 <div class="toc-desc">אתנה שולחת את דמות איפתימה לנחם את פנלופה, בעוד המחזרים אורבים באסטריס.</div>
 </a>
 </nav>
+<h2 class="section-heading">הַדְּמוּיוֹת הַמֶּרְכָּזִיּוֹת</h2>
+<section aria-label="הדמויות המרכזיות" class="characters-grid">
+<article class="character-card">
+<span class="character-role">מלך ספרטה</span>
+<h3>מֶנֶלָאוֹס</h3>
+<p>מארח את טלמאכוס ופיסיסטרטוס בפאר מלכותי בעיצומה של חתונה כפולה, מספר על סוס העץ ועל נדודיו במצרים, ומוסר מפי פרוטאוס את הבשורה כי אודיסאוס עודנו חי אצל קליפסו.</p>
+</article>
+<article class="character-card">
+<span class="character-role">מלכת ספרטה</span>
+<h3>הֶלֶנָה</h3>
+<p>מזהה מיד את דמיונו של טלמאכוס לאביו, מוהלת ביין את סם הנפנתס המפיג צער ומעלה את זכר חדירתו של אודיסאוס לטרויה כקבצן — דמות חידתית שזכרה נע בין גבורה לאשמה.</p>
+</article>
+<article class="character-card">
+<span class="character-role">זקן הים הנביא</span>
+<h3>פְּרוֹטֵאוֹס</h3>
+<p>אל־ים יודע־כל המשנה את צורתו לאריה, לנחש, למים ולאש כדי לחמוק משוביו; רק לאחר שמנלאוס אוחז בו ללא הרף הוא מגלה את גורל איאס, אגממנון ואודיסאוס.</p>
+</article>
+<article class="character-card">
+<span class="character-role">המלכה המיוסרת באיתקה</span>
+<h3>פֶּנֶלוֹפָּה</h3>
+<p>מגלה מפי הכרוז מדון על צאת בנה בחשאי ועל מארב המחזרים באסטריס; נשברת בקינה ובתפילה אל אתנה, וזוכה לנחמה בחלום בדמות אחותה איפתימה.</p>
+</article>
+</section>
 <h2 class="section-heading">צִירִים וְנוֹשְׂאִים מֶרְכָּזִיִּים</h2>
 <section aria-label="נושאים מרכזיים" class="themes-grid">
 <article class="theme-card">
