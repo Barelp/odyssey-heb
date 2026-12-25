@@ -268,38 +268,8 @@
     color: var(--ink-soft);
   }
 
-  .chapter-nav {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 14px;
-    margin-top: 32px;
-    padding-top: 20px;
-    border-top: 1px solid var(--border);
-    flex-wrap: wrap;
-  }
 
-  .nav-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    background: var(--ink);
-    color: #fffdf9;
-    text-decoration: none;
-    padding: 12px 22px;
-    border-radius: 10px;
-    font-family: 'Heebo', sans-serif;
-    font-size: 0.95rem;
-    font-weight: 600;
-    transition: background-color 0.2s ease, transform 0.15s ease;
-  }
-
-  .nav-btn:hover {
-    background: var(--terracotta-bar);
-    transform: translateY(-1px);
-  }
-
-  .footer-note {
+.footer-note {
     text-align: center;
     margin-top: 26px;
     font-size: 0.82rem;
@@ -314,7 +284,58 @@
     .banner-title { font-size: 1.55rem; }
     .page-title { font-size: 1.6rem; }
   }
-</style>
+
+    /* כפתורי ניווט תחתונים */
+    .chapter-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      margin: 2.5rem 0 0.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid #d8ccb8;
+    }
+
+    .chapter-nav .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 58px;
+      height: 48px;
+      padding: 0;
+      background-color: #2b211a;
+      color: #f4dfb6;
+      text-decoration: none;
+      border-radius: 10px;
+      border: 1.5px solid #b08338;
+      box-shadow: 0 4px 12px rgba(35, 29, 24, 0.16);
+      transition: background-color 0.2s ease, color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+    }
+
+    .chapter-nav .nav-btn:hover {
+      background-color: #8b3a2b;
+      color: #fcf9f2;
+      border-color: #b08338;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(139, 58, 43, 0.28);
+    }
+
+    .chapter-nav .nav-btn:focus-visible {
+      outline: 2px solid #b08338;
+      outline-offset: 3px;
+    }
+
+    .chapter-nav .nav-btn svg {
+      width: 22px;
+      height: 22px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2.2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      display: block;
+    }
+  </style>
 </head>
 <body>
 <header class="top-banner">
@@ -884,10 +905,14 @@
 </article>
 </aside>
 </div>
-<nav aria-label="ניווט בין פרקים" class="chapter-nav">
-<a class="nav-btn" href="page-04.html" rel="noopener">הַפֶּרֶק הַקּוֹדֵם (עַמּוּד 4) ←</a>
-<a class="nav-btn" href="page-06.html" rel="noopener">→ הַפֶּרֶק הַבָּא (עַמּוּד 6)</a>
-</nav>
+    <nav class="chapter-nav" aria-label="ניווט בין עמודים">
+      <a class="nav-btn" href="page-04.html" aria-label="חזרה אל עמוד 4" title="חזרה אל עמוד 4">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <a class="nav-btn" href="page-06.html" aria-label="המשך אל עמוד 6" title="המשך אל עמוד 6">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+      </a>
+    </nav>
 <p class="footer-note">תַּרְגּוּם יָשִׁיר מִן הַמָּקוֹר הַיְּוָנִי הָעַתִּיק עִם שְׁמִירָה עַל מִסְפּוּר הַשּׁוּרוֹת הַמְּקוֹרִי · מַהֲדוּרָה מְבֹאֶרֶת בְּעִבְרִית</p>
 </main>
 <script>

@@ -294,38 +294,8 @@
       line-height: 1.5;
     }
 
-    .chapter-nav {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 14px;
-      margin-top: 28px;
-      padding-top: 20px;
-      border-top: 1px solid var(--border);
-      flex-wrap: wrap;
-    }
 
-    .nav-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: var(--ink);
-      color: #fffdf9;
-      text-decoration: none;
-      padding: 12px 22px;
-      border-radius: 10px;
-      font-family: 'Heebo', sans-serif;
-      font-size: 0.95rem;
-      font-weight: 600;
-      transition: background-color 0.2s ease, transform 0.15s ease;
-    }
-
-    .nav-btn:hover {
-      background: var(--terracotta);
-      transform: translateY(-1px);
-    }
-
-    .footer-note {
+.footer-note {
       text-align: center;
       margin-top: 26px;
       font-size: 0.82rem;
@@ -359,6 +329,57 @@
       .themes-grid { grid-template-columns: 1fr; }
       .toc-grid { grid-template-columns: 1fr; }
       .banner-title { font-size: 1.75rem; }
+    }
+
+    /* כפתורי ניווט תחתונים */
+    .chapter-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      margin: 2.5rem 0 0.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid #d8ccb8;
+    }
+
+    .chapter-nav .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 58px;
+      height: 48px;
+      padding: 0;
+      background-color: #2b211a;
+      color: #f4dfb6;
+      text-decoration: none;
+      border-radius: 10px;
+      border: 1.5px solid #b08338;
+      box-shadow: 0 4px 12px rgba(35, 29, 24, 0.16);
+      transition: background-color 0.2s ease, color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+    }
+
+    .chapter-nav .nav-btn:hover {
+      background-color: #8b3a2b;
+      color: #fcf9f2;
+      border-color: #b08338;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(139, 58, 43, 0.28);
+    }
+
+    .chapter-nav .nav-btn:focus-visible {
+      outline: 2px solid #b08338;
+      outline-offset: 3px;
+    }
+
+    .chapter-nav .nav-btn svg {
+      width: 22px;
+      height: 22px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2.2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      display: block;
     }
   </style>
 </head>
@@ -468,10 +489,14 @@
 <div class="toc-desc">אתנה שולחת את דמות איפתימה לנחם את פנלופה, בעוד המחזרים אורבים באסטריס.</div>
 </a>
 </nav>
-<div aria-label="ניווט בין שירים" class="chapter-nav">
-<a class="nav-btn" href="../book-03/index.html" rel="noopener">מְבוֹא שִׁיר שְׁלִישִׁי (γ) ←</a>
-<a class="nav-btn" href="page-01.html" rel="noopener">→ הַתְחֵל בְּעַמּוּד 1</a>
-</div>
+    <nav class="chapter-nav" aria-label="ניווט בין עמודים">
+      <a class="nav-btn" href="../book-03/page-07.html" aria-label="חזרה אל שיר שלישי — עמוד 7" title="חזרה אל שיר שלישי — עמוד 7">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <a class="nav-btn" href="page-01.html" aria-label="המשך אל שיר רביעי — עמוד 1" title="המשך אל שיר רביעי — עמוד 1">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+      </a>
+    </nav>
 <p class="footer-note">הָאוֹדִיסֵאָה לְהוֹמֵרוֹס — סֵפֶר מְאֻיָּר וּמְבֹאָר · תַּרְגּוּם יָשִׁיר מִן הַמָּקוֹר הַיְּוָנִי הָעַתִּיק</p>
 </main>
 <div aria-hidden="true" class="lightbox" id="lightbox">
