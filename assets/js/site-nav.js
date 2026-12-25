@@ -311,6 +311,37 @@
     }
     .ody-drawer-pages { padding-right: 0.75rem; margin-top: 0.2rem; }
     .ody-drawer-pages a { font-size: 0.85rem; color: #5a4d41; }
+    .ody-drawer-group-title {
+      margin: 1rem 0 0.4rem;
+      padding-top: 0.65rem;
+      border-top: 1px dashed #d8ccb8;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #8b3a2b;
+      letter-spacing: 0.2px;
+    }
+    .ody-drawer-quick-intros {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.35rem;
+      margin: 0.5rem 0 0.25rem;
+    }
+    .ody-drawer-quick-intros a {
+      background: #efe7d6;
+      border: 1px solid #d8ccb8;
+      border-right: 3px solid #8b3a2b;
+      font-family: 'Frank Ruhl Libre', serif;
+      font-size: 0.86rem;
+      font-weight: 700;
+      padding: 0.35rem 0.5rem;
+      text-align: center;
+    }
+    .ody-drawer a.ody-active {
+      background: #f3e2c2;
+      color: #8b3a2b;
+      font-weight: 700;
+      border-right: 3px solid #8b3a2b;
+    }
   `;
   document.head.appendChild(style);
 
@@ -332,6 +363,8 @@
     <a href="${root}index.html"><strong>שער הספר (דף הבית)</strong></a>
     <a href="${root}intro.html">מבוא כללי לאודיסאה</a>
     <a href="${root}about.html">אודות המהדורה והתרגום</a>
+    <div class="ody-drawer-group-title">מבואות שירים 5–8</div>
+    <div class="ody-drawer-quick-intros" id="odyQuickIntros"></div>
     <div class="ody-drawer-section" id="odyTocContainer"></div>
   `;
 
@@ -344,21 +377,52 @@
   backdrop.addEventListener('click', close);
   drawer.querySelector('.ody-drawer-close').addEventListener('click', close);
 
+  const currentPath = window.location.pathname.replace(/\/$/, '/index.html');
+  const markActive = (link, relPath) => {
+    if (currentPath.endsWith('/' + relPath)) {
+      link.classList.add('ody-active');
+      link.setAttribute('aria-current', 'page');
+    }
+  };
+
+  const quickIntros = drawer.querySelector('#odyQuickIntros');
   const box = drawer.querySelector('#odyTocContainer');
+  let addedIntroOnlyHeader = false;
+
   tocData.books.forEach(book => {
+    const hasPages = book.pages && book.pages.length > 0;
+
+    if (!hasPages) {
+      const qLink = document.createElement('a');
+      qLink.href = root + book.intro;
+      qLink.textContent = book.title.split('(')[0].trim() + ' — מבוא';
+      markActive(qLink, book.intro);
+      quickIntros.appendChild(qLink);
+
+      if (!addedIntroOnlyHeader) {
+        const grp = document.createElement('div');
+        grp.className = 'ody-drawer-group-title';
+        grp.textContent = 'מבואות שירים 5–8 (עמודי הקריאה בקרוב)';
+        box.appendChild(grp);
+        addedIntroOnlyHeader = true;
+      }
+    }
+
     const bLink = document.createElement('a');
     bLink.className = 'ody-drawer-book';
     bLink.href = root + book.intro;
     bLink.textContent = book.title + ' — מבוא';
+    markActive(bLink, book.intro);
     box.appendChild(bLink);
 
-    if (book.pages && book.pages.length > 0) {
+    if (hasPages) {
       const pWrap = document.createElement('div');
       pWrap.className = 'ody-drawer-pages';
       book.pages.forEach(pg => {
         const pl = document.createElement('a');
         pl.href = root + pg.path;
         pl.textContent = `עמוד ${pg.num}: ${pg.title}`;
+        markActive(pl, pg.path);
         pWrap.appendChild(pl);
       });
       box.appendChild(pWrap);
