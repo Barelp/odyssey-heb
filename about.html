@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>האודיסאה להומרוס — על המהדורה המבוארת</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;700;900&family=Heebo:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-parchment: #f7f2e7;
+      --bg-card: #fcf9f2;
+      --bg-sidebar: #efe7d6;
+      --ink-primary: #231d18;
+      --ink-secondary: #5a4d41;
+      --accent-terracotta: #8b3a2b;
+      --accent-gold: #b08338;
+      --accent-olive: #4a5d4e;
+      --border-subtle: #d8ccb8;
+      --highlight-bg: #f3e2c2;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Heebo', sans-serif;
+      background-color: var(--bg-parchment);
+      color: var(--ink-primary);
+      line-height: 1.75;
+      background-image: radial-gradient(rgba(176, 131, 56, 0.08) 1px, transparent 0);
+      background-size: 24px 24px;
+    }
+
+    header.book-header {
+      background: linear-gradient(135deg, #2b211a 0%, #3e2f24 100%);
+      color: #f7f2e7;
+      padding: 1.5rem 2rem;
+      border-bottom: 4px solid var(--accent-gold);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.18);
+    }
+
+    .book-title-group h1 {
+      font-family: 'Frank Ruhl Libre', serif;
+      font-size: 1.75rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      color: #f4dfb6;
+    }
+
+    .book-title-group p {
+      font-size: 0.92rem;
+      color: #d6c7b2;
+    }
+
+    .greek-meander {
+      height: 10px;
+      background-color: var(--accent-terracotta);
+      background-image: repeating-linear-gradient(
+        90deg,
+        transparent,
+        transparent 10px,
+        rgba(247, 242, 231, 0.35) 10px,
+        rgba(247, 242, 231, 0.35) 12px
+      );
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 2rem auto;
+      padding: 0 1.5rem 4rem;
+    }
+
+    /* תיבת פתיחה והקדשה */
+    .song-overview {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-right: 6px solid var(--accent-terracotta);
+      border-radius: 12px;
+      padding: 2rem 2.5rem;
+      margin-bottom: 2.5rem;
+      box-shadow: 0 6px 20px rgba(35, 29, 24, 0.06);
+    }
+
+    .song-overview h2 {
+      font-family: 'Frank Ruhl Libre', serif;
+      font-size: 2rem;
+      color: var(--accent-terracotta);
+      margin-bottom: 0.75rem;
+    }
+
+    .song-overview p {
+      font-size: 1.03rem;
+      color: var(--ink-secondary);
+      margin-bottom: 0.85rem;
+    }
+
+    .song-overview p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* כותרות חלקים */
+    .section-heading {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin: 2.5rem 0 1.4rem;
+      border-bottom: 2px solid var(--accent-gold);
+      padding-bottom: 0.5rem;
+    }
+
+    .section-heading .badge {
+      background-color: var(--accent-terracotta);
+      color: #fff;
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 0.25rem 0.75rem;
+      border-radius: 4px;
+    }
+
+    .section-heading h2 {
+      font-family: 'Frank Ruhl Libre', serif;
+      font-size: 1.7rem;
+      color: var(--ink-primary);
+    }
+
+    /* עקרונות המהדורה */
+    .themes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.2rem;
+    }
+
+    .theme-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-top: 4px solid var(--accent-gold);
+      border-radius: 8px;
+      padding: 1.35rem 1.5rem;
+      box-shadow: 0 3px 10px rgba(35, 29, 24, 0.04);
+    }
+
+    .theme-card h4 {
+      font-family: 'Frank Ruhl Libre', serif;
+      font-size: 1.22rem;
+      color: var(--accent-terracotta);
+      margin-bottom: 0.45rem;
+    }
+
+    .theme-card p {
+      font-size: 0.94rem;
+      color: var(--ink-secondary);
+    }
+
+    /* מד התקדמות */
+    .progress-panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 1.5rem 2rem;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 4px 12px rgba(35, 29, 24, 0.05);
+    }
+
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .progress-header strong {
+      font-family: 'Frank Ruhl Libre', serif;
+      font-size: 1.25rem;
+      color: var(--ink-primary);
+    }
+
+    .progress-header span {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--accent-terracotta);
+    }
+
+    .progress-bar-track {
+      width: 100%;
+      height: 14px;
+      background-color: var(--bg-sidebar);
+      border: 1px solid var(--border-subtle);
+      border-radius: 999px;
+      overflow: hidden;
+      display: flex;
+    }
+
+    .progress-bar-done {
+      width: 4.2%;
+      background-color: var(--accent-olive);
+    }
+
+    .progress-bar-intro {
+      width: 29.2%;
+      background-color: var(--accent-gold);
+      opacity: 0.75;
+    }
+
+    .progress-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+      margin-top: 0.75rem;
+      font-size: 0.86rem;
+      color: var(--ink-secondary);
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .dot.done { background-color: var(--accent-olive); }
+    .dot.intro { background-color: var(--accent-gold); }
+    .dot.planned { background-color: var(--border-subtle); }
+
+    /* מפת הדרכים לפי חטיבות */
+    .toc-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 1.15rem;
+    }
+
+    .toc-card {
+      background: linear-gradient(to left, #fcf9f2, #f8efe0);
+      border: 1px solid var(--border-subtle);
+      border-right: 5px solid var(--accent-terracotta);
+      border-radius: 10px;
+      padding: 1.35rem 1.8rem;
+      box-shadow: 0 4px 12px rgba(35, 29, 24, 0.05);
+      display: grid;
+      grid-template-columns: 150px 1fr 220px;
+      gap: 1.5rem;
+      align-items: center;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .toc-card:hover {
+      transform: translateX(-4px);
+      box-shadow: 0 6px 18px rgba(35, 29, 24, 0.1);
+    }
+
+    @media (max-width: 900px) {
+      .toc-card {
+        grid-template-columns: 1fr;
+        gap: 0.8rem;
+      }
+    }
+
+    .page-num-box {
+      text-align: center;
+      background: var(--accent-terracotta);
+      color: #fff;
+      border-radius: 8px;
+      padding: 0.75rem 0.5rem;
+    }
+
+    .page-num-box .page-label {
+      display: block;
+      font-family: 'Frank Ruhl Libre', serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+    }
+
+    .page-num-box .lines-range {
+      display: block;
+      font-size: 0.8rem;
+      opacity: 0.92;
+      margin-top: 0.15rem;
+    }
+
+    .toc-content h3 {
+      font-family: 'Frank Ruhl Libre', serif;
+      font-size: 1.32rem;
+      color: var(--ink-primary);
+      margin-bottom: 0.35rem;
+    }
+
+    .toc-content p {
+      font-size: 0.94rem;
+      color: var(--ink-secondary);
+      line-height: 1.6;
+    }
+
+    .toc-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      border-right: 1px dashed var(--border-subtle);
+      padding-right: 1rem;
+      font-size: 0.84rem;
+    }
+
+    @media (max-width: 900px) {
+      .toc-meta {
+        border-right: none;
+        border-top: 1px dashed var(--border-subtle);
+        padding-right: 0;
+        padding-top: 0.75rem;
+      }
+    }
+
+    .status-badge {
+      display: inline-block;
+      padding: 0.22rem 0.65rem;
+      border-radius: 4px;
+      font-weight: 700;
+      font-size: 0.78rem;
+      width: fit-content;
+    }
+
+    .status-badge.done {
+      background-color: #dce8dd;
+      color: #2c4a32;
+      border: 1px solid #9bb8a0;
+    }
+
+    .status-badge.in-progress {
+      background-color: #f3e2c2;
+      color: #6b4c1a;
+      border: 1px solid #d5b47a;
+    }
+
+    .status-badge.planned {
+      background-color: #ebe4d6;
+      color: #5a4d41;
+      border: 1px solid #d8ccb8;
+    }
+
+    .location-tag {
+      color: var(--ink-secondary);
+    }
+
+    .location-tag strong {
+      color: var(--accent-terracotta);
+    }
+  </style>
+</head>
+<body>
+
+  <header class="book-header">
+    <div class="book-title-group">
+      <h1>הָאוֹדִיסֵאָה לְהוֹמֵרוֹס — עַל הַמַּהֲדוּרָה הַמְּבֹאֶרֶת</h1>
+      <p>פְּרוֹיֶקְט לִוּוּי לְלִמּוּדֵי הוֹמָנִיסְטִיקָה בַּחֲטִיבַת הַבֵּינַיִם</p>
+    </div>
+  </header>
+  <div class="greek-meander"></div>
+
+  <main class="container">
+    <!-- פתיחה והקדשה -->
+    <section class="song-overview">
+      <h2>לָמָּה נִבְנָה הָאֲתָר הַזֶּה?</h2>
+      <p>
+        הָאֲתָר הַזֶּה הוּא פְּרוֹיֶקְט אִישִׁי שֶׁנּוֹלַד כְּדֵי לְלַוּוֹת אֶת בִּתִּי <strong>מָאיָה</strong> בְּלִמּוּדֵי הַהוֹמָנִיסְטִיקָה בַּחֲטִיבַת הַבֵּינַיִם. הַמַּטָּרָה שֶׁלּוֹ הִיא לְהַפך אֶת אַחַת מִיצִירוֹת הַמּוֹפֵת הַגְּדוֹלוֹת שֶׁל הַתַּרְבּוּת הָעוֹלָמִית — הָאוֹדִיסֵאָה לְהוֹמֵרוֹס — לְחֲוָיַת קְרִיאָה בְּהִירָה, חַיָּה וּמְעוֹרֶרֶת סַקְרָנוּת.
+      </p>
+      <p>
+        בְּמָקוֹם לְהִתְמוֹדֵד עִם שִׁירָה אֲרֻכָּה וּצְפוּפָה לְלֹא הֶקְשֵׁר, כָּל שִׁיר מְחֻלָּק לְעַמּוּדֵי קְרִיאָה קְצָרִים וְנוֹחִים, עִם תַּרְגּוּם מְנֻקָּד, מַפּוֹת וּבֵאוּרִים מִיתוֹלוֹגִיִּים שֶׁנִּתָּן לִפְתֹּחַ בִּלְחִיצָה.
+      </p>
+    </section>
+
+    <!-- עקרונות המהדורה -->
+    <div class="section-heading">
+      <span class="badge">עֶקְרוֹנוֹת הַמַּהֲדוּרָה</span>
+      <h2>כֵּיצַד נִבְנֵית הַמַּהֲדוּרָה הַמְּבֹאֶרֶת?</h2>
+    </div>
+
+    <div class="themes-grid">
+      <div class="theme-card">
+        <h4>1. תַּרְגּוּם וּבֵאוּרִים מְבֻסְּסֵי AI</h4>
+        <p>הַתַּרְגּוּם הָעִבְרִי הַמְּנֻקָּד נֶעֱרַךְ בְּסִיּוּעַ בִּינָה מְלָאכוּתִית (AI) יְשִׁירוֹת מִן הַמָּקוֹר הַיְּוָנִי, כְּדֵי לִשְׁמֹר עַל נֶאֱמָנוּת שׁוּרָה־לְשׁוּרָה בְּעִבְרִית קוֹלַחַת וּנְגִישָׁה. גַּם כַּרְטִיסִיּוֹת הַבֵּאוּר וְתַרְשִׁימֵי הַקְּשָׁרִים נוֹצָרִים בְּסִיּוּעַ AI.</p>
+      </div>
+      <div class="theme-card">
+        <h4>2. עַמּוּדִים קְצָרִים לְנוֹחוּת הַקְּרִיאָה</h4>
+        <p>כָּל שִׁיר בָּאֶפּוֹס מְחֻלָּק לְיְחִידוֹת קְרִיאָה קְצָרוֹת יַחֲסִית שֶׁל <strong>כְּ־50 עַד 80 שׁוּרוֹת בְּעַמּוּד</strong> (מְמֻצָּע שֶׁל כְּ־65 שׁוּרוֹת; בְּשִׁירִים אֲרֻכִּים מְיֻחָד כְּגוֹן שִׁיר 4 — עַד כְּ־100 שׁוּרוֹת), כָּךְ שֶׁאֶפְשָׁר לִקְרֹא כָּל סְצֵנָה בִּישִׁיבָה אַחַת.</p>
+      </div>
+      <div class="theme-card">
+        <h4>3. קְרִיאָה כְּפוּלָה: טֶקְסְט וּפֵרוּשׁ</h4>
+        <p>כָּל עַמּוּד מְסֻדָּר כְּסֵפֶר פָּתוּחַ: מִיָּמִין מוֹפִיעַ הַטֶּקְסְט הַשִּׁירִי הַמְּמֻסְפָּר, וּמִשְּׂמֹאל כַּרְטִיסִיּוֹת בֵּאוּר עַל הָאֵלִים, הַמֻּנָּחִים הַיְּוָנִיִּים וְהָרֶמֶזִים הַסִּפְרוּתִיִּים — הַנִּדְלָקוֹת בִּלְחִיצָה.</p>
+      </div>
+      <div class="theme-card">
+        <h4>4. מַפּוֹת וְתַרְשִׁימֵי דְּמוּיוֹת</h4>
+        <p>לְצַד הַטֶּקְסְט מוֹפִיעִים עֶזְרִים חֲזוּתִיִּים — מַפַּת הָעוֹלָם הַהוֹמֵרִי וְתַרְשִׁימֵי יְחָסִים בֵּין הַדְּמוּיוֹת — כְּדֵי שֶׁמָּאיָה וְכָל קוֹרֵא יוּכְלוּ לְמַקֵּם בְּקַלּוּת מִי דּוֹבֵר, הֵיכָן הָעֲלִילָה מִתְרַחֶשֶׁת וּמָה הַקֶּשֶׁר בֵּין הַגִּבּוֹרִים.</p>
+      </div>
+    </div>
+
+    <!-- תוכנית השלמת הספר והתקדמות -->
+    <div class="section-heading">
+      <span class="badge">תָּכְנִית הָעֲבוֹדָה</span>
+      <h2>הַתָּכְנִית לְהַשְׁלָמַת כָּל הַסֵּפֶר וּמַצַּב הַהִתְקַדְּמוּת</h2>
+    </div>
+
+    <div class="progress-panel">
+      <div class="progress-header">
+        <strong>הִתְקַדְּמוּת בְּבְנִיַּת הָאוֹדִיסֵאָה (24 שִׁירִים • 12,110 שׁוּרוֹת)</strong>
+        <span>הֻשְׁלַם שִׁיר 1 מִתּוֹךְ 24 • דַּפֵּי מָבוֹא הוּכְנוּ לְשִׁירִים 2–8</span>
+      </div>
+      <div class="progress-bar-track">
+        <div class="progress-bar-done" title="שיר 1 הושלם במלואו"></div>
+        <div class="progress-bar-intro" title="שירים 2–8: דפי מבוא מוכנים"></div>
+      </div>
+      <div class="progress-legend">
+        <div class="legend-item"><span class="dot done"></span> הֻשְׁלַם בִּמְלֹאוֹ (שִׁיר 1)</div>
+        <div class="legend-item"><span class="dot intro"></span> דַּף מָבוֹא וְתִכְנוּן עַמּוּדִים מוּכָנִים (שִׁירִים 2–8)</div>
+        <div class="legend-item"><span class="dot planned"></span> בְּתִכְנוּן לַהֶמְשֵׁךְ (שִׁירִים 9–24)</div>
+      </div>
+    </div>
+
+    <div class="toc-grid">
+      <!-- חטיבה 1 -->
+      <article class="toc-card">
+        <div class="page-num-box">
+          <span class="page-label">שִׁיר 1 (α)</span>
+          <span class="lines-range">444 שׁוּרוֹת • 7 עַמּוּדִים</span>
+        </div>
+        <div class="toc-content">
+          <h3>הַקְּרִיאָה לַמּוּזָה, מוֹעֶצֶת הָאֵלִים וְהַגָּעַת אַתֵנָה לְאִיתָקָה</h3>
+          <p>פְּתִיחַת הָאֶפּוֹס, חֹק הַקְּסֶנְיָה בְּהֵיכַל אוֹדִיסֵאוּס, שִׂיחַת אַתֵנָה־מֶנְטֵס עִם טֵלֵמָאכוֹס וְתַחִלַּת הִתְבַּגְּרוּתוֹ מוּל הַמְּחַזְּרִים. כָּל 7 הָעַמּוּדִים מֻטְמָעִים וּמְבֹאָרִים.</p>
+        </div>
+        <div class="toc-meta">
+          <span class="status-badge done">✓ הֻשְׁלַם בִּמְלֹאוֹ</span>
+          <span class="location-tag"><strong>קֶצֶב:</strong> ~63 שׁוּרוֹת לְעַמּוּד</span>
+        </div>
+      </article>
+
+       <!-- חטיבה 2 -->
+      <article class="toc-card">
+        <div class="page-num-box">
+          <span class="page-label">שִׁירִים 2–4</span>
+          <span class="lines-range">1,778 שׁוּרוֹת • 22 עַמּוּדִים</span>
+        </div>
+        <div class="toc-content">
+          <h3>הַשְׁלָמַת "הַטֵּלֵמָאכְיָה": אִיתָקָה, פִּילוֹס וּסְפַּרְטָה</h3>
+          <p>הָאֲסֵפָה בְּאִיתָקָה (שִׁיר 2), הַבִּקּוּר אֵצֶל נֶסְטוֹר בְּפִּילוֹס (שִׁיר 3) וְהַמִּפְגָּשׁ עִם מֶנֶלָאוֹס וְהֶלֶנָה בְּסְפַּרְטָה (שִׁיר 4). דַּפֵּי הַמָּבוֹא וַחֲלֻקַּת הָעַמּוּדִים כְּבָר מוּכָנִים.</p>
+        </div>
+        <div class="toc-meta">
+          <span class="status-badge in-progress">מָבוֹא מוּכָן • בַּבְּנִיָּה</span>
+          <span class="location-tag"><strong>שָׁלָב הַבָּא:</strong> עַמּוּדֵי קְרִיאָה</span>
+        </div>
+      </article>
+
+      <!-- חטיבה 3 -->
+      <article class="toc-card">
+        <div class="page-num-box">
+          <span class="page-label">שִׁירִים 5–8</span>
+          <span class="lines-range">~1,900 שׁוּרוֹת</span>
+        </div>
+        <div class="toc-content">
+          <h3>שִׁחְרוּר אוֹדִיסֵאוּס וְהַגָּעָתוֹ אֶל הַפַּיָּאקִים</h3>
+          <p>בְּנִיַּת הָרַפְסוֹדָה בְּאִי קָלִיפְּסוֹ (שִׁיר 5), הַסְּעָרָה שֶׁל פּוֹסֵידוֹן וְהַפְּגִישָׁה עִם נָאוּסִיקָאָה וּמֶלֶךְ אֶלְקִינוֹאוֹס בִּסְכֶרְיָה (שִׁירִים 6–8). דַּפֵּי הַמָּבוֹא לְשִׁירִים 5–8 כְּבָר מוּכָנִים.</p>
+        </div>
+        <div class="toc-meta">
+          <span class="status-badge in-progress">מָבוֹא מוּכָן • בַּבְּנִיָּה</span>
+          <span class="location-tag"><strong>שָׁלָב הַבָּא:</strong> עַמּוּדֵי קְרִיאָה</span>
+        </div>
+      </article>
+
+      <!-- חטיבה 4 -->
+      <article class="toc-card">
+        <div class="page-num-box">
+          <span class="page-label">שִׁירִים 9–12</span>
+          <span class="lines-range">~2,250 שׁוּרוֹת</span>
+        </div>
+        <div class="toc-content">
+          <h3>סִפּוּרֵי הַנְּדוּדִים: הַקִּיקְלוֹפּ, קִירְקֵה, הַשְּׁאוֹל וְהַסִּירֶנוֹת</h3>
+          <p>אוֹדִיסֵאוּס מְסַפֵּר אֶת עֲלִילוֹתָיו הַמֻּפְלָאוֹת — מִמְּעָרַת פּוֹלִיפֶּמוֹס וְעַד יְרִידָה לַשְּׁאוֹל, שִׁירַת הַסִּירֶנוֹת, סְקִילָה וְכָרִיבְּדִיס.</p>
+        </div>
+        <div class="toc-meta">
+          <span class="status-badge planned">בְּתִכְנוּן</span>
+          <span class="location-tag"><strong>חֲלוּקָה:</strong> ~30–35 עַמּוּדִים</span>
+        </div>
+      </article>
+
+      <!-- חטיבה 5 -->
+      <article class="toc-card">
+        <div class="page-num-box">
+          <span class="page-label">שִׁירִים 13–24</span>
+          <span class="lines-range">~5,730 שׁוּרוֹת</span>
+        </div>
+        <div class="toc-content">
+          <h3>הַשִּׁיבָה לְאִיתָקָה, הַתַּחְפֹּשֶׂת, הַקֶּשֶׁת וְהַשָּׁלוֹם</h3>
+          <p>חֲזָרַת אוֹדִיסֵאוּס בִּדְמוּת קַבְּצָן, אִחוּדוֹ עִם טֵלֵמָאכוֹס וְאוֹמֵנְתּוֹ אוֹרִיקְלֵיָה, מִבְחַן הַקֶּשֶׁת, הַנְּקָמָה בַּמְּחַזְּרִים, הַהִתְוַדְּעוּת לְפֶּנֶלוֹפָּה וְהַשָּׁלוֹם הָאַחֲרוֹן בְּאִיתָקָה.</p>
+        </div>
+        <div class="toc-meta">
+          <span class="status-badge planned">בְּתִכְנוּן</span>
+          <span class="location-tag"><strong>חֲלוּקָה:</strong> ~85–95 עַמּוּדִים</span>
+        </div>
+      </article>
+    </div>
+  </main>
+
+
+  <script src="assets/js/site-nav.js" data-root=""></script>
+</body>
+</html>

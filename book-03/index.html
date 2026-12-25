@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+
+<html dir="rtl" lang="he">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>הָאוֹדִיסֵאָה לְהוֹמֵרוֹס • מָבוֹא לַשִּׁיר הַשְּׁלִישִׁי (γ – גַּמָּא)</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;700&amp;family=Heebo:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<style>
+    :root {
+      --parchment: #f7f2e7;
+      --parchment-deep: #ede5d4;
+      --card-bg: #fffdf9;
+      --ink: #1e293b;
+      --ink-soft: #4a453f;
+      --espresso: #35281f;
+      --gold-light: #f4dfb6;
+      --gold-muted: #d6c7b2;
+      --gold-line: #b08338;
+      --terracotta: #7e3527;
+      --terracotta-bright: #9c4221;
+      --terracotta-soft: #f6e7e0;
+      --olive: #4a5d4e;
+      --border: #dfd4be;
+      --shadow: 0 6px 24px rgba(53, 40, 31, 0.07);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--parchment);
+      color: var(--ink);
+      font-family: 'Heebo', sans-serif;
+      line-height: 1.75;
+      direction: rtl;
+    }
+
+    /* Top Banner — matching Book 2 Intro screenshot */
+    .top-banner {
+      background: var(--espresso);
+      color: var(--gold-light);
+      padding: 28px 32px 24px;
+      text-align: right;
+    }
+
+    .top-banner-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .banner-pill {
+      display: inline-block;
+      border: 1px solid var(--gold-line);
+      background: rgba(176, 131, 56, 0.14);
+      color: var(--gold-light);
+      font-family: 'Heebo', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 500;
+      padding: 4px 16px;
+      border-radius: 999px;
+      letter-spacing: 0.02em;
+    }
+
+    .banner-title {
+      margin: 0;
+      font-family: 'Frank Ruhl Libre', serif;
+      font-size: 2.3rem;
+      font-weight: 700;
+      color: var(--gold-light);
+      line-height: 1.18;
+    }
+
+    .banner-subtitle {
+      margin: 0;
+      font-family: 'Heebo', sans-serif;
+      font-size: 0.98rem;
+      font-weight: 400;
+      color: var(--gold-muted);
+      line-height: 1.5;
+    }
+
+    .greek-meander {
+      height: 10px;
+      width: 100%;
+      border-top: 4px solid var(--gold-line);
+      background-color: var(--terracotta);
+      background-image: repeating-linear-gradient(
+        90deg,
+        rgba(244, 223, 182, 0.38) 0px,
+        rgba(244, 223, 182, 0.38) 2px,
+        transparent 2px,
+        transparent 16px
+      );
+      box-sizing: content-box;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 32px 20px 56px;
+    }
+
+    /* Two-column Overview Card — matching Book 2 Intro screenshot */
+    .overview-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-right: 5px solid var(--terracotta);
+      border-radius: 14px;
+      padding: 30px 32px;
+      box-shadow: var(--shadow);
+      margin-bottom: 28px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.75fr) minmax(260px, 1fr);
+      gap: 28px;
+      align-items: center;
+    }
+
+    .overview-main h2 {
+      margin: 0 0 12px;
+      font-family: 'Frank Ruhl Libre', serif;
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--terracotta);
+      line-height: 1.25;
+    }
+
+    .overview-main p {
+      margin: 0;
+      color: var(--ink-soft);
+      font-size: 1rem;
+      line-height: 1.85;
+    }
+
+    .overview-meta-box {
+      background: var(--parchment-deep);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .meta-row {
+      display: grid;
+      grid-template-columns: 98px minmax(0, 1fr);
+      gap: 10px;
+      align-items: baseline;
+      font-size: 0.9rem;
+      line-height: 1.5;
+      padding-bottom: 8px;
+      border-bottom: 1px dashed #d3c5aa;
+    }
+
+    .meta-row:last-child {
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .meta-label {
+      color: var(--ink-soft);
+      font-weight: 500;
+    }
+
+    .meta-value {
+      color: var(--terracotta);
+      font-weight: 700;
+    }
+
+    /* Framed Diagram Card */
+    .figure-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--gold-line);
+      border-bottom: 3px solid var(--gold-line);
+      border-radius: 14px;
+      padding: 16px;
+      margin: 0 0 32px;
+      box-shadow: var(--shadow);
+    }
+
+    .figure-card img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 8px;
+      cursor: zoom-in;
+      transition: transform 0.2s ease;
+    }
+
+    .figure-card img:hover {
+      transform: scale(1.005);
+    }
+
+    .figure-caption {
+      margin-top: 10px;
+      font-size: 0.88rem;
+      color: var(--ink-soft);
+      text-align: center;
+    }
+
+    .section-heading {
+      margin: 34px 0 16px;
+      font-family: 'Frank Ruhl Libre', serif;
+      font-size: 1.55rem;
+      color: var(--terracotta);
+      padding-bottom: 6px;
+      border-bottom: 2px solid var(--gold-line);
+    }
+
+    .themes-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      margin-bottom: 28px;
+    }
+
+    .theme-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-right: 4px solid var(--gold-line);
+      border-radius: 12px;
+      padding: 18px 20px;
+      box-shadow: 0 3px 14px rgba(53, 40, 31, 0.04);
+    }
+
+    .theme-card h3 {
+      margin: 0 0 8px;
+      font-family: 'Frank Ruhl Libre', serif;
+      font-size: 1.2rem;
+      color: var(--espresso);
+    }
+
+    .theme-card p {
+      margin: 0;
+      font-size: 0.94rem;
+      color: var(--ink-soft);
+      line-height: 1.65;
+    }
+
+    .toc-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .toc-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+      box-shadow: 0 3px 14px rgba(53, 40, 31, 0.04);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      transition: transform 0.15s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .toc-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--gold-line);
+      box-shadow: 0 8px 22px rgba(53, 40, 31, 0.09);
+    }
+
+    .toc-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .toc-page-num {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--terracotta);
+      background: var(--terracotta-soft);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .toc-lines {
+      font-size: 0.82rem;
+      color: var(--olive);
+      font-weight: 600;
+    }
+
+    .toc-title {
+      margin: 4px 0 4px;
+      font-family: 'Frank Ruhl Libre', serif;
+      font-size: 1.24rem;
+      color: var(--ink);
+      line-height: 1.35;
+    }
+
+    .toc-desc {
+      margin: 0;
+      font-size: 0.91rem;
+      color: var(--ink-soft);
+      line-height: 1.6;
+    }
+
+    .toc-link {
+      align-self: flex-start;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--ink);
+      color: #fffdf9;
+      text-decoration: none;
+      font-size: 0.86rem;
+      font-weight: 600;
+      padding: 8px 16px;
+      border-radius: 8px;
+      transition: background-color 0.2s ease;
+    }
+
+    .toc-link:hover {
+      background: var(--terracotta-bright);
+    }
+
+    .chapter-nav {
+      margin-top: 38px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: #1e293b;
+      color: #fffdf9;
+      text-decoration: none;
+      padding: 12px 22px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      border: 1px solid #334155;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.16);
+      transition: background-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .nav-btn:hover {
+      background: var(--terracotta-bright);
+      border-color: var(--terracotta-bright);
+      transform: translateY(-1px);
+    }
+
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(15, 23, 42, 0.88);
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .lightbox.open { display: flex; }
+
+    .lightbox img {
+      max-width: 96vw;
+      max-height: 90vh;
+      border-radius: 10px;
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.45);
+    }
+
+    .lightbox-close {
+      position: fixed;
+      top: 18px;
+      left: 22px;
+      background: #fffdf9;
+      color: var(--ink);
+      border: none;
+      border-radius: 50%;
+      width: 38px;
+      height: 38px;
+      font-size: 1.25rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .footer-note {
+      margin-top: 28px;
+      text-align: center;
+      font-size: 0.82rem;
+      color: #64748b;
+    }
+
+    @media (max-width: 860px) {
+      .overview-card {
+        grid-template-columns: 1fr;
+        padding: 22px 20px;
+      }
+      .themes-grid,
+      .toc-grid {
+        grid-template-columns: 1fr;
+      }
+      .banner-title {
+        font-size: 1.65rem;
+      }
+    }
+  </style>
+</head>
+<body>
+<header class="top-banner">
+<div class="top-banner-inner">
+<span class="banner-pill">הָאוֹדִיסֵאָה לְהוֹמֵרוֹס • מָבוֹא לַשִּׁיר הַשְּׁלִישִׁי (γ – גַּמָּא)</span>
+<h1 class="banner-title">בְּפִּילוֹס הַחוֹלִית וְסִפּוּרֵי הַשִּׁיבָה מִטְּרוֹיָה</h1>
+<p class="banner-subtitle">הַנְּחִיתָה בַּזֶּבַח לְפוֹסֵידוֹן, דִּבְרֵי נֶסְטוֹר עַל גּוֹרַל הָאֲכָאִים, הִתְגַּלּוּת אַתֵנָה וְהַמַּסָּע בַּמֶּרְכָּבָה לִסְפַּרְטָה</p>
+</div>
+</header>
+<div aria-hidden="true" class="greek-meander"></div>
+<main class="container">
+<section aria-label="מבנה השיר השלישי" class="overview-card">
+<div class="overview-main">
+<h2>מִבְנֵה הַשִּׁיר הַשְּׁלִישִׁי (γ – גַּמָּא)</h2>
+<p>
+          הַשִּׁיר הַשְּׁלִישִׁי פּוֹתֵחַ אֶת מַסָּעוֹ שֶׁל טֵלֵמָאכוֹס מֵחוּץ לְאִיתָקָה. עִם זְרִיחַת הַשֶּׁמֶשׁ
+          הוּא וְאַתֵנָה (בִּדְמוּת מֶנְטוֹר) נֹחֲתִים בְּפִּילוֹס, בְּעֵת שֶׁנֶּסְטוֹר וְאַנְשֵׁי עִירוֹ מַקְרִיבִים
+          זֶבַח עֲנָק לְפוֹסֵידוֹן. לְאַחַר קַבָּלַת פָּנִים מוֹפְתִית מְסַפֵּר נֶסְטוֹר עַל פִּצּוּל מַחֲנֵה
+          הָאֲכָאִים בְּטֶנֶדוֹס, עַל נְדוּדֵי מֶנֶלָאוֹס וְעַל רֶצַח אֲגַמֶמְנוֹן וְנִקְמַת אוֹרֶסְטֵס.
+          בְּסִיּוּם הַשִּׁיר מִתְעוֹפֶפֶת אַתֵנָה כְּנֶשֶׁר־יָם, נֶסְטוֹר מַקְרִיב לָהּ פָּרָה מְצֻפַּת־קַרְנַיִם
+          וּטֵלֵמָאכוֹס יוֹצֵא עִם פֵּיסִיסְטְרָטוֹס בַּמֶּרְכָּבָה דֶּרֶךְ פֶרַאי אֶל סְפַּרְטָה.
+        </p>
+</div>
+<div class="overview-meta-box">
+<div class="meta-row">
+<span class="meta-label">זִירוֹת הִתְרַחֲשׁוּת:</span>
+<span class="meta-value">פִּילוֹס (חוֹף הַזֶּבַח, הָאַרְמוֹן) וּפֶרַאי</span>
+</div>
+<div class="meta-row">
+<span class="meta-label">דְּמֻיּוֹת מֶרְכָּזִיּוֹת:</span>
+<span class="meta-value">טֵלֵמָאכוֹס, אַתֵנָה, מֶנְטוֹר, נֶסְטוֹר, פֵּיסִיסְטְרָטוֹס, תְּרָסִימֵדֵס</span>
+</div>
+<div class="meta-row">
+<span class="meta-label">הֶקֵּף הַשִּׁיר:</span>
+<span class="meta-value">497 שׁוּרוֹת (7 עַמּוּדִים)</span>
+</div>
+<div class="meta-row">
+<span class="meta-label">צִיר מֶרְכָּזִי:</span>
+<span class="meta-value">הַכְנָסַת אוֹרְחִים, סִפּוּרֵי הַשִּׁיבָה וּמוֹפֵת אוֹרֶסְטֵס</span>
+</div>
+</div>
+</section>
+<figure class="figure-card">
+<img alt="תרשים דמויות וקשרים – שיר שלישי" data-zoom="true" src="https://lh3.googleusercontent.com/d/1NPN2HN-qx6wN3yEJDImmdktuB2RGGRrf"/>
+<figcaption class="figure-caption">
+        תַּרְשִׁים דְּמֻיּוֹת וּקְשָׁרִים — שִׁיר שְׁלִישִׁי (γ): מִשְׁפַּחַת נֶסְטוֹר בְּפִּילוֹס, הָאוֹרְחִים וְהָאֵלִים, וְסִפּוּרֵי הַשִּׁיבָה מִטְּרוֹיָה (לְחִיצָה לְהַגְדָּלָה)
+      </figcaption>
+</figure>
+<h2 class="section-heading">דְּגָשִׁים וּמוֹטִיבִים מֶרְכָּזִיִּים</h2>
+<section aria-label="דגשים מרכזיים" class="themes-grid">
+<article class="theme-card">
+<h3>קְסֶנְיָה וְסֵדֶר דָּתִי</h3>
+<p>קַבָּלַת הַפָּנִים שֶׁל נֶסְטוֹר וּבְנוֹ פֵּיסִיסְטְרָטוֹס — מֵהָאֲכִילָה וְהַנֶּסֶךְ וְעַד הַזֶּבַח הַמְּפֹאָר לְאַתֵנָה — מַצִּיגָה אֶת הַסֵּדֶר הָרָאוּי שֶׁל הָעוֹלָם הַהוֹמֵרִי, כְּנִגּוּד לְאִיתָקָה.</p>
+</article>
+<article class="theme-card">
+<h3>דֻּגְמַת בֵּית אַטְרֵאוּס</h3>
+<p>סִפּוּר אֲגַמֶמְנוֹן, אֵיגִיסְתוֹס, קְלִיטַמְנֶסְטְרָה וְאוֹרֶסְטֵס שׁוֹזֵר הַזְהָרָה וְתִקְוָה: אוֹרֶסְטֵס הוּא הַמּוֹפֵת לִבְנוֹ שֶׁל גִּבּוֹר הַנִּלְחָם עַל כְּבוֹד אָבִיו וּבֵיתוֹ.</p>
+</article>
+<article class="theme-card">
+<h3>הִתְבַּגְּרוּת טֵלֵמָאכוֹס</h3>
+<p>בְּלִוּוּי אַתֵנָה (בִּדְמוּת מֶנְטוֹר), הַנַּעַר הַבַּיְשָׁן שֶׁמְּהַסֵּס לִפְנוֹת אֶל זָקֵן הוֹפֵךְ בְּסוֹף הַשִּׁיר לְאֹרֵחַ מְכֻבָּד הַדּוֹהֵר בַּמֶּרְכָּבָה אֶל אַרְמוֹן מֶנֶלָאוֹס.</p>
+</article>
+</section>
+<h2 class="section-heading">תֹּכֶן הַשִּׁיר — חֲלֻקָּה לְ־7 עַמּוּדִים</h2>
+<section aria-label="תוכן עמודי שיר שלישי" class="toc-grid">
+<article class="toc-card">
+<div>
+<div class="toc-top">
+<span class="toc-page-num">עַמּוּד 1</span>
+<span class="toc-lines">שׁוּרוֹת 1–68</span>
+</div>
+<h3 class="toc-title">הַנְּחִיתָה בְּפִּילוֹס וְהַקְרָבַת הַפָּרִים לְפוֹסֵידוֹן</h3>
+<p class="toc-desc">טֵלֵמָאכוֹס וְאַתֵנָה מַגִּיעִים לְחוֹף פִּילוֹס בְּעֵת הַזֶּבַח הַהֲמוֹנִי לְפוֹסֵידוֹן, מִתְקַבְּלִים בְּכָבוֹד בִּידֵי פֵּיסִיסְטְרָטוֹס וְנוֹשְׂאִים תְּפִלָּה.</p>
+</div>
+<a class="toc-link" href="#" rel="noopener" target="_blank">לְעַמּוּד 1 ←</a>
+</article>
+<article class="toc-card">
+<div>
+<div class="toc-top">
+<span class="toc-page-num">עַמּוּד 2</span>
+<span class="toc-lines">שׁוּרוֹת 69–101</span>
+</div>
+<h3 class="toc-title">קַבָּלַת הַפָּנִים וּשְׁאֵלַת טֵלֵמָאכוֹס אֶל נֶסְטוֹר</h3>
+<p class="toc-desc">לְאַחַר הַסְּעוּדָה שׁוֹאֵל נֶסְטוֹר לִשְׁמָם שֶׁל הָאוֹרְחִים, וְטֵלֵמָאכוֹס אוֹזֵר אֹמֶץ וּמְבַקֵּשׁ לָדַעַת אֶת הָאֱמֶת עַל גּוֹרָל אָבִיו.</p>
+</div>
+<a class="toc-link" href="#" rel="noopener" target="_blank">לְעַמּוּד 2 ←</a>
+</article>
+<article class="toc-card">
+<div>
+<div class="toc-top">
+<span class="toc-page-num">עַמּוּד 3</span>
+<span class="toc-lines">שׁוּרוֹת 102–147</span>
+</div>
+<h3 class="toc-title">זִכְרוֹנוֹת טְרוֹיָה וְהַמְּרִיבָה בֵּין בְּנֵי אַטְרֵאוּס</h3>
+<p class="toc-desc">נֶסְטוֹר מַעֲלֶה אֶת זֵכֶר הַנּוֹפְלִים בִּטְרוֹיָה, מְהַלֵּל אֶת תְּבוּנַת אוֹדִיסֵאוֹס וּמְתָאֵר כֵּיצַד זַעֲמָהּ שֶׁל אַתֵנָה פִּלֵּג בֵּין אֲגַמֶמְנוֹן לְמֶנֶלָאוֹס.</p>
+</div>
+<a class="toc-link" href="#" rel="noopener" target="_blank">לְעַמּוּד 3 ←</a>
+</article>
+<article class="toc-card">
+<div>
+<div class="toc-top">
+<span class="toc-page-num">עַמּוּד 4</span>
+<span class="toc-lines">שׁוּרוֹת 148–200</span>
+</div>
+<h3 class="toc-title">הַפְלָגַת הַשִּׁיבָה וְגוֹרַל מַלְכֵי הָאֲכָאִים</h3>
+<p class="toc-desc">פִּצּוּל הַמַּחֲנֶה בְּטֶנֶדוֹס, הַהַפְלָגָה הַמְּהִירָה שֶׁל נֶסְטוֹר לְפִּילוֹס וְהַשְּׁמוּעוֹת עַל שִׁיבַת גִּבּוֹרֵי יָוָן וְעַל מוֹפֵת אוֹרֶסְטֵס.</p>
+</div>
+<a class="toc-link" href="#" rel="noopener" target="_blank">לְעַמּוּד 4 ←</a>
+</article>
+<article class="toc-card">
+<div>
+<div class="toc-top">
+<span class="toc-page-num">עַמּוּד 5</span>
+<span class="toc-lines">שׁוּרוֹת 201–312</span>
+</div>
+<h3 class="toc-title">סִפּוּר אֲגַמֶמְנוֹן, אֵיגִיסְתוֹס וְנִקְמַת אוֹרֶסְטֵס</h3>
+<p class="toc-desc">כֵּיצַד פִּתָּה אֵיגִיסְתוֹס אֶת קְלִיטַמְנֶסְטְרָה בְּעֵת שֶׁמֶּנֶלָאוֹס נִסְחַף לְמִצְרַיִם, שֶׁבַע שְׁנוֹת שִׁלְטוֹנוֹ בְּמִיקֶנָה וְנִקְמַת אוֹרֶסְטֵס.</p>
+</div>
+<a class="toc-link" href="#" rel="noopener" target="_blank">לְעַמּוּד 5 ←</a>
+</article>
+<article class="toc-card">
+<div>
+<div class="toc-top">
+<span class="toc-page-num">עַמּוּד 6</span>
+<span class="toc-lines">שׁוּרוֹת 313–403</span>
+</div>
+<h3 class="toc-title">עֲצַת נֶסְטוֹר וְהִתְעוֹפְפוּת אַתֵנָה כְּנֶשֶׁר</h3>
+<p class="toc-desc">נֶסְטוֹר מַמְלִיץ לִנְסֹעַ אֶל מֶנֶלָאוֹס בִּסְפַּרְטָה וּמַפְצִיר לָלוּן בְּאַרְמוֹנוֹ; אַתֵנָה פּוֹרַחַת כְּנֶשֶׁר־יָם לְעֵינֵי הַנּוֹכְחִים הַמִּשְׁתָּאִים.</p>
+</div>
+<a class="toc-link" href="#" rel="noopener" target="_blank">לְעַמּוּד 6 ←</a>
+</article>
+<article class="toc-card" style="grid-column: 1 / -1;">
+<div>
+<div class="toc-top">
+<span class="toc-page-num">עַמּוּד 7</span>
+<span class="toc-lines">שׁוּרוֹת 404–497</span>
+</div>
+<h3 class="toc-title">הַזֶּבַח לְאַתֵנָה וְהַיְּצִיאָה בַּמֶּרְכָּבָה לִסְפַּרְטָה</h3>
+<p class="toc-desc">הַקְרָבַת פָּרָה בַּת־שָׁנָה שֶׁקַּרְנֶיהָ צֻפּוּ בְּזָהָב, רְחִיצַת טֵלֵמָאכוֹס בִּידֵי פּוֹלִיקַסְטָה, וְהַמַּסָּע בַּמֶּרְכָּבָה דֶּרֶךְ פֶרַאי לְעֵבֶר סְפַּרְטָה.</p>
+</div>
+<a class="toc-link" href="#" rel="noopener" target="_blank">לְעַמּוּד 7 ←</a>
+</article>
+</section>
+<nav aria-label="ניווט בין שירים" class="chapter-nav">
+<a class="nav-btn" href="../book-02/index.html" rel="noopener">שִׁיר שֵׁנִי (β – בֵּיטָא) ←</a>
+<a class="nav-btn" href="page-01.html" rel="noopener">→ הַתְחִילוּ בְּעַמּוּד 1</a>
+</nav>
+<p class="footer-note">הָאוֹדִיסֵאָה לְהוֹמֵרוֹס — סֵפֶר מְאֻיָּר וּמְבֹאָר · תַּרְגּוּם יָשִׁיר מִן הַיְּוָנִית הָעַתִּיקָה עִם שְׁמִירָה עַל מִסְפּוּר הַשּׁוּרוֹת הַמְּקוֹרִי</p>
+</main>
+<div aria-label="תצוגה מוגדלת" aria-modal="true" class="lightbox" id="lightbox" role="dialog">
+<button aria-label="סגירה" class="lightbox-close" id="lightboxClose">×</button>
+<img alt="" id="lightboxImg" src=""/>
+</div>
+<script>
+    const lb = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lightboxImg');
+    document.querySelectorAll('[data-zoom]').forEach(img => {
+      img.addEventListener('click', () => {
+        if (!lb || !lbImg) return;
+        lbImg.src = img.src;
+        lbImg.alt = img.alt;
+        lb.classList.add('open');
+      });
+    });
+    if (lb) {
+      lb.addEventListener('click', e => {
+        if (e.target === lb || e.target.id === 'lightboxClose') {
+          lb.classList.remove('open');
+        }
+      });
+    }
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && lb) lb.classList.remove('open');
+    });
+  </script>
+
+  <script src="../assets/js/site-nav.js" data-root="../"></script>
+</body>
+</html>
