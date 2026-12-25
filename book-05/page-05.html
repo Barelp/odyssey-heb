@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+
+<html dir="rtl" lang="he">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>שִׁיר חֲמִישִׁי (ε) – עַמּוּד 5: סערת פוסידון וצעיף האלה אינו־לווקותאה</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;700&amp;family=Heebo:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --parchment: #f7f2e7;
+    --parchment-deep: #ede5d4;
+    --card-bg: #fffdf9;
+    --ink: #1e293b;
+    --ink-soft: #475569;
+    --espresso: #35281f;
+    --gold-light: #f4dfb6;
+    --gold-muted: #d6c7b2;
+    --gold-line: #b08338;
+    --terracotta: #9c4221;
+    --terracotta-bar: #7e3527;
+    --terracotta-soft: #f6e7e0;
+    --gold-soft: #f8f1e1;
+    --olive: #4a5d4e;
+    --border: #e5dac6;
+    --shadow: 0 6px 24px rgba(30, 41, 59, 0.06);
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    margin: 0;
+    padding: 0;
+    background: var(--parchment);
+    color: var(--ink);
+    font-family: 'Heebo', sans-serif;
+    line-height: 1.75;
+    direction: rtl;
+  }
+
+  .container {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 28px 20px 56px;
+  }
+
+  .page-header {
+    text-align: center;
+    margin-bottom: 24px;
+  }
+
+  .page-title {
+    margin: 4px 0 8px;
+    font-family: 'Frank Ruhl Libre', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.3;
+  }
+
+  .page-subtitle {
+    margin: 0 auto;
+    max-width: 680px;
+    color: var(--ink-soft);
+    font-size: 0.98rem;
+  }
+
+  .layout-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.55fr) minmax(290px, 1fr);
+    gap: 24px;
+    align-items: start;
+  }
+
+  .poem-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-top: 4px solid var(--terracotta-bar);
+    border-radius: 14px;
+    padding: 28px 26px 32px;
+    box-shadow: var(--shadow);
+  }
+
+  .speaker-label {
+    font-family: 'Heebo', sans-serif;
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: var(--terracotta);
+    letter-spacing: 0.02em;
+    margin: 22px 0 8px;
+    padding-bottom: 4px;
+    border-bottom: 1px dashed #e2d1b7;
+  }
+
+  .speaker-label:first-child { margin-top: 0; }
+
+  .verse-line {
+    display: grid;
+    grid-template-columns: 38px minmax(0, 1fr);
+    gap: 12px;
+    align-items: baseline;
+    padding: 4px 0;
+  }
+
+  .line-num {
+    font-family: 'Heebo', sans-serif;
+    font-size: 0.78rem;
+    color: #94a3b8;
+    text-align: left;
+    user-select: none;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .line-text {
+    font-family: 'Frank Ruhl Libre', serif;
+    font-size: 1.24rem;
+    line-height: 1.82;
+    color: var(--ink);
+  }
+
+  .line-text.opening::first-letter {
+    font-size: 2.35rem;
+    font-weight: 700;
+    color: var(--terracotta);
+    line-height: 0.9;
+    padding-left: 2px;
+  }
+
+  .term {
+    color: var(--terracotta);
+    border-bottom: 1.5px dotted var(--gold-line);
+    cursor: pointer;
+    font-weight: 500;
+    padding: 0 2px;
+    border-radius: 3px;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  .term:hover,
+  .term.active {
+    background: var(--gold-soft);
+    color: #7c2d12;
+  }
+
+  .notes-panel {
+    position: sticky;
+    top: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .notes-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 14px;
+    background: var(--parchment-deep);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+  }
+
+  .notes-header h2 {
+    margin: 0;
+    font-family: 'Frank Ruhl Libre', serif;
+    font-size: 1.25rem;
+    color: var(--ink);
+  }
+
+  .notes-count {
+    font-size: 0.8rem;
+    color: var(--olive);
+    font-weight: 700;
+  }
+
+  .note-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-right: 4px solid var(--gold-line);
+    border-radius: 10px;
+    padding: 14px 16px;
+    box-shadow: 0 3px 12px rgba(30, 41, 59, 0.04);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+  }
+
+  .note-card.active {
+    border-right-color: var(--terracotta);
+    background: #fff8ed;
+    box-shadow: 0 8px 22px rgba(156, 66, 33, 0.12);
+  }
+
+  .note-tag {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--olive);
+    background: #edf2ed;
+    padding: 2px 8px;
+    border-radius: 999px;
+    margin-bottom: 6px;
+  }
+
+  .note-title {
+    margin: 0 0 6px;
+    font-family: 'Frank Ruhl Libre', serif;
+    font-size: 1.12rem;
+    font-weight: 700;
+    color: var(--terracotta);
+  }
+
+  .note-body {
+    margin: 0;
+    font-size: 0.92rem;
+    color: var(--ink-soft);
+    line-height: 1.65;
+  }
+
+  .footer-note {
+    margin-top: 28px;
+    text-align: center;
+    font-size: 0.82rem;
+    color: #64748b;
+  }
+
+  @media (max-width: 860px) {
+    .layout-grid { grid-template-columns: 1fr; }
+    .notes-panel { position: static; }
+    .poem-card { padding: 20px 16px 24px; }
+    .line-text { font-size: 1.14rem; }
+    .page-title { font-size: 1.6rem; }
+  }
+
+    /* כפתורי ניווט תחתונים */
+    .chapter-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      margin: 2.5rem 0 0.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid #d8ccb8;
+    }
+
+    .chapter-nav .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 58px;
+      height: 48px;
+      padding: 0;
+      background-color: #2b211a;
+      color: #f4dfb6;
+      text-decoration: none;
+      border-radius: 10px;
+      border: 1.5px solid #b08338;
+      box-shadow: 0 4px 12px rgba(35, 29, 24, 0.16);
+      transition: background-color 0.2s ease, color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+    }
+
+    .chapter-nav .nav-btn:hover {
+      background-color: #8b3a2b;
+      color: #fcf9f2;
+      border-color: #b08338;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(139, 58, 43, 0.28);
+    }
+
+    .chapter-nav .nav-btn:focus-visible {
+      outline: 2px solid #b08338;
+      outline-offset: 3px;
+    }
+
+    .chapter-nav .nav-btn svg {
+      width: 22px;
+      height: 22px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2.2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      display: block;
+    }
+
+    /* באנר עליון קומפקטי לעמודי הקריאה */
+    header.reading-banner {
+      background: linear-gradient(135deg, #2b211a 0%, #3e2f24 100%);
+      color: #f7f2e7;
+      padding: 0.7rem 1.5rem;
+      margin: 0;
+      border-bottom: 3px solid #b08338;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.16);
+      text-align: right;
+    }
+
+    .reading-banner-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.15rem;
+    }
+
+    .reading-banner-meta {
+      margin: 0;
+      font-family: 'Heebo', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: #d6c7b2;
+      line-height: 1.35;
+      letter-spacing: 0.02em;
+    }
+
+    .reading-banner-title {
+      margin: 0;
+      font-family: 'Frank Ruhl Libre', serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: #f4dfb6;
+      line-height: 1.25;
+      letter-spacing: 0.01em;
+    }
+
+    .greek-meander {
+      height: 6px;
+      width: 100%;
+      border-top: none;
+      background-color: #8b3a2b;
+      background-image: repeating-linear-gradient(
+        90deg,
+        transparent,
+        transparent 10px,
+        rgba(247, 242, 231, 0.35) 10px,
+        rgba(247, 242, 231, 0.35) 12px
+      );
+      box-sizing: border-box;
+    }
+
+    @media (max-width: 768px) {
+      header.reading-banner {
+        position: static;
+        padding: 0.55rem 1rem;
+      }
+      .reading-banner-meta {
+        font-size: 0.74rem;
+      }
+      .reading-banner-title {
+        font-size: 1.12rem;
+      }
+    }
+  </style>
+</head>
+<body>
+<header class="reading-banner">
+  <div class="reading-banner-inner">
+    <p class="reading-banner-meta">הָאוֹדִיסֵאָה • שִׁיר חֲמִישִׁי (ε) • עַמּוּד 5</p>
+    <h1 class="reading-banner-title">סְעָרַת פּוֹסֵידוֹן וְצָעִיף הָאֵלָה אִינוֹ־לֵוּקוֹתֵאָה</h1>
+  </div>
+</header>
+<div aria-hidden="true" class="greek-meander"></div>
+<main class="container">
+<div class="page-header">
+<h2 class="page-title">סערת פוסידון וצעיף האלה אינו־לווקותאה</h2>
+<p class="page-subtitle">פוסידון השב מארץ האתיופים מבחין באודיסאוס ומשלח בו סערת אימים; הרפסודה נשברת ואודיסאוס מקונן על מר גורלו, עד שאלת הים אינו־לווקותאה מושיטה לו צעיף קסום.</p>
+</div>
+<div class="layout-grid">
+<section aria-label="נוסח השיר" class="poem-card">
+<div class="speaker-label">זַעַם פּוֹסֵידוֹן וְהַסְּעָרָה בַּיָּם</div>
+<div class="verse-line" id="line-282">
+<span class="line-num">282</span>
+<span class="line-text opening">וְשַׁלִּיט מַרְעִיד־הָאָרֶץ, בְּשׁוּבוֹ מֵאֶרֶץ הָאֶתְיוֹפִים,</span>
+</div>
+<div class="verse-line" id="line-283">
+<span class="line-num">283</span>
+<span class="line-text">רָאָה אוֹתוֹ מֵרָחוֹק מֵ<span class="term" data-note="solymi-mountains">הָרֵי הַסּוֹלִימִים</span> — כִּי נִגְלָה לְעֵינָיו</span>
+</div>
+<div class="verse-line" id="line-284">
+<span class="line-num">284</span>
+<span class="line-text">שָׁט עַל פְּנֵי הַיָּם. וְחָרָה לוֹ בְּלִבּוֹ עוֹד יוֹתֵר;</span>
+</div>
+<div class="verse-line" id="line-285">
+<span class="line-num">285</span>
+<span class="line-text">הוּא נִעְנֵעַ רֹאשׁוֹ וְדִבֵּר אֶל נַפְשׁוֹ:</span>
+</div>
+<div class="verse-line" id="line-286">
+<span class="line-num">286</span>
+<span class="line-text">״אָהּ! אָכֵן שִׁנּוּ הָאֵלִים אֶת מַחְשַׁבְתָּם אַחֶרֶת</span>
+</div>
+<div class="verse-line" id="line-287">
+<span class="line-num">287</span>
+<span class="line-text">בְּעִנְיַן אוֹדִיסֵאוּס בִּהְיוֹתִי אֵצֶל הָאֶתְיוֹפִים!</span>
+</div>
+<div class="verse-line" id="line-288">
+<span class="line-num">288</span>
+<span class="line-text">וְהִנֵּה הוּא קָרוֹב לְאֶרֶץ הַפַּיָּאקִים, שָׁם נִגְזַר לוֹ</span>
+</div>
+<div class="verse-line" id="line-289">
+<span class="line-num">289</span>
+<span class="line-text">לְהִמָּלֵט מִקֵּץ מְצוּקוֹתָיו הָרַבּוֹת שֶׁפָּקְדוּ אוֹתוֹ.</span>
+</div>
+<div class="verse-line" id="line-290">
+<span class="line-num">290</span>
+<span class="line-text">אַךְ עוֹד אֲמַלֵּא אוֹתוֹ צָרוֹת עַד שָׂבְעָה!״</span>
+</div>
+<div class="verse-line" id="line-291">
+<span class="line-num">291</span>
+<span class="line-text">כָּךְ אָמַר, אָסַף עֲנָנִים וְהִסְעִיר אֶת הַיָּם</span>
+</div>
+<div class="verse-line" id="line-292">
+<span class="line-num">292</span>
+<span class="line-text">בְּאָחְזוֹ בְּקִלְשׁוֹנוֹ בְּיָדָיו; וְהֵעִיר אֶת כָּל סוּפוֹת</span>
+</div>
+<div class="verse-line" id="line-293">
+<span class="line-num">293</span>
+<span class="line-text">כָּל מִינֵי הָרוּחוֹת, וְכִסָּה בַּעֲנָנִים</span>
+</div>
+<div class="verse-line" id="line-294">
+<span class="line-num">294</span>
+<span class="line-text">אֶת הָאָרֶץ וְהַיָּם יַחְדָּו; וְלַיְלָה צָנַח מִן הַשָּׁמַיִם.</span>
+</div>
+<div class="verse-line" id="line-295">
+<span class="line-num">295</span>
+<span class="line-text"><span class="term" data-note="four-winds">אֶוּרוֹס וְנוֹטוֹס</span> הִתְנַגְּשׁוּ יַחַד, וְזֶפִירוֹס קְשֵׁה־הַמַּשָּׁב</span>
+</div>
+<div class="verse-line" id="line-296">
+<span class="line-num">296</span>
+<span class="line-text">וּבוֹרֵאָס יְלִיד־הָאֶתֶר, מְגַלְגֵּל גַּל אַדִּיר.</span>
+</div>
+<div class="speaker-label">קִינַת אוֹדִיסֵאוּס וְשֶׁבֶר הָרַפְסוֹדָה</div>
+<div class="verse-line" id="line-297">
+<span class="line-num">297</span>
+<span class="line-text">אָז רָפוּ בִּרְכֵּי אוֹדִיסֵאוּס וְלִבּוֹ הָאָהוּב,</span>
+</div>
+<div class="verse-line" id="line-298">
+<span class="line-num">298</span>
+<span class="line-text">וּבְאַנְחָה כְּבֵדָה אָמַר אֶל רוּחוֹ גְּדוֹלַת־הַלֵּב:</span>
+</div>
+<div class="verse-line" id="line-299">
+<span class="line-num">299</span>
+<span class="line-text">״אוֹי לִי הָאֻמְלָל! מֶה יִהְיֶה עָלַי בְּסוֹפוֹ שֶׁל דָּבָר?</span>
+</div>
+<div class="verse-line" id="line-300">
+<span class="line-num">300</span>
+<span class="line-text">חוֹשֵׁשׁ אֲנִי שֶׁאֱמֶת גְּמוּרָה דִּבְּרָה הָאֵלָה</span>
+</div>
+<div class="verse-line" id="line-301">
+<span class="line-num">301</span>
+<span class="line-text">שֶׁאָמְרָה כִּי בַּיָּם, בְּטֶרֶם אַגִּיעַ לְאֶרֶץ מוֹלַדְתִּי,</span>
+</div>
+<div class="verse-line" id="line-302">
+<span class="line-num">302</span>
+<span class="line-text">אֶשְׂבַּע יִסּוּרִים — וְהִנֵּה הַכֹּל מִתְגַּשֵּׁם עַכְשָׁו!</span>
+</div>
+<div class="verse-line" id="line-303">
+<span class="line-num">303</span>
+<span class="line-text">בְּאֵילוּ עֲנָנִים מַכְתִּיר זֵאוּס אֶת הַשָּׁמַיִם הָרְחָבִים</span>
+</div>
+<div class="verse-line" id="line-304">
+<span class="line-num">304</span>
+<span class="line-text">וּמַסְעִיר אֶת הַיָּם, וְשׁוֹעֲטוֹת סוּפוֹת</span>
+</div>
+<div class="verse-line" id="line-305">
+<span class="line-num">305</span>
+<span class="line-text">כָּל מִינֵי הָרוּחוֹת! עַכְשָׁו וַדַּאי לִי אֲבַדּוֹן תָּלוּל.</span>
+</div>
+<div class="verse-line" id="line-306">
+<span class="line-num">306</span>
+<span class="line-text"><span class="term" data-note="thrice-blessed">אַשְׁרֵיהֶם פִּי שְׁלוֹשָׁה וּפִי אַרְבָּעָה הַדָּנָאִים</span> שֶׁנָּפְלוּ אָז</span>
+</div>
+<div class="verse-line" id="line-307">
+<span class="line-num">307</span>
+<span class="line-text">בִּטְרוֹיָה הָרְחָבָה, בְּשֵׁרוּתָם אֶת בְּנֵי אַטְרֵאוּס!</span>
+</div>
+<div class="verse-line" id="line-308">
+<span class="line-num">308</span>
+<span class="line-text">הַלְוַאי שֶׁגַּם אֲנִי מַתִּי וּפָגַשְׁתִּי אֶת גּוֹרָלִי</span>
+</div>
+<div class="verse-line" id="line-309">
+<span class="line-num">309</span>
+<span class="line-text">בְּאוֹתוֹ הַיּוֹם שֶׁבּוֹ רַבִּים מִן הַטְּרוֹיָנִים הֵטִילוּ עָלַי</span>
+</div>
+<div class="verse-line" id="line-310">
+<span class="line-num">310</span>
+<span class="line-text">חֲנִיתוֹת מְחֻדְּדוֹת־נְחֹשֶׁת סְבִיב <span class="term" data-note="achilles-body">בֶּן־פֵּלֵאוּס הַחָלָל</span>!</span>
+</div>
+<div class="verse-line" id="line-311">
+<span class="line-num">311</span>
+<span class="line-text">אָז הָיִיתִי זוֹכֶה לִקְבוּרַת כָּבוֹד, וְהָאֲכָאִים הָיוּ מַעֲלִים אֶת תְּהִלָּתִי;</span>
+</div>
+<div class="verse-line" id="line-312">
+<span class="line-num">312</span>
+<span class="line-text">אַךְ עַתָּה נִגְזַר עָלַי לְהִסָּפוֹת בְּמָוֶת עָלוּב!״</span>
+</div>
+<div class="verse-line" id="line-313">
+<span class="line-num">313</span>
+<span class="line-text">עוֹדוֹ מְדַבֵּר, וְגַל אַדִּיר הִכָּה בּוֹ מִלְמַעְלָה</span>
+</div>
+<div class="verse-line" id="line-314">
+<span class="line-num">314</span>
+<span class="line-text">בְּסַעֲרָה נוֹרָאָה, וְסִחְרֵר אֶת הָרַפְסוֹדָה סָבִיב.</span>
+</div>
+<div class="verse-line" id="line-315">
+<span class="line-num">315</span>
+<span class="line-text">הוּא עַצְמוֹ נָפַל רָחוֹק מִן הָרַפְסוֹדָה, וְאֶת הַהֶגֶה</span>
+</div>
+<div class="verse-line" id="line-316">
+<span class="line-num">316</span>
+<span class="line-text">שִׁמֵּט מִיָּדָיו; וְתָרְנוֹ נִשְׁבַּר בְּאֶמְצָעוֹ</span>
+</div>
+<div class="verse-line" id="line-317">
+<span class="line-num">317</span>
+<span class="line-text">מִסּוּפַת הָאֵימִים שֶׁל הָרוּחוֹת הַמִּתְעַרְבְּלוֹת;</span>
+</div>
+<div class="verse-line" id="line-318">
+<span class="line-num">318</span>
+<span class="line-text">וְרָחוֹק הֻשְׁלְכוּ הַמִּפְרָשׂ וְהַסְּקַרְיָה אֶל תּוֹךְ הַיָּם.</span>
+</div>
+<div class="verse-line" id="line-319">
+<span class="line-num">319</span>
+<span class="line-text">זְמַן רַב הִשְׁקִיעַ אוֹתוֹ הַגַּל מִתַּחַת לַמַּיִם, וְלֹא יָכֹל</span>
+</div>
+<div class="verse-line" id="line-320">
+<span class="line-num">320</span>
+<span class="line-text">לַעֲלוֹת מַהֵר מִתַּחַת לִסְעָרַת הַגַּל הָעָצוּם —</span>
+</div>
+<div class="verse-line" id="line-321">
+<span class="line-num">321</span>
+<span class="line-text">כִּי הַבְּגָדִים שֶׁנָּתְנָה לוֹ קָלִיפְּסוֹ הָאֱלֹהִית הִכְבִּידוּ עָלָיו.</span>
+</div>
+<div class="verse-line" id="line-322">
+<span class="line-num">322</span>
+<span class="line-text">בְּאִחוּר עָלָה לְבַסּוֹף, וְיָרַק מִפִּיו מֵי־מֶלַח</span>
+</div>
+<div class="verse-line" id="line-323">
+<span class="line-num">323</span>
+<span class="line-text">מָרִים, שֶׁקָּלְחוּ מֵרֹאשׁוֹ בְּשֶׁפַע.</span>
+</div>
+<div class="verse-line" id="line-324">
+<span class="line-num">324</span>
+<span class="line-text">אַךְ גַּם כָּךְ לֹא שָׁכַח אֶת הָרַפְסוֹדָה, אַף שֶׁהָיָה תָּשׁוּשׁ,</span>
+</div>
+<div class="verse-line" id="line-325">
+<span class="line-num">325</span>
+<span class="line-text">אֶלָּא הִסְתָּעֵר אַחֲרֶיהָ בַּגַּלִּים וְאָחַז בָּהּ,</span>
+</div>
+<div class="verse-line" id="line-326">
+<span class="line-num">326</span>
+<span class="line-text">וְיָשַׁב בְּאֶמְצָעָהּ בְּנַסּוֹתוֹ לְהִמָּלֵט מִקֵּץ הַמָּוֶת.</span>
+</div>
+<div class="verse-line" id="line-327">
+<span class="line-num">327</span>
+<span class="line-text">וְהַגַּל הָעָצוּם טִלְטֵל אוֹתָהּ בַּזֶּרֶם הֵנָּה וָהֵנָּה:</span>
+</div>
+<div class="verse-line" id="line-328">
+<span class="line-num">328</span>
+<span class="line-text">כְּמוֹ שֶׁ<span class="term" data-note="thistle-simile">רוּחַ צָפוֹן שֶׁל סְתָו סוֹחֶפֶת קוֹצִים</span></span>
+</div>
+<div class="verse-line" id="line-329">
+<span class="line-num">329</span>
+<span class="line-text">עַל פְּנֵי הַמִּישׁוֹר, וְהֵם סְבוּכִים זֶה בָּזֶה בִּצְפִיפוּת,</span>
+</div>
+<div class="verse-line" id="line-330">
+<span class="line-num">330</span>
+<span class="line-text">כָּךְ נָשְׂאוּ הָרוּחוֹת אֶת הָרַפְסוֹדָה עַל הַיָּם הֵנָּה וָהֵנָּה:</span>
+</div>
+<div class="verse-line" id="line-331">
+<span class="line-num">331</span>
+<span class="line-text">פַּעַם הֵטִיל אוֹתָהּ נוֹטוֹס לִידֵי בוֹרֵאָס לְטַלְטֵל,</span>
+</div>
+<div class="verse-line" id="line-332">
+<span class="line-num">332</span>
+<span class="line-text">וּפַעַם מָסַר אוֹתָהּ אֶוּרוֹס לְזֶפִירוֹס לִרְדֹּף אַחֲרֶיהָ.</span>
+</div>
+<div class="speaker-label">הִתְגַּלּוּת אִינוֹ־לֵוּקוֹתֵאָה וְצָעִיף הַיְּשׁוּעָה</div>
+<div class="verse-line" id="line-333">
+<span class="line-num">333</span>
+<span class="line-text">וַתֵּרֶא אוֹתוֹ בַּת־קַדְמוֹס, <span class="term" data-note="ino-leucothea">אִינוֹ</span> יְפַת־הַקַּרְסֻלַּיִם,</span>
+</div>
+<div class="verse-line" id="line-334">
+<span class="line-num">334</span>
+<span class="line-text">לֵוּקוֹתֵאָה, שֶׁלְּפָנִים הָיְתָה בַּת־תְּמוּתָה מְדַבֶּרֶת בִּשְׂפַת אֱנוֹשׁ,</span>
+</div>
+<div class="verse-line" id="line-335">
+<span class="line-num">335</span>
+<span class="line-text">וְעַתָּה בִּמְצוֹלוֹת הַיָּם זָכְתָה לִכְבוֹד הָאֵלִים.</span>
+</div>
+<div class="verse-line" id="line-336">
+<span class="line-num">336</span>
+<span class="line-text">הִיא רִחֲמָה עַל אוֹדִיסֵאוּס הַטּוֹעֶה וְהַמְּיֻסָּר;</span>
+</div>
+<div class="verse-line" id="line-337">
+<span class="line-num">337</span>
+<span class="line-text">בִּדְמוּת שַׁחֲפִית־יָם הֵגִיחָה בְּעוֹפְפָהּ מִן הַמַּיִם,</span>
+</div>
+<div class="verse-line" id="line-338">
+<span class="line-num">338</span>
+<span class="line-text">נָחֲתָה עַל הָרַפְסוֹדָה וְדִבְּרָה אֵלָיו אֶת הַדְּבָרִים הָאֵלֶּה:</span>
+</div>
+<div class="verse-line" id="line-339">
+<span class="line-num">339</span>
+<span class="line-text">״אֻמְלָל, מַדּוּעַ כָּל כָּךְ פּוֹסֵידוֹן מַרְעִיד־הָאָרֶץ</span>
+</div>
+<div class="verse-line" id="line-340">
+<span class="line-num">340</span>
+<span class="line-text"><span class="term" data-note="odysseus-pun">קָצַף עָלֶיךָ</span> בְּאֵימָה כָּזֹאת וְנוֹטֵעַ לְךָ רָעוֹת רַבּוֹת?</span>
+</div>
+<div class="verse-line" id="line-341">
+<span class="line-num">341</span>
+<span class="line-text">אַךְ לֹא יַשְׁמִידְךָ, אַף כִּי מִשְׁתּוֹקֵק הוּא לְכָךְ מְאֹד!</span>
+</div>
+<div class="verse-line" id="line-342">
+<span class="line-num">342</span>
+<span class="line-text">עֲשֵׂה אֵפוֹא כָּךְ — וְנִרְאֶה לִי שֶׁאֵינְךָ חֲסַר־תְּבוּנָה:</span>
+</div>
+<div class="verse-line" id="line-343">
+<span class="line-num">343</span>
+<span class="line-text">פְּשֹׁט אֶת הַבְּגָדִים הָאֵלֶּה וְהַנַּח לָרַפְסוֹדָה לְהִסָּחֵף בָּרוּחוֹת;</span>
+</div>
+<div class="verse-line" id="line-344">
+<span class="line-num">344</span>
+<span class="line-text">וּשְׂחֵה בְּיָדֶיךָ וַחֲתֹר אֶל חוֹף הַשִּׁיבָה</span>
+</div>
+<div class="verse-line" id="line-345">
+<span class="line-num">345</span>
+<span class="line-text">בְּאֶרֶץ הַפַּיָּאקִים, שָׁם נִגְזַר לְךָ לְהִמָּלֵט.</span>
+</div>
+<div class="verse-line" id="line-346">
+<span class="line-num">346</span>
+<span class="line-text">קַח וּפְרֹשׂ מִתַּחַת לְחָזְךָ אֶת <span class="term" data-note="magic-veil">הַצָּעִיף</span> הַזֶּה</span>
+</div>
+<div class="verse-line" id="line-347">
+<span class="line-num">347</span>
+<span class="line-text">הָאַלְמָוֶתִי — וְאֵין לְךָ לְפַחֵד מִפֶּגַע אוֹ מֵאֲבַדּוֹן.</span>
+</div>
+<div class="verse-line" id="line-348">
+<span class="line-num">348</span>
+<span class="line-text">אַךְ בְּרֶגַע שֶׁתִּגַּע בְּיָדֶיךָ בַּיַּבָּשָׁה,</span>
+</div>
+<div class="verse-line" id="line-349">
+<span class="line-num">349</span>
+<span class="line-text">הַתֵּר אוֹתוֹ וְהַשְׁלֵךְ חֲזָרָה אֶל הַיָּם כְּהֵה־הַיַּיִן</span>
+</div>
+<div class="verse-line" id="line-350">
+<span class="line-num">350</span>
+<span class="line-text">רָחוֹק מִן הַיַּבָּשָׁה, וְאַתָּה הַסֵּב אֶת פָּנֶיךָ הַצִּדָּה.״</span>
+</div>
+<div class="verse-line" id="line-351">
+<span class="line-num">351</span>
+<span class="line-text">כָּךְ אָמְרָה הָאֵלָה וְנָתְנָה לוֹ אֶת הַצָּעִיף,</span>
+</div>
+<div class="verse-line" id="line-352">
+<span class="line-num">352</span>
+<span class="line-text">וְהִיא עַצְמָהּ צָלְלָה שׁוּב אֶל הַיָּם הַגּוֹעֵשׁ</span>
+</div>
+<div class="verse-line" id="line-353">
+<span class="line-num">353</span>
+<span class="line-text">בִּדְמוּת שַׁחֲפִית; וְגַל כֵּהֶה כִּסָּה אוֹתָהּ.</span>
+</div>
+<div class="speaker-label">הִתְלַבְּטוּת אוֹדִיסֵאוּס עַל הָרַפְסוֹדָה</div>
+<div class="verse-line" id="line-354">
+<span class="line-num">354</span>
+<span class="line-text">וְאוֹדִיסֵאוּס הָאֱלֹהִי רַב־הַסֵּבֶל שָׁקַל בְּלִבּוֹ,</span>
+</div>
+<div class="verse-line" id="line-355">
+<span class="line-num">355</span>
+<span class="line-text">וּבְאַנְחָה כְּבֵדָה אָמַר אֶל רוּחוֹ גְּדוֹלַת־הַלֵּב:</span>
+</div>
+<div class="verse-line" id="line-356">
+<span class="line-num">356</span>
+<span class="line-text">״אוֹי לִי! שֶׁמָּא רוֹקֵם לִי שׁוּב אֶחָד הָאֵלִים</span>
+</div>
+<div class="verse-line" id="line-357">
+<span class="line-num">357</span>
+<span class="line-text">מִרְמָה, בְּצַוּוֹתוֹ עָלַי לָרֶדֶת מִן הָרַפְסוֹדָה!</span>
+</div>
+<div class="verse-line" id="line-358">
+<span class="line-num">358</span>
+<span class="line-text">לֹא אֶשְׁמַע עוֹד בְּקוֹלָהּ — כִּי רָחוֹק רָאֲתָה עֵינִי</span>
+</div>
+<div class="verse-line" id="line-359">
+<span class="line-num">359</span>
+<span class="line-text">אֶת הָאָרֶץ, שָׁם אָמְרָה כִּי אֶמָּלֵט.</span>
+</div>
+<div class="verse-line" id="line-360">
+<span class="line-num">360</span>
+<span class="line-text">כָּךְ אֵפוֹא אֶעֱשֶׂה, וְזֶה נִרְאֶה לִי הַטּוֹב בְּיוֹתֵר:</span>
+</div>
+<div class="verse-line" id="line-361">
+<span class="line-num">361</span>
+<span class="line-text">כָּל עוֹד הַקּוֹרוֹת אֲחוּזוֹת בַּמַּחְבָּרִים,</span>
+</div>
+<div class="verse-line" id="line-362">
+<span class="line-num">362</span>
+<span class="line-text">אֶשָּׁאֵר כָּאן וְאֶסְבֹּל אֶת הַמַּכְאוֹבִים;</span>
+</div>
+<div class="verse-line" id="line-363">
+<span class="line-num">363</span>
+<span class="line-text">וּכְשֶׁיְּרַסֵּק הַגַּל אֶת רַפְסוֹדָתִי —</span>
+</div>
+<div class="verse-line" id="line-364">
+<span class="line-num">364</span>
+<span class="line-text">אָז אֶשְׂחֶה, שֶׁהֲרֵי אֵין עֵצָה טוֹבָה מִזֹּאת.״</span>
+</div>
+</section>
+<aside aria-label="ביאורים" class="notes-panel">
+<div class="notes-header">
+<h2>בֵּאוּרִים וְהַרְחָבוֹת</h2>
+<span class="notes-count">8 בֵּאוּרִים</span>
+</div>
+<article class="note-card" id="solymi-mountains">
+<span class="note-tag">גיאוגרפיה</span>
+<h3 class="note-title">הָרֵי הַסּוֹלִימִים</h3>
+<p class="note-body">רֶכֶס הָרִים בְּלִיקִיָּה (דְּרוֹם־מַעֲרַב אַנַטוֹלְיָה). מִמְּרוֹמָיו, בְּשׁוּבוֹ מִמִּשְׁתֵּה הָאֶתְיוֹפִים בַּמִּזְרָח הָרָחוֹק, מַשְׁקִיף פּוֹסֵידוֹן עַל פְּנֵי הַיָּם הַתִּיכוֹן כֻּלּוֹ וּמְזַהֶה אֶת אוֹדִיסֵאוּס.</p>
+</article>
+<article class="note-card" id="four-winds">
+<span class="note-tag">מיתוס</span>
+<h3 class="note-title">אַרְבַּע הָרוּחוֹת</h3>
+<p class="note-body">פּוֹסֵידוֹן מְשַׁחְרֵר בְּבַת־אַחַת אֶת כָּל אַרְבַּע הָרוּחוֹת הַקְּלָאסִיּוֹת: אֶוּרוֹס (מִזְרָחִית), נוֹטוֹס (דְּרוֹמִית), זֶפִירוֹס (מַעֲרָבִית) וּבוֹרֵאָס (צְפוֹנִית) — תֵּאוּר הַסְּעָרָה הַקָּדוּם וְהַמַּרְשִׁים בְּיוֹתֵר בַּשִּׁירָה הָאֵירוֹפִית (שֶׁוֶּרְגִּילְיוּס חִקָּה בְּ״אֵינֵאִיס״).</p>
+</article>
+<article class="note-card" id="thrice-blessed">
+<span class="note-tag">תרבות</span>
+<h3 class="note-title">״אַשְׁרֵי הַנּוֹפְלִים בִּטְרוֹיָה״</h3>
+<p class="note-body">לְפִי תְּפִיסַת הַכָּבוֹד הַהוֹמֵרִית, מָוֶת בַּיָּם לְלֹא קְבוּרָה וּמַצֵּבָה הוּא הָאֵימָה הַגְּדוֹלָה בְּיוֹתֵר — כִּי הוּא מוֹחֵק אֶת הַתְּהִלָּה (κλέος). לָכֵן מְקַנֵּא אוֹדִיסֵאוּס בַּגִּבּוֹרִים שֶׁזָּכוּ לְמוֹת קְרָב מְכֻבָּד.</p>
+</article>
+<article class="note-card" id="achilles-body">
+<span class="note-tag">מיתוס</span>
+<h3 class="note-title">הַקְּרָב סְבִיב גּוּפַת אֲכִילֵס</h3>
+<p class="note-body">אִזְכּוּר לַקְּרָב הָעַז לְחִלּוּץ גּוּפַת אֲכִילֵס (בֶּן־פֵּלֵאוּס) מִידֵי הַטְּרוֹיָנִים, שֶׁבּוֹ חָפָה אוֹדִיסֵאוּס עַל אַיָּאס הַנּוֹשֵׂא אֶת הַגּוּפָה הַחֲלָלָה — מַעֲשֶׂה גְּבוּרָה שֶׁהִקְנָה לוֹ אֶת שִׁרְיוֹן אֲכִילֵס.</p>
+</article>
+<article class="note-card" id="thistle-simile">
+<span class="note-tag">שירה</span>
+<h3 class="note-title">מָשַׁל הַקּוֹצִים הַסְּחוּפִים בַּסְּתָו</h3>
+<p class="note-body">דִּמּוּי הוֹמֵרִי חַד מֵעוֹלַם הַיַּבָּשָׁה הַמַּמְחִישׁ אֶת חֹסֶר הָאוֹנִים שֶׁל הָרַפְסוֹדָה: הָרוּחוֹת מִתְמַסְּרוֹת בָּהּ כְּבִכְדוּר קוֹצִים יְבֵשִׁים הַנִּסְחָף בְּמִישׁוֹר סְתָוִי.</p>
+</article>
+<article class="note-card" id="ino-leucothea">
+<span class="note-tag">מיתוס</span>
+<h3 class="note-title">אִינוֹ־לֵוּקוֹתֵאָה</h3>
+<p class="note-body">בַּת קַדְמוֹס מֶלֶךְ תֶּבַּאי, שֶׁקָּפְצָה לַיָּם מִשִּׁגָּעוֹן שֶׁהִטִּילָה הֵרָה וְהָפְכָה לְאֵלַת יָם חוֹמֶלֶת בְּשֵׁם לֵוּקוֹתֵאָה (״הָאֵלָה הַלְּבָנָה״), מְגִנַּת הַסַּפָּנִים בִּמְצוּקָה.</p>
+</article>
+<article class="note-card" id="odysseus-pun">
+<span class="note-tag">לשון</span>
+<h3 class="note-title">מִשְׂחַק הַמִּלִּים בְּשֵׁם אוֹדִיסֵאוּס</h3>
+<p class="note-body">בַּיְּוָנִית (שׁוּרָה 340): ὠδύσατ᾽ (״קָצַף / שָׂנָא״) — מִשְׂחַק לָשׁוֹן מֻבְהָק עִם הַשֵּׁם Ὀδυσσεύς (״אִישׁ הַקֶּצֶף / הַנִּרְדָּף בְּחֲרוֹן הָאֵלִים״).</p>
+</article>
+<article class="note-card" id="magic-veil">
+<span class="note-tag">מיתוס</span>
+<h3 class="note-title">הַצָּעִיף הַקָּסוּם (κρήδεμνον)</h3>
+<p class="note-body">צָעִיף הָרֹאשׁ הָאַלְמָוֶתִי שֶׁל לֵוּקוֹתֵאָה, הַמְּגִן עַל אוֹדִיסֵאוּס מִטְּבִיעָה. הַדְּרִישָׁה לְהַשְׁלִיכוֹ חֲזָרָה לַיָּם בְּהַסָּבַת פָּנִים הִיא מִנְהָג פֻּלְחָנִי עַתִּיק שֶׁל כָּבוֹד וְיִרְאָה כְּלַפֵּי כֹּחוֹת אֱלֹהִיִּים.</p>
+</article>
+</aside>
+</div>
+    <nav class="chapter-nav" aria-label="ניווט בין עמודים">
+      <a class="nav-btn" href="page-04.html" aria-label="חזרה אל עמוד 4" title="חזרה אל עמוד 4">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <a class="nav-btn" href="page-06.html" aria-label="המשך אל עמוד 6" title="המשך אל עמוד 6">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+      </a>
+    </nav>
+<p class="footer-note">תַּרְגּוּם יָשִׁיר מִן הַמָּקוֹר הַיְּוָנִי הָעַתִּיק עִם שְׁמִירָה עַל מִסְפּוּר הַשּׁוּרוֹת הַמְּקוֹרִי · מַהֲדוּרָה מְבֹאֶרֶת בְּעִבְרִית</p>
+</main>
+<script>
+  document.querySelectorAll('.term').forEach(el => {
+    el.addEventListener('click', () => {
+      const targetId = el.getAttribute('data-note');
+      document.querySelectorAll('.term.active').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.note-card.active').forEach(c => c.classList.remove('active'));
+      el.classList.add('active');
+      const card = document.getElementById(targetId);
+      if (card) {
+        card.classList.add('active');
+        card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    });
+  });
+</script>
+  <script src="../assets/js/site-nav.js?v=3" data-root="../"></script>
+</body>
+</html>
