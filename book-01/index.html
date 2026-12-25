@@ -242,111 +242,65 @@
       color: var(--ink-primary);
     }
 
-    /* כרטיסי תוכן העניינים לפי עמודים */
+    /* מפתח העמודים */
     .toc-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 2rem;
+    }
+
+    .toc-item {
       display: flex;
       flex-direction: column;
-      gap: 1.15rem;
-    }
-
-    .toc-card {
-      background: linear-gradient(to left, #fcf9f2, #f8efe0);
+      gap: 4px;
+      background: var(--bg-card);
       border: 1px solid var(--border-subtle);
-      border-right: 5px solid var(--accent-terracotta);
-      border-radius: 10px;
-      padding: 1.4rem 1.8rem;
-      box-shadow: 0 4px 12px rgba(35, 29, 24, 0.05);
-      display: grid;
-      grid-template-columns: 150px 1fr 220px;
-      gap: 1.5rem;
-      align-items: center;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      border-right: 4px solid var(--accent-terracotta);
+      border-radius: 12px;
+      padding: 14px 18px;
+      text-decoration: none;
+      color: inherit;
+      box-shadow: 0 3px 12px rgba(53, 40, 31, 0.04);
+      transition: transform 0.15s ease, box-shadow 0.2s ease, border-color 0.2s ease;
     }
 
-    .toc-card:hover {
-      transform: translateX(-4px);
-      box-shadow: 0 6px 18px rgba(35, 29, 24, 0.1);
+    .toc-item:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(126, 53, 39, 0.1);
+      border-right-color: var(--accent-gold);
     }
 
-    @media (max-width: 900px) {
-      .toc-card {
-        grid-template-columns: 1fr;
-        gap: 0.8rem;
-      }
-    }
-
-    .page-num-box {
-      text-align: center;
-      background: var(--accent-terracotta);
-      color: #fff;
-      border: 1px solid var(--accent-terracotta);
-      border-radius: 8px;
-      padding: 0.75rem 0.5rem;
-    }
-
-    .page-num-box .page-label {
-      display: block;
-      font-family: 'Frank Ruhl Libre', serif;
-      font-size: 1.35rem;
-      font-weight: 700;
-    }
-
-    .page-num-box .lines-range {
-      display: block;
-      font-size: 0.8rem;
-      opacity: 0.92;
-      margin-top: 0.15rem;
-    }
-
-    .toc-content h3 {
-      font-family: 'Frank Ruhl Libre', serif;
-      font-size: 1.35rem;
-      color: var(--ink-primary);
-      margin-bottom: 0.35rem;
-    }
-
-    .toc-content p {
-      font-size: 0.94rem;
-      color: var(--ink-secondary);
-      line-height: 1.6;
+    .toc-item:last-child:nth-child(odd) {
+      grid-column: 1 / -1;
     }
 
     .toc-meta {
       display: flex;
-      flex-direction: column;
-      gap: 0.45rem;
-      border-right: 1px dashed var(--border-subtle);
-      padding-right: 1rem;
-      font-size: 0.84rem;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      color: var(--accent-olive);
+      font-weight: 700;
+    }
+
+    .toc-title {
+      font-family: 'Frank Ruhl Libre', serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+
+    .toc-desc {
+      font-size: 0.9rem;
+      color: var(--ink-secondary);
+      line-height: 1.5;
     }
 
     @media (max-width: 900px) {
-      .toc-meta {
-        border-right: none;
-        border-top: 1px dashed var(--border-subtle);
-        padding-right: 0;
-        padding-top: 0.75rem;
+      .toc-grid {
+        grid-template-columns: 1fr;
       }
-    }
-
-    .status-badge {
-      display: inline-block;
-      padding: 0.22rem 0.65rem;
-      border-radius: 4px;
-      font-weight: 700;
-      font-size: 0.78rem;
-      width: fit-content;
-      background-color: #dce8dd;
-      color: #2c4a32;
-      border: 1px solid #9bb8a0;
-    }
-
-    .location-tag {
-      color: var(--ink-secondary);
-    }
-
-    .location-tag strong {
-      color: var(--accent-terracotta);
     }
 
     /* מפתח מושגים מרכזיים בשיר הראשון */
@@ -516,116 +470,46 @@
 </section>
 <!-- רשימת העמודים -->
 <div class="section-heading">
-<span class="badge">מַפְתֵּחַ הָעַמּוּדִים</span>
-<h2>חֲלֻקַּת הַשִּׁיר הָרִאשׁוֹן לְעַמּוּדֵי קְרִיאָה מְאֻיָּרִים</h2>
+<span class="badge">7 עַמּוּדִים</span>
+<h2>מַפְתֵּחַ הָעַמּוּדִים</h2>
 </div>
-<div class="toc-grid">
-<!-- עמוד 1 -->
-<article class="toc-card">
-<div class="page-num-box">
-<span class="page-label">עַמּוּד 1</span>
-<span class="lines-range">שׁוּרוֹת 1–43</span>
-</div>
-<div class="toc-content">
-<h3>מוֹעֶצֶת הָאֵלִים וְשִׁבְיוֹ שֶׁל אוֹדִיסֵאוּס</h3>
-<p>הַפְּנִיָּה אֶל הַמּוּזָה עַל ״הָאִישׁ רַב־הַתַּחְבּוּלוֹת״, שִׁבְיוֹ שֶׁל אוֹדִיסֵאוּס בְּאִי קָלִיפְּסוֹ בְּהֵעָדְרוֹ שֶׁל פּוֹסֵידוֹן, וּנְאוּם זֶאוּס עַל גּוֹרָלוֹ שֶׁל אֵיגִיסְתוֹס שֶׁנִּרְצַח בִּידֵי אוֹרֶסְטֵס.</p>
-</div>
-<div class="toc-meta">
-<span class="status-badge">✓ מוּכָן וּמְאֻיָּר</span>
-<span class="location-tag"><strong>זִירָה:</strong> אוֹלִימְפּוּס / אוֹגִיגְיָה</span>
-</div>
-</article>
-<!-- עמוד 2 -->
-<article class="toc-card">
-<div class="page-num-box">
-<span class="page-label">עַמּוּד 2</span>
-<span class="lines-range">שׁוּרוֹת 44–112</span>
-</div>
-<div class="toc-content">
-<h3>תְּחִנַּת אַתֵנָה לְזֵאוּס וְהַיְּרִידָה לְאִיתָקָה</h3>
-<p>אַתֵנָה מַפְצִירָה בְּאָבִיהָ לְשַׁחְרֵר אֶת אוֹדִיסֵאוּס מִסִּבְלוֹ. הָאֵלִים מַחְלִיטִים לִשְׁלֹחַ אֶת הֶרְמֵס לְקָלִיפְּסוֹ, וְאַתֵנָה נוֹעֶלֶת אֶת סַנְדְּלֵי הַזָּהָב שֶׁלָּהּ וְיוֹרֶדֶת לְאִיתָקָה בִּדְמוּת מֶנְטֵס מֶלֶךְ הַטָּפִים.</p>
-</div>
-<div class="toc-meta">
-<span class="status-badge">✓ מוּכָן וּמְאֻיָּר</span>
-<span class="location-tag"><strong>זִירָה:</strong> אוֹלִימְפּוּס ← אִיתָקָה</span>
-</div>
-</article>
-<!-- עמוד 3 -->
-<article class="toc-card">
-<div class="page-num-box">
-<span class="page-label">עַמּוּד 3</span>
-<span class="lines-range">שׁוּרוֹת 113–177</span>
-</div>
-<div class="toc-content">
-<h3>סְעוּדַת הַמְּחַזְּרִים הַחֲצוּפִים וְהַכְנָסַת הָאוֹרְחִים שֶׁל טֵלֵמָאכוֹס</h3>
-<p>אַתֵנָה־מֶנְטֵס מַגִּיעָה לְשַׁעַר הָאַרְמוֹן וּמְגַלָּה אֶת הַמְּחַזְּרִים הַזּוֹלְלִים וְהַסּוֹבְאִים. טֵלֵמָאכוֹס מְקַבֵּל אֶת פָּנֶיהָ בְּכָבוֹד מוֹפְתִי (חֹק הַקְּסֶנְיָה), מוֹשִׁיב אוֹתָהּ הַרְחֵק מֵהַהָמוֹן וּמִתְוַדֶּה עַל יֵאוּשׁוֹ.</p>
-</div>
-<div class="toc-meta">
-<span class="status-badge">✓ מוּכָן וּמְאֻיָּר</span>
-<span class="location-tag"><strong>זִירָה:</strong> הֵיכַל אוֹדִיסֵאוּס, אִיתָקָה</span>
-</div>
-</article>
-<!-- עמוד 4 -->
-<article class="toc-card">
-<div class="page-num-box">
-<span class="page-label">עַמּוּד 4</span>
-<span class="lines-range">שׁוּרוֹת 178–251</span>
-</div>
-<div class="toc-content">
-<h3>שִׂיחַת מֶנְטֵס וְטֵלֵמָאכוֹס: הַתִּקְוָה שֶׁאוֹדִיסֵאוּס חַי</h3>
-<p>אַתֵנָה מְסַפֶּרֶת כִּי הִיא מֶנְטֵס, יְדִיד אָבִיו, וּמְנַבֵּאת שֶׁאוֹדִיסֵאוּס עוֹדוֹ חַי וְיָשׁוּב בְּקָרוֹב. טֵלֵמָאכוֹס מְתָאֵר בִּכְאֵב אֶת פְּלִישַׁת 108 הַמְּחַזְּרִים מֵהָאִיִּים הַסְּמוּכִים, הַמְּכַלִּים אֶת רְכוּשׁ הַבַּיִת.</p>
-</div>
-<div class="toc-meta">
-<span class="status-badge">✓ מוּכָן וּמְאֻיָּר</span>
-<span class="location-tag"><strong>זִירָה:</strong> הֵיכַל אוֹדִיסֵאוּס, אִיתָקָה</span>
-</div>
-</article>
-<!-- עמוד 5 -->
-<article class="toc-card">
-<div class="page-num-box">
-<span class="page-label">עַמּוּד 5</span>
-<span class="lines-range">שׁוּרוֹת 252–324</span>
-</div>
-<div class="toc-content">
-<h3>תָּכְנִית הַפְּעֻלָּה שֶׁל אַתֵנָה וְהַמּוֹפֵת שֶׁל אוֹרֶסְטֵס</h3>
-<p>אַתֵנָה מוֹרָה לְטֵלֵמָאכוֹס לְכַנֵּס אֶת אֲסֵפַת הָעָם מָחָר בַּבֹּקֶר, לִדְרֹשׁ מֵהַמְּחַזְּרִים לַעֲזֹב, וְלָצֵאת בִּסְפִינָה לְפִילוֹס וְלִסְפַּרְטָה לְבָרֵר עַל אָבִיו. הִיא מַצִּיבָה בְּפָנָיו אֶת אוֹרֶסְטֵס כְּמוֹפֵת וְנֶעֱלֶמֶת כְּצִפּוֹר.</p>
-</div>
-<div class="toc-meta">
-<span class="status-badge">✓ מוּכָן וּמְאֻיָּר</span>
-<span class="location-tag"><strong>זִירָה:</strong> הֵיכַל אוֹדִיסֵאוּס, אִיתָקָה</span>
-</div>
-</article>
-<!-- עמוד 6 -->
-<article class="toc-card">
-<div class="page-num-box">
-<span class="page-label">עַמּוּד 6</span>
-<span class="lines-range">שׁוּרוֹת 325–380</span>
-</div>
-<div class="toc-content">
-<h3>שִׁירַת פֶמְיוֹס, דִּמְעוֹת פֶּנֶלוֹפָּה וְהִתְבַּגְּרוּת טֵלֵמָאכוֹס</h3>
-<p>הַזַּמָּר פֶמְיוֹס שָׁר עַל שִׁיבַת הַיְּוָנִים הַמָּרָה מִטְּרוֹיָה. פֶּנֶלוֹפָּה יוֹרֶדֶת מֵחַדְרָהּ וּמְבַקֶּשֶׁת לְהַפְסִיק אֶת הַשִּׁיר הַמַּכְאִיב, אַךְ טֵלֵמָאכוֹס עוֹנֶה לָהּ בְּתַקִּיפוּת בַּפַּעַם הָרִאשׁוֹנָה, נוֹטֵל פִּקּוּד עַל הַבַּיִת וּמְשַׁלֵּחַ אוֹתָהּ לְחַדְרָהּ.</p>
-</div>
-<div class="toc-meta">
-<span class="status-badge">✓ מוּכָן וּמְאֻיָּר</span>
-<span class="location-tag"><strong>זִירָה:</strong> הֵיכַל אוֹדִיסֵאוּס, אִיתָקָה</span>
-</div>
-</article>
-<!-- עמוד 7 -->
-<article class="toc-card">
-<div class="page-num-box">
-<span class="page-label">עַמּוּד 7</span>
-<span class="lines-range">שׁוּרוֹת 381–444</span>
-</div>
-<div class="toc-content">
-<h3>הָעִמּוּת עִם אַנְטִינוֹאוֹס וְאֵוּרִימָכוֹס, וְהַלַּיְלָה בְּחַדְרוֹ שֶׁל טֵלֵמָאכוֹס</h3>
-<p>טֵלֵמָאכוֹס מוֹדִיעַ לַמְּחַזְּרִים הַמֻּפְתָּעִים עַל כִּנּוּס הָאֲסֵפָה מָחָר. מַנְהִיגֵי הַמְּחַזְּרִים, אַנְטִינוֹאוֹס וְאֵוּרִימָכוֹס, מְנַסִּים לְהַקְנִיטוֹ וּלְגַלּוֹת מִי הָיָה הָאוֹרֵחַ הַמִּסְתּוֹרִי. בַּלַּיְלָה מְלַוָּה אוֹתוֹ הָאֹמֶנֶת אֶוּרִיקְלֵיאָה לְמִטָּתוֹ וְהוּא מְהַרְהֵר בְּמַסָּעוֹ.</p>
-</div>
-<div class="toc-meta">
-<span class="status-badge">✓ מוּכָן וּמְאֻיָּר</span>
-<span class="location-tag"><strong>זִירָה:</strong> חַדְרוֹ שֶׁל טֵלֵמָאכוֹס</span>
-</div>
-</article>
-</div>
+<nav aria-label="מפתח העמודים" class="toc-grid">
+<a class="toc-item" href="page-01.html">
+<div class="toc-meta"><span>עַמּוּד 1</span><span>שׁוּרוֹת 1–43</span></div>
+<div class="toc-title">מוֹעֶצֶת הָאֵלִים וְשִׁבְיוֹ שֶׁל אוֹדִיסֵאוּס</div>
+<div class="toc-desc">הַפְּנִיָּה אֶל הַמּוּזָה עַל ״הָאִישׁ רַב־הַתַּחְבּוּלוֹת״, שִׁבְיוֹ שֶׁל אוֹדִיסֵאוּס בְּאִי קָלִיפְּסוֹ בְּהֵעָדְרוֹ שֶׁל פּוֹסֵידוֹן, וּנְאוּם זֶאוּס עַל גּוֹרָלוֹ שֶׁל אֵיגִיסְתוֹס שֶׁנִּרְצַח בִּידֵי אוֹרֶסְטֵס.</div>
+</a>
+<a class="toc-item" href="page-02.html">
+<div class="toc-meta"><span>עַמּוּד 2</span><span>שׁוּרוֹת 44–112</span></div>
+<div class="toc-title">תְּחִנַּת אַתֵנָה לְזֵאוּס וְהַיְּרִידָה לְאִיתָקָה</div>
+<div class="toc-desc">אַתֵנָה מַפְצִירָה בְּאָבִיהָ לְשַׁחְרֵר אֶת אוֹדִיסֵאוּס מִסִּבְלוֹ. הָאֵלִים מַחְלִיטִים לִשְׁלֹחַ אֶת הֶרְמֵס לְקָלִיפְּסוֹ, וְאַתֵנָה נוֹעֶלֶת אֶת סַנְדְּלֵי הַזָּהָב שֶׁלָּהּ וְיוֹרֶדֶת לְאִיתָקָה בִּדְמוּת מֶנְטֵס מֶלֶךְ הַטָּפִים.</div>
+</a>
+<a class="toc-item" href="page-03.html">
+<div class="toc-meta"><span>עַמּוּד 3</span><span>שׁוּרוֹת 113–177</span></div>
+<div class="toc-title">סְעוּדַת הַמְּחַזְּרִים הַחֲצוּפִים וְהַכְנָסַת הָאוֹרְחִים שֶׁל טֵלֵמָאכוֹס</div>
+<div class="toc-desc">אַתֵנָה־מֶנְטֵס מַגִּיעָה לְשַׁעַר הָאַרְמוֹן וּמְגַלָּה אֶת הַמְּחַזְּרִים הַזּוֹלְלִים וְהַסּוֹבְאִים. טֵלֵמָאכוֹס מְקַבֵּל אֶת פָּנֶיהָ בְּכָבוֹד מוֹפְתִי (חֹק הַקְּסֶנְיָה), מוֹשִׁיב אוֹתָהּ הַרְחֵק מֵהַהָמוֹן וּמִתְוַדֶּה עַל יֵאוּשׁוֹ.</div>
+</a>
+<a class="toc-item" href="page-04.html">
+<div class="toc-meta"><span>עַמּוּד 4</span><span>שׁוּרוֹת 178–251</span></div>
+<div class="toc-title">שִׂיחַת מֶנְטֵס וְטֵלֵמָאכוֹס: הַתִּקְוָה שֶׁאוֹדִיסֵאוּס חַי</div>
+<div class="toc-desc">אַתֵנָה מְסַפֶּרֶת כִּי הִיא מֶנְטֵס, יְדִיד אָבִיו, וּמְנַבֵּאת שֶׁאוֹדִיסֵאוּס עוֹדוֹ חַי וְיָשׁוּב בְּקָרוֹב. טֵלֵמָאכוֹס מְתָאֵר בִּכְאֵב אֶת פְּלִישַׁת 108 הַמְּחַזְּרִים מֵהָאִיִּים הַסְּמוּכִים, הַמְּכַלִּים אֶת רְכוּשׁ הַבַּיִת.</div>
+</a>
+<a class="toc-item" href="page-05.html">
+<div class="toc-meta"><span>עַמּוּד 5</span><span>שׁוּרוֹת 252–324</span></div>
+<div class="toc-title">תָּכְנִית הַפְּעֻלָּה שֶׁל אַתֵנָה וְהַמּוֹפֵת שֶׁל אוֹרֶסְטֵס</div>
+<div class="toc-desc">אַתֵנָה מוֹרָה לְטֵלֵמָאכוֹס לְכַנֵּס אֶת אֲסֵפַת הָעָם מָחָר בַּבֹּקֶר, לִדְרֹשׁ מֵהַמְּחַזְּרִים לַעֲזֹב, וְלָצֵאת בִּסְפִינָה לְפִילוֹס וְלִסְפַּרְטָה לְבָרֵר עַל אָבִיו. הִיא מַצִּיבָה בְּפָנָיו אֶת אוֹרֶסְטֵס כְּמוֹפֵת וְנֶעֱלֶמֶת כְּצִפּוֹר.</div>
+</a>
+<a class="toc-item" href="page-06.html">
+<div class="toc-meta"><span>עַמּוּד 6</span><span>שׁוּרוֹת 325–380</span></div>
+<div class="toc-title">שִׁירַת פֶמְיוֹס, דִּמְעוֹת פֶּנֶלוֹפָּה וְהִתְבַּגְּרוּת טֵלֵמָאכוֹס</div>
+<div class="toc-desc">הַזַּמָּר פֶמְיוֹס שָׁר עַל שִׁיבַת הַיְּוָנִים הַמָּרָה מִטְּרוֹיָה. פֶּנֶלוֹפָּה יוֹרֶדֶת מֵחַדְרָהּ וּמְבַקֶּשֶׁת לְהַפְסִיק אֶת הַשִּׁיר הַמַּכְאִיב, אַךְ טֵלֵמָאכוֹס עוֹנֶה לָהּ בְּתַקִּיפוּת בַּפַּעַם הָרִאשׁוֹנָה, נוֹטֵל פִּקּוּד עַל הַבַּיִת וּמְשַׁלֵּחַ אוֹתָהּ לְחַדְרָהּ.</div>
+</a>
+<a class="toc-item" href="page-07.html">
+<div class="toc-meta"><span>עַמּוּד 7</span><span>שׁוּרוֹת 381–444</span></div>
+<div class="toc-title">הָעִמּוּת עִם אַנְטִינוֹאוֹס וְאֵוּרִימָכוֹס, וְהַלַּיְלָה בְּחַדְרוֹ שֶׁל טֵלֵמָאכוֹס</div>
+<div class="toc-desc">טֵלֵמָאכוֹס מוֹדִיעַ לַמְּחַזְּרִים הַמֻּפְתָּעִים עַל כִּנּוּס הָאֲסֵפָה מָחָר. מַנְהִיגֵי הַמְּחַזְּרִים, אַנְטִינוֹאוֹס וְאֵוּרִימָכוֹס, מְנַסִּים לְהַקְנִיטוֹ וּלְגַלּוֹת מִי הָיָה הָאוֹרֵחַ הַמִּסְתּוֹרִי. בַּלַּיְלָה מְלַוָּה אוֹתוֹ הָאֹמֶנֶת אֶוּרִיקְלֵיאָה לְמִטָּתוֹ וְהוּא מְהַרְהֵר בְּמַסָּעוֹ.</div>
+</a>
+</nav>
 <!-- מפתח נושאים מרכזיים בשיר הראשון -->
 <div class="section-heading">
 <span class="badge">צִירֵי הָעֹמֶק</span>
