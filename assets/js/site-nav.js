@@ -2,23 +2,215 @@
   const scriptEl = document.currentScript || document.querySelector('script[src*="site-nav.js"]');
   const root = (scriptEl && scriptEl.getAttribute('data-root')) || '';
 
+  const tocData = {
+  "books": [
+    {
+      "num": 1,
+      "slug": "book-01",
+      "title": "שִׁיר רִאשׁוֹן (α – אַלְפָא)",
+      "intro": "book-01/index.html",
+      "pages": [
+        {
+          "num": 1,
+          "title": "מוֹעֶצֶת הָאֵלִים וְשִׁבְיוֹ שֶׁל אוֹדִיסֵאוּס",
+          "path": "book-01/page-01.html"
+        },
+        {
+          "num": 2,
+          "title": "תְּחִנַּת אַתֵנָה לְזֵאוּס וְהַיְּרִידָה לְאִיתָקָה",
+          "path": "book-01/page-02.html"
+        },
+        {
+          "num": 3,
+          "title": "סְעוּדַת הַמְּחַזְּרִים הַחֲצוּפִים וְהַכְנָסַת הָאוֹרְחִים שֶׁל טֵלֵמָאכוֹס",
+          "path": "book-01/page-03.html"
+        },
+        {
+          "num": 4,
+          "title": "שִׂיחַת מֶנְטֵס וְטֵלֵמָאכוֹס: הַתִּקְוָה שֶׁאוֹדִיסֵאוּס חַי",
+          "path": "book-01/page-04.html"
+        },
+        {
+          "num": 5,
+          "title": "תָּכְנִית הַפְּעֻלָּה שֶׁל אַתֵנָה וְהַמּוֹפֵת שֶׁל אוֹרֶסְטֵס",
+          "path": "book-01/page-05.html"
+        },
+        {
+          "num": 6,
+          "title": "שִׁירַת פֶמְיוֹס, דִּמְעוֹת פֶּנֶלוֹפָּה וְהִתְבַּגְּרוּת טֵלֵמָאכוֹס",
+          "path": "book-01/page-06.html"
+        },
+        {
+          "num": 7,
+          "title": "הָעִמּוּת עִם אַנְטִינוֹאוֹס וְאֵוּרִימָכוֹס, וְהַלַּיְלָה בְּחַדְרוֹ שֶׁל טֵלֵמָאכוֹס",
+          "path": "book-01/page-07.html"
+        }
+      ]
+    },
+    {
+      "num": 2,
+      "slug": "book-02",
+      "title": "שִׁיר שֵׁנִי (β – בֵּטָא)",
+      "intro": "book-02/index.html",
+      "pages": [
+        {
+          "num": 1,
+          "title": "אֲסֵפַת אִיתָקָה וְזַעֲקַת טֵלֵמָאכוֹס אֶל הָעָם",
+          "path": "book-02/page-01.html"
+        },
+        {
+          "num": 2,
+          "title": "תַּחְבּוּלַת הַתַּכְרִיךְ וַעֲמִידַת טֵלֵמָאכוֹס מוּל אַנְטִינוֹאוֹס",
+          "path": "book-02/page-02.html"
+        },
+        {
+          "num": 3,
+          "title": "אוֹת שְׁנֵי הַנְּשָׁרִים וְזַעַם אֶוּרִימָאכוֹס",
+          "path": "book-02/page-03.html"
+        },
+        {
+          "num": 4,
+          "title": "דְּרִישַׁת הַסְּפִינָה, תּוֹכַחַת מֶנְטוֹר וּפִזּוּר הָאֲסֵפָה",
+          "path": "book-02/page-04.html"
+        },
+        {
+          "num": 5,
+          "title": "הִתְגַּלּוּת אַתֵנָה בַּחוֹף וְהָעִמּוּת עִם הַמְּחַזְּרִים",
+          "path": "book-02/page-05.html"
+        },
+        {
+          "num": 6,
+          "title": "הֲכָנַת הַצֵּידָה וּשְׁבוּעַת אֶוּרִיקְלֵיאָה בַּסֵּתֶר",
+          "path": "book-02/page-06.html"
+        },
+        {
+          "num": 7,
+          "title": "סְפִינַת נוֹאֶמוֹן וְהַפְלָגַת הַלַּיְלָה לְפִּילוֹס",
+          "path": "book-02/page-07.html"
+        }
+      ]
+    },
+    {
+      "num": 3,
+      "slug": "book-03",
+      "title": "שִׁיר שְׁלִישִׁי (γ – גַּמָּא)",
+      "intro": "book-03/index.html",
+      "pages": [
+        {
+          "num": 1,
+          "title": "הַנְּחִיתָה בְּפִּילוֹס וְהַקְרָבַת הַפָּרִים לְפוֹסֵידוֹן",
+          "path": "book-03/page-01.html"
+        },
+        {
+          "num": 2,
+          "title": "קַבָּלַת הַפָּנִים וּשְׁאֵלַת טֵלֵמָאכוֹס אֶל נֶסְטוֹר",
+          "path": "book-03/page-02.html"
+        },
+        {
+          "num": 3,
+          "title": "זִכְרוֹנוֹת טְרוֹיָה וְהַמְּרִיבָה בֵּין בְּנֵי אַטְרֵאוּס",
+          "path": "book-03/page-03.html"
+        },
+        {
+          "num": 4,
+          "title": "הַפְלָגַת הַשִּׁיבָה וְגוֹרַל מַלְכֵי הָאֲכָאִים",
+          "path": "book-03/page-04.html"
+        },
+        {
+          "num": 5,
+          "title": "סִפּוּר אֲגַמֶמְנוֹן, אֵיגִיסְתוֹס וְנִקְמַת אוֹרֶסְטֵס",
+          "path": "book-03/page-05.html"
+        },
+        {
+          "num": 6,
+          "title": "עֲצַת נֶסְטוֹר וְהִתְעוֹפְפוּת אַתֵנָה כְּנֶשֶׁר",
+          "path": "book-03/page-06.html"
+        },
+        {
+          "num": 7,
+          "title": "הַזֶּבַח לְאַתֵנָה וְהַיְּצִיאָה בַּמֶּרְכָּבָה לִסְפַּרְטָה",
+          "path": "book-03/page-07.html"
+        }
+      ]
+    },
+    {
+      "num": 4,
+      "slug": "book-04",
+      "title": "שִׁיר רְבִיעִי (δ – דַּלְתָא)",
+      "intro": "book-04/index.html",
+      "pages": [
+        {
+          "num": 1,
+          "title": "הַהַגָּעָה לְאַרְמוֹן מֶנֶלָאוֹס בִּסְפַּרְטָה",
+          "path": "book-04/page-01.html"
+        },
+        {
+          "num": 2,
+          "title": "שִׂיחַת מֶנֶלָאוֹס וְהוֹפָעַת הֶלֶנָה",
+          "path": "book-04/page-02.html"
+        },
+        {
+          "num": 3,
+          "title": "זִהוּי טֵלֵמָאכוֹס וְדִמְעוֹת הַזִּכָּרוֹן",
+          "path": "book-04/page-03.html"
+        },
+        {
+          "num": 4,
+          "title": "סַם הַשִּׁכְחָה וְסִפּוּרֵי טְרוֹיָה",
+          "path": "book-04/page-04.html"
+        },
+        {
+          "num": 5,
+          "title": "אֵידוֹתֵאָה וּפְּרוֹטֵאוֹס זְקַן הַיָּם",
+          "path": "book-04/page-05.html"
+        },
+        {
+          "num": 6,
+          "title": "הַמַּאֲרָב לִפְרוֹטֵאוֹס וְרֶצַח אֲגַמֶמְנוֹן",
+          "path": "book-04/page-06.html"
+        },
+        {
+          "num": 7,
+          "title": "גּוֹרַל אוֹדִיסֵאוֹס וּמַתְּנוֹת מֶנֶלָאוֹס",
+          "path": "book-04/page-07.html"
+        },
+        {
+          "num": 8,
+          "title": "מְזִמַּת הַחֲצוּפִים וְאַזְהָרַת מֵדוֹן",
+          "path": "book-04/page-08.html"
+        },
+        {
+          "num": 9,
+          "title": "צַעַר פֶּנֶלוֹפָּה וּתְפִלָּתָהּ לְאַתֵנָה",
+          "path": "book-04/page-09.html"
+        },
+        {
+          "num": 10,
+          "title": "חֲלוֹם הָרְפָאִים וְהַמַּאֲרָב בְּאַסְטֶרִיס",
+          "path": "book-04/page-10.html"
+        }
+      ]
+    }
+  ]
+};
+
   const style = document.createElement('style');
   style.textContent = `
     .ody-fab {
       position: fixed;
       bottom: 20px;
-      left: 20px;
+      right: 20px;
       z-index: 950;
       background: #2b211a;
       color: #f4dfb6;
       border: 2px solid #b08338;
       border-radius: 999px;
-      padding: 0.55rem 1.1rem;
+      padding: 0.6rem 1.2rem;
       font-family: 'Heebo', sans-serif;
-      font-size: 0.92rem;
+      font-size: 0.95rem;
       font-weight: 700;
       cursor: pointer;
-      box-shadow: 0 6px 18px rgba(0,0,0,0.28);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.3);
       transition: transform 0.15s ease, background 0.15s ease;
     }
     .ody-fab:hover { background: #3e2f24; transform: translateY(-2px); }
@@ -33,8 +225,8 @@
     .ody-drawer {
       position: fixed;
       top: 0;
-      right: -340px;
-      width: min(320px, 88vw);
+      right: -350px;
+      width: min(330px, 88vw);
       height: 100vh;
       background: #fcf9f2;
       border-left: 3px solid #b08338;
@@ -87,7 +279,7 @@
       color: #2b211a;
       background: #efe7d6;
       border-right: 3px solid #b08338;
-      margin-top: 0.6rem;
+      margin-top: 0.65rem;
     }
     .ody-drawer-pages { padding-right: 0.75rem; margin-top: 0.2rem; }
     .ody-drawer-pages a { font-size: 0.85rem; color: #5a4d41; }
@@ -106,13 +298,13 @@
   drawer.className = 'ody-drawer';
   drawer.innerHTML = `
     <div class="ody-drawer-head">
-      <h3>ניווט מהיר באודיסאה</h3>
+      <h3>תוכן העניינים — ניווט מהיר</h3>
       <button class="ody-drawer-close" type="button" aria-label="סגור">✕</button>
     </div>
     <a href="${root}index.html"><strong>שער הספר (דף הבית)</strong></a>
     <a href="${root}intro.html">מבוא כללי לאודיסאה</a>
     <a href="${root}about.html">אודות המהדורה והתרגום</a>
-    <div class="ody-drawer-section" id="odyTocContainer">טוען תוכן עניינים...</div>
+    <div class="ody-drawer-section" id="odyTocContainer"></div>
   `;
 
   document.body.appendChild(fab);
@@ -124,30 +316,22 @@
   backdrop.addEventListener('click', close);
   drawer.querySelector('.ody-drawer-close').addEventListener('click', close);
 
-  fetch(root + 'data/toc.json')
-    .then(r => r.json())
-    .then(data => {
-      const box = drawer.querySelector('#odyTocContainer');
-      box.innerHTML = '';
-      data.books.forEach(book => {
-        const bLink = document.createElement('a');
-        bLink.className = 'ody-drawer-book';
-        bLink.href = root + book.intro;
-        bLink.textContent = book.title + ' — מבוא';
-        box.appendChild(bLink);
+  const box = drawer.querySelector('#odyTocContainer');
+  tocData.books.forEach(book => {
+    const bLink = document.createElement('a');
+    bLink.className = 'ody-drawer-book';
+    bLink.href = root + book.intro;
+    bLink.textContent = book.title + ' — מבוא';
+    box.appendChild(bLink);
 
-        const pWrap = document.createElement('div');
-        pWrap.className = 'ody-drawer-pages';
-        book.pages.forEach(pg => {
-          const pl = document.createElement('a');
-          pl.href = root + pg.path;
-          pl.textContent = `עמוד ${pg.num}: ${pg.title}`;
-          pWrap.appendChild(pl);
-        });
-        box.appendChild(pWrap);
-      });
-    })
-    .catch(() => {
-      drawer.querySelector('#odyTocContainer').textContent = 'לא ניתן לטעון את תוכן העניינים מקומית.';
+    const pWrap = document.createElement('div');
+    pWrap.className = 'ody-drawer-pages';
+    book.pages.forEach(pg => {
+      const pl = document.createElement('a');
+      pl.href = root + pg.path;
+      pl.textContent = `עמוד ${pg.num}: ${pg.title}`;
+      pWrap.appendChild(pl);
     });
+    box.appendChild(pWrap);
+  });
 })();
