@@ -544,6 +544,74 @@
       color: var(--ink-secondary);
     }
 
+    /* ביטויים שמקורם באודיסאה */
+    .idioms-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .idiom-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-top: 5px solid var(--accent-terracotta);
+      border-radius: 10px;
+      padding: 1.65rem 1.8rem;
+      box-shadow: 0 4px 14px rgba(35, 29, 24, 0.06);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s ease;
+    }
+
+    .idiom-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .idiom-card:nth-child(2) {
+      border-top-color: var(--accent-gold);
+    }
+
+    .idiom-card:nth-child(3) {
+      border-top-color: var(--accent-olive);
+    }
+
+    .idiom-tag {
+      display: inline-block;
+      width: fit-content;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--accent-terracotta);
+      background: rgba(139, 58, 43, 0.1);
+      padding: 0.16rem 0.6rem;
+      border-radius: 4px;
+      margin-bottom: 0.45rem;
+    }
+
+    .idiom-card:nth-child(2) .idiom-tag {
+      color: #7c581c;
+      background: rgba(176, 131, 56, 0.16);
+    }
+
+    .idiom-card:nth-child(3) .idiom-tag {
+      color: var(--accent-olive);
+      background: rgba(74, 93, 78, 0.13);
+    }
+
+    .idiom-card h3 {
+      font-family: 'Frank Ruhl Libre', serif;
+      font-size: 1.48rem;
+      color: var(--ink-primary);
+      margin-bottom: 0.7rem;
+      padding-bottom: 0.45rem;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .idiom-card p {
+      font-size: 0.96rem;
+      color: var(--ink-secondary);
+      line-height: 1.8;
+    }
+
     /* Lightbox */
     .lightbox {
       display: none;
@@ -572,7 +640,7 @@
   <header class="book-header">
     <div class="book-title-group">
       <h1>מָבוֹא לָאוֹדִיסֵאָה</h1>
-      <p>מַפְתֵּחַ לְהֲבָנַת הָעוֹלָם הַהוֹמֵרִי: יֵשׁוּיוֹת, דְּמוּיוֹת מִיתִיּוֹת, גֵּאוֹגְרַפְיָה וְעַמִּים</p>
+      <p>מַפְתֵּחַ לְהֲבָנַת הָעוֹלָם הַהוֹמֵרִי: יֵשׁוּיוֹת, דְּמוּיוֹת מִיתִיּוֹת, גֵּאוֹגְרַפְיָה, עַמִּים וּבִטּוּיִים</p>
     </div>
   </header>
   <div class="greek-meander"></div>
@@ -927,6 +995,38 @@
       <img src="https://lh3.googleusercontent.com/d/15kvyjCSG2yRGILTzIHe4Vhme6leLK-Oe" alt="מפת האודיסאה" onclick="openLightbox(this.src, 'מפת האודיסאה: יוון, איתקה, טרויה והים התיכון')" />
       <p><strong>מַפַּת הַזִּירָה הַהוֹמֵרִית:</strong> שימו לב למיקומה של <strong>איתקה</strong> במערב (בים היוני) לעומת <strong>טרויה</strong> במזרח (באסיה הקטנה), ול<strong>הר אולימפוס</strong> בצפון יוון. (לחצו להגדלה)</p>
     </section>
+
+    <!-- חלק ה: ביטויים שמקורם באודיסאה -->
+    <div class="section-heading" id="idioms">
+      <span class="badge">חֵלֶק ה׳</span>
+      <h2>בִּטּוּיִים שֶׁמְּקוֹרָם בָּאוֹדִיסֵאָה</h2>
+    </div>
+
+    <div class="idioms-grid">
+      <article class="idiom-card">
+        <span class="idiom-tag">תַּחְבּוּלָה וְסַיְבֶּר</span>
+        <h3>1. סוּס טְרוֹיָאנִי</h3>
+        <p>
+          הַבִּטּוּי ״סוּס טְרוֹיָאנִי״ מְתָאֵר תַּחְבּוּלָה שֶׁבָּהּ גּוֹרֵם מַזִּיק חוֹדֵר אֶל תּוֹךְ מַעֲרֶכֶת, אִרְגּוּן אוֹ בַּיִת כְּשֶׁהוּא מֻסְוֶה כְּמַתָּנָה תְּמִימָה אוֹ כִּכְלִי מוֹעִיל. מְקוֹרוֹ בָּאוֹדִיסֵאָה שֶׁל הוֹמֵרוֹס, שָׁם מֻזְכָּר לָרִאשׁוֹנָה הַסִּפּוּר עַל פֶּסֶל הָעֵץ הָעֲנָק שֶׁבָּנוּ הַיְּוָנִים וְהִשְׁאִירוּ מִחוּץ לְחוֹמוֹת טְרוֹיָה; הַטְּרוֹיָאנִים הִכְנִיסוּ אוֹתוֹ אֶל עִירָם מִתּוֹךְ גַּאֲוָה בַּנִּצָּחוֹן, וְלֹא יָדְעוּ שֶׁבְּתוֹכוֹ מִסְתַּתְּרִים לוֹחֲמִים יְוָנִים שֶׁפָּתְחוּ אֶת הַשְּׁעָרִים וְהֵבִיאוּ לִנְפִילַת הָעִיר. כַּיּוֹם הַמֻּנָּח נָפוֹץ בִּמְיֻחָד בְּעוֹלַם הָאַבְטָחָה וְהַסַּיְבֶּר, לְתֵאוּר תָּכְנָה זְדוֹנִית הַמִּתְחַזָּה לְקֹבֶץ לֶגִיטִימִי.
+        </p>
+      </article>
+
+      <article class="idiom-card">
+        <span class="idiom-tag">חֲנִיכָה וְהַדְרָכָה</span>
+        <h3>2. מֶנְטוֹר</h3>
+        <p>
+          ״מֶנְטוֹר״ הוּא כִּנּוּי לְחוֹנֵךְ, מַדְרִיךְ אוֹ יוֹעֵץ אִישִׁי מְנֻסֶּה, הַמְּלַוֶּה אָדָם צָעִיר יוֹתֵר וְתוֹמֵךְ בְּהִתְפַּתְּחוּתוֹ הַמִּקְצוֹעִית אוֹ הָאִישִׁית. מְקוֹר הַמִּלָּה בִּדְמוּתוֹ שֶׁל מֶנְטוֹר בָּאוֹדִיסֵאָה — חֲבֵרוֹ הַוָּתִיק וְהַנֶּאֱמָן שֶׁל אוֹדִיסֵאוּס, שֶׁמֻּנָּה עַל יָדוֹ לְהַשְׁגִּיחַ עַל בְּנוֹ טֵלֵמָאכוֹס וּלְהַדְרִיךְ אוֹתוֹ בְּהֵעָדְרוֹ. בְּמַהֲלַךְ הַיְּצִירָה, הָאֵלָה אַתֵנָה לוֹבֶשֶׁת אֶת דְּמוּתוֹ שֶׁל מֶנְטוֹר כְּדֵי לְהַעֲנִיק לְטֵלֵמָאכוֹס חָכְמָה, בִּטָּחוֹן וְהַכְוָנָה בְּמַסָּעוֹ לְחִפּוּשׂ אָבִיו.
+        </p>
+      </article>
+
+      <article class="idiom-card">
+        <span class="idiom-tag">פִּתּוּי וְסַכָּנָה</span>
+        <h3>3. שִׁירַת הַסִּירֶנוֹת</h3>
+        <p>
+          ״שִׁירַת הַסִּירֶנוֹת״ מְתָאֶרֶת פִּתּוּי קָסוּם, מְפַתֶּה וּמְסֻכָּן שֶׁקָּשֶׁה מְאֹד לַעֲמֹד בְּפָנָיו, אַךְ הַכְּנִיעָה לוֹ מוֹבִילָה לְאָסוֹן. בָּאוֹדִיסֵאָה, הַסִּירֶנוֹת הֵן יְצוּרִים מִיתוֹלוֹגִיִּים שֶׁיּוֹשְׁבִים עַל אִי סַלְעִי וּמְזַמְּרִים בְּקוֹל מְכַשֵּׁף הַגּוֹרֵם לַמַּלָּחִים לִסְטוֹת מִמַּסְלוּלָם וּלְהִתְרַסֵּק אֶל הַסְּלָעִים. כְּדֵי לַעֲבֹר בְּשָׁלוֹם, צִוָּה אוֹדִיסֵאוּס עַל מַלָּחָיו לֶאֱטֹם אֶת אָזְנֵיהֶם בְּדוֹנַג, וּבִקֵּשׁ שֶׁיִּקְשְׁרוּ אוֹתוֹ אֶל הַתֹּרֶן כָּךְ שֶׁיּוּכַל לִשְׁמֹעַ אֶת הַשִּׁירָה הַמֻּפְלָאָה מִבְּלִי לִפֹּל בַּמַּלְכֹּדֶת.
+        </p>
+      </article>
+    </div>
   </main>
 
   <div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
