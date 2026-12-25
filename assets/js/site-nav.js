@@ -300,19 +300,98 @@
       font-size: 0.92rem;
     }
     .ody-drawer a:hover { background: #efe7d6; color: #8b3a2b; }
-    .ody-drawer-section { margin-top: 1rem; }
-    .ody-drawer-book {
+    .ody-drawer-section { margin-top: 0.5rem; }
+    .ody-drawer-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 0.9rem 0 0.45rem;
+      padding-top: 0.65rem;
+      border-top: 1px dashed #d8ccb8;
+    }
+    .ody-drawer-toolbar-title {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #8b3a2b;
+      letter-spacing: 0.2px;
+    }
+    .ody-drawer-toggle-all {
+      background: #efe7d6;
+      color: #8b3a2b;
+      border: 1px solid #b08338;
+      border-radius: 5px;
+      padding: 0.18rem 0.6rem;
+      font-family: 'Heebo', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .ody-drawer-toggle-all:hover {
+      background: #8b3a2b;
+      color: #fcf9f2;
+      border-color: #8b3a2b;
+    }
+    .ody-drawer-book-row {
+      display: flex;
+      align-items: stretch;
+      background: #efe7d6;
+      border-right: 3px solid #b08338;
+      border-radius: 6px;
+      margin-top: 0.5rem;
+      overflow: hidden;
+    }
+    .ody-drawer-book-row.is-active {
+      background: #f3e2c2;
+      border-right-color: #8b3a2b;
+    }
+    .ody-drawer-book-link {
+      flex: 1;
       font-family: 'Frank Ruhl Libre', serif;
       font-weight: 700;
       color: #2b211a;
-      background: #efe7d6;
-      border-right: 3px solid #b08338;
-      margin-top: 0.65rem;
+      border-radius: 0 !important;
+      padding: 0.46rem 0.6rem !important;
     }
-    .ody-drawer-pages { padding-right: 0.75rem; margin-top: 0.2rem; }
+    .ody-drawer-book-link:hover {
+      background: rgba(176, 131, 56, 0.16) !important;
+      color: #8b3a2b !important;
+    }
+    .ody-drawer-book-toggle {
+      background: transparent;
+      border: none;
+      border-right: 1px solid #d8ccb8;
+      color: #5a4d41;
+      width: 2.25rem;
+      flex-shrink: 0;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .ody-drawer-book-toggle:hover {
+      background: rgba(139, 58, 43, 0.12);
+      color: #8b3a2b;
+    }
+    .ody-drawer-book-toggle .ody-chevron {
+      display: inline-block;
+      transition: transform 0.2s ease;
+    }
+    .ody-drawer-book-toggle[aria-expanded="false"] .ody-chevron {
+      transform: rotate(90deg);
+    }
+    .ody-drawer-pages {
+      padding-right: 0.75rem;
+      margin-top: 0.2rem;
+    }
+    .ody-drawer-pages.collapsed {
+      display: none;
+    }
     .ody-drawer-pages a { font-size: 0.85rem; color: #5a4d41; }
     .ody-drawer-group-title {
-      margin: 1rem 0 0.4rem;
+      margin: 0.95rem 0 0.35rem;
       padding-top: 0.65rem;
       border-top: 1px dashed #d8ccb8;
       font-size: 0.8rem;
@@ -320,27 +399,14 @@
       color: #8b3a2b;
       letter-spacing: 0.2px;
     }
-    .ody-drawer-quick-intros {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 0.35rem;
-      margin: 0.5rem 0 0.25rem;
-    }
-    .ody-drawer-quick-intros a {
-      background: #efe7d6;
-      border: 1px solid #d8ccb8;
-      border-right: 3px solid #8b3a2b;
-      font-family: 'Frank Ruhl Libre', serif;
-      font-size: 0.86rem;
-      font-weight: 700;
-      padding: 0.35rem 0.5rem;
-      text-align: center;
-    }
     .ody-drawer a.ody-active {
       background: #f3e2c2;
       color: #8b3a2b;
       font-weight: 700;
       border-right: 3px solid #8b3a2b;
+    }
+    .ody-drawer-book-row .ody-drawer-book-link.ody-active {
+      border-right: none;
     }
   `;
   document.head.appendChild(style);
@@ -360,11 +426,13 @@
       <h3>תוכן העניינים — ניווט מהיר</h3>
       <button class="ody-drawer-close" type="button" aria-label="סגור">✕</button>
     </div>
-    <a href="${root}index.html"><strong>שער הספר (דף הבית)</strong></a>
-    <a href="${root}intro.html">מבוא כללי לאודיסאה</a>
-    <a href="${root}about.html">אודות המהדורה והתרגום</a>
-    <div class="ody-drawer-group-title">מבואות שירים 5–8</div>
-    <div class="ody-drawer-quick-intros" id="odyQuickIntros"></div>
+    <a href="${root}index.html" data-rel="index.html"><strong>שער הספר (דף הבית)</strong></a>
+    <a href="${root}intro.html" data-rel="intro.html">מבוא כללי לאודיסאה</a>
+    <a href="${root}about.html" data-rel="about.html">אודות המהדורה והתרגום</a>
+    <div class="ody-drawer-toolbar">
+      <span class="ody-drawer-toolbar-title">שירים 1–8</span>
+      <button class="ody-drawer-toggle-all" id="odyToggleAll" type="button">הרחב הכול</button>
+    </div>
     <div class="ody-drawer-section" id="odyTocContainer"></div>
   `;
 
@@ -376,56 +444,110 @@
   fab.addEventListener('click', () => { drawer.classList.add('open'); backdrop.classList.add('open'); });
   backdrop.addEventListener('click', close);
   drawer.querySelector('.ody-drawer-close').addEventListener('click', close);
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && drawer.classList.contains('open')) close();
+  });
 
   const currentPath = window.location.pathname.replace(/\/$/, '/index.html');
+  const isCurrentRel = (relPath) => {
+    if (relPath === 'index.html') {
+      return !root && currentPath.endsWith('/index.html') && !/\/book-\d+\//.test(currentPath);
+    }
+    return currentPath.endsWith('/' + relPath);
+  };
   const markActive = (link, relPath) => {
-    if (currentPath.endsWith('/' + relPath)) {
+    if (isCurrentRel(relPath)) {
       link.classList.add('ody-active');
       link.setAttribute('aria-current', 'page');
+      return true;
     }
+    return false;
   };
 
-  const quickIntros = drawer.querySelector('#odyQuickIntros');
+  drawer.querySelectorAll('a[data-rel]').forEach(a => markActive(a, a.getAttribute('data-rel')));
+
   const box = drawer.querySelector('#odyTocContainer');
+  const toggleAllBtn = drawer.querySelector('#odyToggleAll');
+  const collapsibleGroups = [];
   let addedIntroOnlyHeader = false;
+
+  const syncToggleAllLabel = () => {
+    const anyCollapsed = collapsibleGroups.some(g => g.pagesEl.classList.contains('collapsed'));
+    toggleAllBtn.textContent = anyCollapsed ? 'הרחב הכול' : 'כווץ הכול';
+  };
+
+  const setGroupExpanded = (group, expanded) => {
+    group.pagesEl.classList.toggle('collapsed', !expanded);
+    group.btnEl.setAttribute('aria-expanded', String(expanded));
+  };
 
   tocData.books.forEach(book => {
     const hasPages = book.pages && book.pages.length > 0;
 
-    if (!hasPages) {
-      const qLink = document.createElement('a');
-      qLink.href = root + book.intro;
-      qLink.textContent = book.title.split('(')[0].trim() + ' — מבוא';
-      markActive(qLink, book.intro);
-      quickIntros.appendChild(qLink);
-
-      if (!addedIntroOnlyHeader) {
-        const grp = document.createElement('div');
-        grp.className = 'ody-drawer-group-title';
-        grp.textContent = 'מבואות שירים 5–8 (עמודי הקריאה בקרוב)';
-        box.appendChild(grp);
-        addedIntroOnlyHeader = true;
-      }
+    if (!hasPages && !addedIntroOnlyHeader) {
+      const grp = document.createElement('div');
+      grp.className = 'ody-drawer-group-title';
+      grp.textContent = 'מבואות שירים 5–8 (עמודי הקריאה בקרוב)';
+      box.appendChild(grp);
+      addedIntroOnlyHeader = true;
     }
 
+    const row = document.createElement('div');
+    row.className = 'ody-drawer-book-row';
+
     const bLink = document.createElement('a');
-    bLink.className = 'ody-drawer-book';
+    bLink.className = 'ody-drawer-book-link';
     bLink.href = root + book.intro;
     bLink.textContent = book.title + ' — מבוא';
-    markActive(bLink, book.intro);
-    box.appendChild(bLink);
+    const isIntroActive = markActive(bLink, book.intro);
+    if (isIntroActive) row.classList.add('is-active');
+    row.appendChild(bLink);
 
     if (hasPages) {
+      const pagesId = `ody-pages-${book.slug}`;
       const pWrap = document.createElement('div');
       pWrap.className = 'ody-drawer-pages';
+      pWrap.id = pagesId;
+
+      let hasActivePage = false;
       book.pages.forEach(pg => {
         const pl = document.createElement('a');
         pl.href = root + pg.path;
         pl.textContent = `עמוד ${pg.num}: ${pg.title}`;
-        markActive(pl, pg.path);
+        if (markActive(pl, pg.path)) hasActivePage = true;
         pWrap.appendChild(pl);
       });
+
+      const isExpandedByDefault = isIntroActive || hasActivePage;
+      const tBtn = document.createElement('button');
+      tBtn.className = 'ody-drawer-book-toggle';
+      tBtn.type = 'button';
+      tBtn.setAttribute('aria-controls', pagesId);
+      tBtn.setAttribute('aria-label', `כווץ או הרחב עמודי ${book.title}`);
+      tBtn.innerHTML = '<span class="ody-chevron" aria-hidden="true">▾</span>';
+
+      const group = { btnEl: tBtn, pagesEl: pWrap };
+      collapsibleGroups.push(group);
+      setGroupExpanded(group, isExpandedByDefault);
+
+      tBtn.addEventListener('click', () => {
+        const isCurrentlyCollapsed = pWrap.classList.contains('collapsed');
+        setGroupExpanded(group, isCurrentlyCollapsed);
+        syncToggleAllLabel();
+      });
+
+      row.appendChild(tBtn);
+      box.appendChild(row);
       box.appendChild(pWrap);
+    } else {
+      box.appendChild(row);
     }
+  });
+
+  syncToggleAllLabel();
+  toggleAllBtn.addEventListener('click', () => {
+    const shouldExpand = collapsibleGroups.some(g => g.pagesEl.classList.contains('collapsed'));
+    collapsibleGroups.forEach(g => setGroupExpanded(g, shouldExpand));
+    syncToggleAllLabel();
   });
 })();
