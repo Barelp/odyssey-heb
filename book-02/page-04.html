@@ -40,34 +40,6 @@
     }
 
     /* סרגל עליון */
-    header.book-header {
-      background: linear-gradient(135deg, #2b211a 0%, #3e2f24 100%);
-      color: #f7f2e7;
-      padding: 1.5rem 2rem;
-      border-bottom: 4px solid var(--accent-gold);
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 1rem;
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
-    }
-
-    .book-title-group h1 {
-      font-family: 'Frank Ruhl Libre', serif;
-      font-size: 1.75rem;
-      font-weight: 700;
-      letter-spacing: 0.3px;
-      color: #f4dfb6;
-    }
-
-    .book-title-group p {
-      font-size: 0.92rem;
-      color: #d6c7b2;
-    }
 
     .header-actions {
       display: flex;
@@ -96,17 +68,6 @@
     }
 
     /* פס דקורטיבי יווני */
-    .greek-meander {
-      height: 10px;
-      background-color: var(--accent-terracotta);
-      background-image: repeating-linear-gradient(
-        90deg,
-        transparent,
-        transparent 10px,
-        rgba(247, 242, 231, 0.35) 10px,
-        rgba(247, 242, 231, 0.35) 12px
-      );
-    }
 
     /* פריסת העמוד הראשי */
     .container {
@@ -351,7 +312,6 @@
       margin-bottom: 0;
     }
 
-
 .source-note {
       margin-top: 1.5rem;
       font-size: 0.85rem;
@@ -405,9 +365,6 @@
       cursor: pointer;
     }
   
-    .book-header {
-      justify-content: flex-start;
-    }
 
     /* כפתורי ניווט תחתונים */
     .chapter-nav {
@@ -459,14 +416,85 @@
       stroke-linejoin: round;
       display: block;
     }
+
+    /* באנר עליון קומפקטי לעמודי הקריאה */
+    header.reading-banner {
+      background: linear-gradient(135deg, #2b211a 0%, #3e2f24 100%);
+      color: #f7f2e7;
+      padding: 0.7rem 1.5rem;
+      margin: 0;
+      border-bottom: 3px solid #b08338;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.16);
+      text-align: right;
+    }
+
+    .reading-banner-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.15rem;
+    }
+
+    .reading-banner-meta {
+      margin: 0;
+      font-family: 'Heebo', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: #d6c7b2;
+      line-height: 1.35;
+      letter-spacing: 0.02em;
+    }
+
+    .reading-banner-title {
+      margin: 0;
+      font-family: 'Frank Ruhl Libre', serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: #f4dfb6;
+      line-height: 1.25;
+      letter-spacing: 0.01em;
+    }
+
+    .greek-meander {
+      height: 6px;
+      width: 100%;
+      border-top: none;
+      background-color: #8b3a2b;
+      background-image: repeating-linear-gradient(
+        90deg,
+        transparent,
+        transparent 10px,
+        rgba(247, 242, 231, 0.35) 10px,
+        rgba(247, 242, 231, 0.35) 12px
+      );
+      box-sizing: border-box;
+    }
+
+    @media (max-width: 768px) {
+      header.reading-banner {
+        position: static;
+        padding: 0.55rem 1rem;
+      }
+      .reading-banner-meta {
+        font-size: 0.74rem;
+      }
+      .reading-banner-title {
+        font-size: 1.12rem;
+      }
+    }
   </style>
 </head>
 <body>
-<header class="book-header">
-<div class="book-title-group">
-<h1>הָאוֹדִיסֵאָה לְהוֹמֵרוֹס — סֵפֶר מְאֻיָּר וּמְבֹאָר</h1>
-<p>שִׁיר שֵׁנִי (β – בֵּטָא) | עַמּוּד 4: דְּרִישַׁת הַסְּפִינָה, תּוֹכַחַת מֶנְטוֹר וּפִזּוּר הָאֲסֵפָה</p>
-</div>
+<header class="reading-banner">
+  <div class="reading-banner-inner">
+    <p class="reading-banner-meta">הָאוֹדִיסֵאָה • שִׁיר שֵׁנִי (β) • עַמּוּד 4</p>
+    <h1 class="reading-banner-title">דְּרִישַׁת הַסְּפִינָה, תּוֹכַחַת מֶנְטוֹר וּפִזּוּר הָאֲסֵפָה</h1>
+  </div>
 </header>
 <div class="greek-meander"></div>
 <main class="container">
