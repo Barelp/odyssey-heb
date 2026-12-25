@@ -633,6 +633,46 @@
       background: var(--accent-terracotta); color: #fff; border: none;
       font-size: 1.1rem; padding: 0.4rem 1rem; border-radius: 6px; cursor: pointer;
     }
+
+    /* כפתורי ניווט תחתונים */
+    nav.chapter-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-top: 2.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      background-color: #2b211a;
+      color: #f4dfb6;
+      text-decoration: none;
+      padding: 0.85rem 1.5rem;
+      border-radius: 8px;
+      border: 1px solid var(--accent-gold);
+      font-size: 0.96rem;
+      font-weight: 500;
+      transition: background-color 0.2s ease, transform 0.15s ease;
+      box-shadow: 0 4px 12px rgba(35, 29, 24, 0.16);
+    }
+
+    .nav-btn:hover {
+      background-color: #3e2f24;
+      transform: translateY(-2px);
+    }
+
+    .nav-btn small {
+      display: block;
+      font-size: 0.74rem;
+      color: #d6c7b2;
+      font-weight: 400;
+    }
   </style>
 </head>
 <body>
@@ -1027,6 +1067,24 @@
         </p>
       </article>
     </div>
+
+    <!-- כפתורי ניווט תחתונים -->
+    <nav class="chapter-nav" aria-label="ניווט בין עמודים">
+      <a class="nav-btn" href="index.html">
+        <span>→</span>
+        <span>
+          <small>חזרה אל</small>
+          שער הספר (דף הבית)
+        </span>
+      </a>
+      <a class="nav-btn" href="about.html">
+        <span>
+          <small>המשך אל</small>
+          אודות המהדורה והתרגום
+        </span>
+        <span>←</span>
+      </a>
+    </nav>
   </main>
 
   <div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
