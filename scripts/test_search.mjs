@@ -186,9 +186,9 @@ test('מניעת התאמות שווא: אש לא מדורגת מתחת לאיש
 });
 
 test('מצב התאמה מדויקת (exactOnly) מכבה הרחבה מורפולוגית', () => {
-  const morph = engine.search('ציקלופ', { exactOnly: false });
-  const exact = engine.search('ציקלופ', { exactOnly: true });
-  assert.ok(morph.total > 0 && exact.total === 0, `morph=${morph.total}, exact=${exact.total}`);
+  const morph = engine.search('יוליסס', { exactOnly: false });
+  const exact = engine.search('יוליסס', { exactOnly: true });
+  assert.ok(morph.total > 200 && exact.total === 0, `morph=${morph.total}, exact=${exact.total}`);
 });
 
 test('כתיב חסר של שם יווני: אודסאוס מוצא אודיסאוס דרך שלד עיצורי', () => {

@@ -164,6 +164,122 @@
       color: var(--ink-secondary);
     }
 
+    /* כרטיסיית הדגשה ליכולת החיפוש המתקדם */
+    .search-feature-card {
+      margin-top: 1.35rem;
+      background: linear-gradient(to left, var(--bg-card), #f8efe0);
+      border: 1px solid var(--border-subtle);
+      border-right: 6px solid var(--accent-terracotta);
+      border-top: 3px solid var(--accent-gold);
+      border-radius: 12px;
+      padding: 1.6rem 1.85rem;
+      box-shadow: 0 5px 16px rgba(35, 29, 24, 0.06);
+    }
+
+    .search-feature-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 0.65rem;
+    }
+
+    .search-feature-head h4 {
+      font-family: 'Frank Ruhl Libre', serif;
+      font-size: 1.38rem;
+      color: var(--accent-terracotta);
+    }
+
+    .search-feature-tag {
+      display: inline-block;
+      background-color: var(--bg-sidebar);
+      color: var(--accent-olive);
+      border: 1px solid var(--accent-olive);
+      border-radius: 999px;
+      padding: 0.18rem 0.75rem;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .search-feature-lead {
+      font-size: 0.98rem;
+      color: var(--ink-secondary);
+      margin-bottom: 1.1rem;
+    }
+
+    .search-points-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 0.95rem;
+      margin-bottom: 1.15rem;
+    }
+
+    .search-point {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 0.9rem 1.05rem;
+    }
+
+    .search-point strong {
+      display: block;
+      font-family: 'Frank Ruhl Libre', serif;
+      font-size: 1.06rem;
+      color: var(--ink-primary);
+      margin-bottom: 0.25rem;
+    }
+
+    .search-point p {
+      font-size: 0.9rem;
+      color: var(--ink-secondary);
+      line-height: 1.62;
+    }
+
+    .search-feature-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      padding-top: 0.9rem;
+      border-top: 1px dashed var(--border-subtle);
+      font-size: 0.88rem;
+      color: var(--ink-secondary);
+    }
+
+    .search-feature-foot kbd {
+      background: var(--bg-sidebar);
+      border: 1px solid var(--border-subtle);
+      border-radius: 4px;
+      padding: 0.05rem 0.42rem;
+      font-family: 'Heebo', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+
+    .search-cta-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background-color: var(--accent-terracotta);
+      color: #fcf9f2;
+      text-decoration: none;
+      border: 1.5px solid var(--accent-gold);
+      border-radius: 8px;
+      padding: 0.48rem 1.1rem;
+      font-size: 0.92rem;
+      font-weight: 700;
+      box-shadow: 0 3px 10px rgba(139, 58, 43, 0.2);
+      transition: background-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .search-cta-btn:hover {
+      background-color: #a34534;
+      transform: translateY(-1px);
+    }
+
     /* מד התקדמות */
     .progress-panel {
       background: var(--bg-card);
@@ -461,6 +577,34 @@
         <p>לְצַד הַטֶּקְסְט מוֹפִיעִים עֶזְרִים חֲזוּתִיִּים — מַפַּת הָעוֹלָם הַהוֹמֵרִי וְתַרְשִׁימֵי יְחָסִים בֵּין הַדְּמוּיוֹת — כְּדֵי שֶׁמָּאיָה וְכָל קוֹרֵא יוּכְלוּ לְמַקֵּם בְּקַלּוּת מִי דּוֹבֵר, הֵיכָן הָעֲלִילָה מִתְרַחֶשֶׁת וּמָה הַקֶּשֶׁר בֵּין הַגִּבּוֹרִים.</p>
       </div>
     </div>
+
+    <article class="search-feature-card" aria-label="מנוע חיפוש מורפולוגי מתקדם">
+      <div class="search-feature-head">
+        <h4>5. מְנוֹעַ חִפּוּשׂ מוֹרְפוֹלוֹגִי מִתְקַדֵּם לְאִתּוּר דְּמוּיוֹת וּמֻשָּׂגִים</h4>
+        <span class="search-feature-tag">שִׁירָה • בֵּאוּרִים • מְבוֹאוֹת</span>
+      </div>
+      <p class="search-feature-lead">
+        בְּאֶפּוֹס עָשִׁיר כְּמוֹ הָאוֹדִיסֵאָה — הַכּוֹלֵל עֶשְׂרוֹת אֵלִים, גִּבּוֹרִים, אִיִּים וּמֻנָּחִים מִיתוֹלוֹגִיִּים — לֹא תָּמִיד קַל לִזְכֹּר הֵיכָן הֻזְכְּרָה דְּמוּת אוֹ מֻשָּׂג מְסֻיָּם. לְכָךְ שֻׁלַּב בָּאֲתָר מְנוֹעַ חִפּוּשׂ מִתְקַדֵּם הַמְּאַתֵּר בִּמְהִירוּת כָּל מִלָּה, מִסְפַּר מִלִּים אוֹ צִטּוּט בְּטֶקְסְט הַשִּׁירָה, בַּבֵּאוּרִים וּבַמְּבוֹאוֹת.
+      </p>
+      <div class="search-points-grid">
+        <div class="search-point">
+          <strong>חִפּוּשׂ מוֹרְפוֹלוֹגִי בְּעִבְרִית</strong>
+          <p>מְזַהֶה אוֹטוֹמָטִית הַטָּיוֹת, תְּחִלִּיּוֹת וְכִנּוּיֵי שַׁיָּכוּת (״סְפִינָה״ ↔ ״בִּסְפִינָתוֹ״, ״דְּמָעוֹת״ ↔ ״דִּמְעוֹתָיו״), וּמְגַשֵּׁר בֵּין כְּתִיב מָלֵא לִכְתִיב חָסֵר מְנֻקָּד (״אוֹנִיּוֹת״ ↔ ״אֳנִיּוֹת״, ״חוּרְבָּן״ ↔ ״חֻרְבַּן״).</p>
+        </div>
+        <div class="search-point">
+          <strong>תַּעְתִּיקֵי שְׁמוֹת יְוָנִיִּים וּבִטּוּיִים</strong>
+          <p>מְאַחֵד כְּתִיבִים שׁוֹנִים שֶׁל דְּמוּיוֹת וּמְקוֹמוֹת (״פַּאיָאקִים״ / ״פֵּיאָקִים״, ״טֵלֵמָאכוֹס״ / ״טֵלֵמָכוֹס״, ״קִיקְלוֹפּ״ / ״צִיקְלוֹפּ״), וְתוֹמֵךְ בְּחִפּוּשׂ מְרֻבֵּה מִלִּים וּבְבִטּוּי מְדֻיָּק בְּמֵרְכָאוֹת (״סוּס הָעֵץ״).</p>
+        </div>
+        <div class="search-point">
+          <strong>סִנּוּן, קוֹנְקוֹרְדַנְצְיָה וּקְפִיצָה יְשִׁירָה</strong>
+          <p>נִתָּן לְסַנֵּן לְפִי שִׁיר אוֹ סוּג תֹּכֶן, לְמַיֵּן לְפִי רֶלֶוַנְטִיּוּת אוֹ לְפִי סֵדֶר הַשִּׁירִים, וּבִלְחִיצָה עַל תּוֹצָאָה לִקְפֹּץ יְשִׁירוֹת אֶל הַשּׁוּרָה אוֹ הַבֵּאוּר כְּשֶׁהַמִּלִּים הַתּוֹאֲמוֹת מֻדְגָּשׁוֹת.</p>
+        </div>
+      </div>
+      <div class="search-feature-foot">
+        <span>זָמִין מִכָּל עַמּוּד בָּאֲתָר דֶּרֶךְ כַּפְתּוֹר <strong>🔍 חיפוש</strong> בְּפִנַּת הַמָּסָךְ אוֹ בְּהַקָּשַׁת <kbd>/</kbd> ו־<kbd>Ctrl+K</kbd>.</span>
+        <a class="search-cta-btn" href="search.html">🔍 פְּתִיחַת עַמּוּד הַחִפּוּשׂ הַמָּלֵא ←</a>
+      </div>
+    </article>
 
     <!-- תוכנית השלמת הספר והתקדמות -->
     <div class="section-heading">
