@@ -119,6 +119,12 @@
       margin: 2.5rem 0 1.4rem;
       border-bottom: 2px solid var(--accent-gold);
       padding-bottom: 0.5rem;
+      scroll-margin-top: 6.5rem;
+    }
+
+    .song-overview,
+    .search-feature-card {
+      scroll-margin-top: 6.5rem;
     }
 
     .section-heading .badge {
@@ -543,7 +549,7 @@
 
   <main class="container">
     <!-- פתיחה והקדשה -->
-    <section class="song-overview">
+    <section class="song-overview" id="why-this-site">
       <h2>לָמָּה נִבְנָה הָאֲתָר הַזֶּה?</h2>
       <p>
         הָאֲתָר הַזֶּה הוּא פְּרוֹיֶקְט אִישִׁי שֶׁנּוֹלַד כְּדֵי לְלַוּוֹת אֶת בִּתִּי <strong>מָאיָה</strong> בְּלִמּוּדֵי הַהוֹמָנִיסְטִיקָה בַּחֲטִיבַת הַבֵּינַיִם. הַמַּטָּרָה שֶׁלּוֹ הִיא לְהַפך אֶת אַחַת מִיצִירוֹת הַמּוֹפֵת הַגְּדוֹלוֹת שֶׁל הַתַּרְבּוּת הָעוֹלָמִית — הָאוֹדִיסֵאָה לְהוֹמֵרוֹס — לְחֲוָיַת קְרִיאָה בְּהִירָה, חַיָּה וּמְעוֹרֶרֶת סַקְרָנוּת.
@@ -554,7 +560,7 @@
     </section>
 
     <!-- עקרונות המהדורה -->
-    <div class="section-heading">
+    <div class="section-heading" id="edition-principles">
       <span class="badge">עֶקְרוֹנוֹת הַמַּהֲדוּרָה</span>
       <h2>כֵּיצַד נִבְנֵית הַמַּהֲדוּרָה הַמְּבֹאֶרֶת?</h2>
     </div>
@@ -578,7 +584,7 @@
       </div>
     </div>
 
-    <article class="search-feature-card" aria-label="מנוע חיפוש מורפולוגי מתקדם">
+    <article class="search-feature-card" id="search-feature" aria-label="מנוע חיפוש מורפולוגי מתקדם">
       <div class="search-feature-head">
         <h4>5. מְנוֹעַ חִפּוּשׂ מוֹרְפוֹלוֹגִי מִתְקַדֵּם לְאִתּוּר דְּמוּיוֹת וּמֻשָּׂגִים</h4>
         <span class="search-feature-tag">שִׁירָה • בֵּאוּרִים • מְבוֹאוֹת</span>
@@ -607,7 +613,7 @@
     </article>
 
     <!-- תוכנית השלמת הספר והתקדמות -->
-    <div class="section-heading">
+    <div class="section-heading" id="roadmap">
       <span class="badge">תָּכְנִית הָעֲבוֹדָה</span>
       <h2>הַתָּכְנִית לְהַשְׁלָמַת כָּל הַסֵּפֶר וּמַצַּב הַהִתְקַדְּמוּת</h2>
     </div>
@@ -721,6 +727,6 @@
   </main>
 
 
-  <script src="assets/js/site-nav.js?v=8" data-root=""></script>
+  <script src="assets/js/site-nav.js?v=9" data-root=""></script>
 </body>
 </html>

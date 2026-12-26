@@ -3,6 +3,77 @@
   const root = (scriptEl && scriptEl.getAttribute('data-root')) || '';
 
   const tocData = {
+  "guides": [
+    {
+      "slug": "intro",
+      "title": "מָבוֹא כְּלָלִי לָאוֹדִיסֵאָה",
+      "path": "intro.html",
+      "sections": [
+        {
+          "label": "חֵלֶק א׳",
+          "title": "הָאוֹדִיסֵאָה בִּקְצָרָה: מַסַּע הַשִּׁיבָה שֶׁל אוֹדִיסֵאוּס",
+          "path": "intro.html#full-summary"
+        },
+        {
+          "label": "חֵלֶק ב׳",
+          "title": "מִי פּוֹעֵל בָּאוֹדִיסֵאָה? אֵלִים, בְּנֵי אָדָם וִיצוּרֵי הַפֶּלֶא",
+          "path": "intro.html#entities"
+        },
+        {
+          "label": "•",
+          "title": "יְצוּרֵי הַפֶּלֶא, הַמִּפְלָצוֹת וְעוֹלַם הַשְּׁאוֹל",
+          "path": "intro.html#mythic-figures"
+        },
+        {
+          "label": "חֵלֶק ג׳",
+          "title": "כְּדַאי לָדַעַת: טְרוֹיָה, אִיתָקָה וְהָאֵלִים הָאוֹלִימְפִּיִּים",
+          "path": "intro.html#troy-ithaca"
+        },
+        {
+          "label": "חֵלֶק ד׳",
+          "title": "הָעַמִּים וְהַשְּׁבָטִים בְּאַגַּן הַיָּם הָאֵגָאִי וְהַיּוֹנִי",
+          "path": "intro.html#peoples"
+        },
+        {
+          "label": "•",
+          "title": "מַפַּת הַזִּירָה הַהוֹמֵרִית",
+          "path": "intro.html#map-section"
+        },
+        {
+          "label": "חֵלֶק ה׳",
+          "title": "בִּטּוּיִים שֶׁמְּקוֹרָם בָּאוֹדִיסֵאָה",
+          "path": "intro.html#idioms"
+        }
+      ]
+    },
+    {
+      "slug": "about",
+      "title": "אוֹדוֹת הַמַּהֲדוּרָה וְהַתַּרְגּוּם",
+      "path": "about.html",
+      "sections": [
+        {
+          "label": "1.",
+          "title": "לָמָּה נִבְנָה הָאֲתָר הַזֶּה?",
+          "path": "about.html#why-this-site"
+        },
+        {
+          "label": "2.",
+          "title": "עֶקְרוֹנוֹת הַמַּהֲדוּרָה: כֵּיצַד נִבְנֵית הַמַּהֲדוּרָה הַמְּבֹאֶרֶת?",
+          "path": "about.html#edition-principles"
+        },
+        {
+          "label": "3.",
+          "title": "מְנוֹעַ חִפּוּשׂ מוֹרְפוֹלוֹגִי מִתְקַדֵּם לְאִתּוּר דְּמוּיוֹת וּמֻשָּׂגִים",
+          "path": "about.html#search-feature"
+        },
+        {
+          "label": "4.",
+          "title": "הַתָּכְנִית לְהַשְׁלָמַת כָּל הַסֵּפֶר וּמַצַּב הַהִתְקַדְּמוּת",
+          "path": "about.html#roadmap"
+        }
+      ]
+    }
+  ],
   "books": [
     {
       "num": 1,
@@ -631,6 +702,15 @@
       display: none;
     }
     .ody-drawer-pages a { font-size: 0.85rem; color: #5a4d41; }
+    .ody-drawer-pages a.ody-drawer-subitem {
+      padding-right: 1.35rem;
+      font-size: 0.82rem;
+    }
+    .ody-drawer-sec-label {
+      color: #8b3a2b;
+      font-weight: 700;
+      margin-left: 0.25rem;
+    }
     .ody-drawer-group-title {
       margin: 0.95rem 0 0.35rem;
       padding-top: 0.65rem;
@@ -682,8 +762,7 @@
     </div>
     <a href="${root}index.html" data-rel="index.html"><strong>שער הספר (דף הבית)</strong></a>
     <a href="${root}search.html" data-rel="search.html"><strong>🔍 חיפוש בשירה ובביאורים</strong></a>
-    <a href="${root}intro.html" data-rel="intro.html">מבוא כללי לאודיסאה</a>
-    <a href="${root}about.html" data-rel="about.html">אודות המהדורה והתרגום</a>
+    <div class="ody-drawer-section" id="odyGuidesContainer"></div>
     <div class="ody-drawer-toolbar">
       <span class="ody-drawer-toolbar-title">שירים 1–${tocData.books.length}</span>
       <button class="ody-drawer-toggle-all" id="odyToggleAll" type="button">הרחב הכול</button>
@@ -722,9 +801,11 @@
 
   drawer.querySelectorAll('a[data-rel]').forEach(a => markActive(a, a.getAttribute('data-rel')));
 
+  const guidesBox = drawer.querySelector('#odyGuidesContainer');
   const box = drawer.querySelector('#odyTocContainer');
   const toggleAllBtn = drawer.querySelector('#odyToggleAll');
   const collapsibleGroups = [];
+  const guideSectionLinks = [];
   let addedIntroOnlyHeader = false;
 
   const syncToggleAllLabel = () => {
@@ -736,6 +817,88 @@
     group.pagesEl.classList.toggle('collapsed', !expanded);
     group.btnEl.setAttribute('aria-expanded', String(expanded));
   };
+
+  const syncGuideHashActive = () => {
+    const currentHash = window.location.hash;
+    guideSectionLinks.forEach(({ linkEl, basePath, hash }) => {
+      const isMatch = isCurrentRel(basePath) && currentHash === hash;
+      linkEl.classList.toggle('ody-active', isMatch);
+      if (isMatch) {
+        linkEl.setAttribute('aria-current', 'location');
+      } else {
+        linkEl.removeAttribute('aria-current');
+      }
+    });
+  };
+
+  (tocData.guides || []).forEach(guide => {
+    const hasSections = guide.sections && guide.sections.length > 0;
+    const row = document.createElement('div');
+    row.className = 'ody-drawer-book-row';
+
+    const gLink = document.createElement('a');
+    gLink.className = 'ody-drawer-book-link';
+    gLink.href = root + guide.path;
+    gLink.textContent = guide.title;
+    const isGuideActive = markActive(gLink, guide.path);
+    if (isGuideActive) row.classList.add('is-active');
+    row.appendChild(gLink);
+
+    if (hasSections) {
+      const sectionsId = `ody-guide-${guide.slug}`;
+      const sWrap = document.createElement('div');
+      sWrap.className = 'ody-drawer-pages';
+      sWrap.id = sectionsId;
+
+      guide.sections.forEach(sec => {
+        const sl = document.createElement('a');
+        sl.href = root + sec.path;
+        if (sec.label === '•') sl.className = 'ody-drawer-subitem';
+        const lbl = document.createElement('span');
+        lbl.className = 'ody-drawer-sec-label';
+        lbl.textContent = sec.label === '•' ? '•' : `${sec.label}:`;
+        sl.appendChild(lbl);
+        sl.appendChild(document.createTextNode(' ' + sec.title));
+
+        const hashIdx = sec.path.indexOf('#');
+        const basePath = hashIdx >= 0 ? sec.path.slice(0, hashIdx) : sec.path;
+        const hash = hashIdx >= 0 ? sec.path.slice(hashIdx) : '';
+        if (hash) {
+          guideSectionLinks.push({ linkEl: sl, basePath, hash });
+          sl.addEventListener('click', () => {
+            if (isCurrentRel(basePath)) close();
+          });
+        }
+        sWrap.appendChild(sl);
+      });
+
+      const tBtn = document.createElement('button');
+      tBtn.className = 'ody-drawer-book-toggle';
+      tBtn.type = 'button';
+      tBtn.setAttribute('aria-controls', sectionsId);
+      tBtn.setAttribute('aria-label', `כווץ או הרחב חלקי ${guide.title}`);
+      tBtn.innerHTML = '<span class="ody-chevron" aria-hidden="true">▾</span>';
+
+      const group = { btnEl: tBtn, pagesEl: sWrap };
+      collapsibleGroups.push(group);
+      setGroupExpanded(group, isGuideActive);
+
+      tBtn.addEventListener('click', () => {
+        const isCurrentlyCollapsed = sWrap.classList.contains('collapsed');
+        setGroupExpanded(group, isCurrentlyCollapsed);
+        syncToggleAllLabel();
+      });
+
+      row.appendChild(tBtn);
+      guidesBox.appendChild(row);
+      guidesBox.appendChild(sWrap);
+    } else {
+      guidesBox.appendChild(row);
+    }
+  });
+
+  syncGuideHashActive();
+  window.addEventListener('hashchange', syncGuideHashActive);
 
   tocData.books.forEach(book => {
     const hasPages = book.pages && book.pages.length > 0;

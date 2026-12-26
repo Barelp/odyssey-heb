@@ -606,6 +606,34 @@
       min-width: 1.45rem;
     }
 
+    .toc-guides-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.3rem;
+      margin-bottom: 1.4rem;
+    }
+
+    .toc-book-card.guide-intro {
+      border-top-color: var(--accent-terracotta);
+      background: linear-gradient(to bottom, var(--bg-card), #f8f1e4);
+    }
+
+    .toc-book-card.guide-about {
+      border-top-color: var(--accent-olive);
+      background: linear-gradient(to bottom, var(--bg-card), #f8f1e4);
+    }
+
+    .toc-page-num.toc-part-badge {
+      color: var(--accent-terracotta);
+      min-width: auto;
+      white-space: nowrap;
+    }
+
+    .toc-page-list li.toc-sub-item a {
+      padding-right: 1.45rem;
+      font-size: 0.88rem;
+    }
+
     a.portal-card-link {
       text-decoration: none;
       color: inherit;
@@ -708,14 +736,39 @@
 <span class="badge">נִוּוּט מָלֵא בַּמַּהֲדוּרָה</span>
 <h2>תּוֹכֶן הָעִנְיָנִים</h2>
 </div>
+<div class="toc-guides-grid">
+<article class="toc-book-card guide-intro">
+<div class="toc-book-header">
+<h3 class="toc-book-title"><a href="intro.html">מָבוֹא כְּלָלִי לָאוֹדִיסֵאָה</a></h3>
+<a class="toc-intro-link" href="intro.html">לְרֹאשׁ הַמָּבוֹא ←</a>
+</div>
+<ul class="toc-page-list">
+<li><a href="intro.html#full-summary"><span class="toc-page-num toc-part-badge">חֵלֶק א׳:</span><span>הָאוֹדִיסֵאָה בִּקְצָרָה: מַסַּע הַשִּׁיבָה שֶׁל אוֹדִיסֵאוּס</span></a></li>
+<li><a href="intro.html#entities"><span class="toc-page-num toc-part-badge">חֵלֶק ב׳:</span><span>מִי פּוֹעֵל בָּאוֹדִיסֵאָה? אֵלִים, בְּנֵי אָדָם וִיצוּרֵי הַפֶּלֶא</span></a></li>
+<li class="toc-sub-item"><a href="intro.html#mythic-figures"><span class="toc-page-num">•</span><span>יְצוּרֵי הַפֶּלֶא, הַמִּפְלָצוֹת וְעוֹלַם הַשְּׁאוֹל</span></a></li>
+<li><a href="intro.html#troy-ithaca"><span class="toc-page-num toc-part-badge">חֵלֶק ג׳:</span><span>כְּדַאי לָדַעַת: טְרוֹיָה, אִיתָקָה וְהָאֵלִים הָאוֹלִימְפִּיִּים</span></a></li>
+<li><a href="intro.html#peoples"><span class="toc-page-num toc-part-badge">חֵלֶק ד׳:</span><span>הָעַמִּים וְהַשְּׁבָטִים בְּאַגַּן הַיָּם הָאֵגָאִי וְהַיּוֹנִי</span></a></li>
+<li class="toc-sub-item"><a href="intro.html#map-section"><span class="toc-page-num">•</span><span>מַפַּת הַזִּירָה הַהוֹמֵרִית</span></a></li>
+<li><a href="intro.html#idioms"><span class="toc-page-num toc-part-badge">חֵלֶק ה׳:</span><span>בִּטּוּיִים שֶׁמְּקוֹרָם בָּאוֹדִיסֵאָה</span></a></li>
+</ul>
+</article>
+<article class="toc-book-card guide-about">
+<div class="toc-book-header">
+<h3 class="toc-book-title"><a href="about.html">אוֹדוֹת הַמַּהֲדוּרָה וְהַתַּרְגּוּם</a></h3>
+<a class="toc-intro-link" href="about.html">לְרֹאשׁ הָעַמּוּד ←</a>
+</div>
+<ul class="toc-page-list">
+<li><a href="about.html#why-this-site"><span class="toc-page-num">1.</span><span>לָמָּה נִבְנָה הָאֲתָר הַזֶּה?</span></a></li>
+<li><a href="about.html#edition-principles"><span class="toc-page-num">2.</span><span>עֶקְרוֹנוֹת הַמַּהֲדוּרָה: כֵּיצַד נִבְנֵית הַמַּהֲדוּרָה הַמְּבֹאֶרֶת?</span></a></li>
+<li><a href="about.html#search-feature"><span class="toc-page-num">3.</span><span>מְנוֹעַ חִפּוּשׂ מוֹרְפוֹלוֹגִי מִתְקַדֵּם לְאִתּוּר דְּמוּיוֹת וּמֻשָּׂגִים</span></a></li>
+<li><a href="about.html#roadmap"><span class="toc-page-num">4.</span><span>הַתָּכְנִית לְהַשְׁלָמַת כָּל הַסֵּפֶר וּמַצַּב הַהִתְקַדְּמוּת</span></a></li>
+</ul>
+</article>
+</div>
 <div class="toc-quick-links">
-<a class="toc-quick-card" href="intro.html">
-<span>מָבוֹא כְּלָלִי לָאוֹדִיסֵאָה</span>
-<span class="toc-arrow">לַמָּבוֹא ←</span>
-</a>
-<a class="toc-quick-card" href="about.html">
-<span>אוֹדוֹת הַמַּהֲדוּרָה וְהַתַּרְגּוּם</span>
-<span class="toc-arrow">לַהֶסְבֵּר ←</span>
+<a class="toc-quick-card" href="#toc-books-1-4">
+<span>שִׁירִים 1–4 (α–δ) — הַטֵּלֵמָאכְיָה</span>
+<span class="toc-arrow">לַשִּׁירִים ←</span>
 </a>
 <a class="toc-quick-card" href="#toc-books-5-8">
 <span>שִׁירִים 5–8 (ε–θ)</span>
@@ -726,7 +779,7 @@
 <span class="toc-arrow">לַשִּׁירִים ←</span>
 </a>
 </div>
-<div class="toc-books-grid">
+<div class="toc-books-grid" id="toc-books-1-4">
 <article class="toc-book-card book-1">
 <div class="toc-book-header">
 <h3 class="toc-book-title">שִׁיר רִאשׁוֹן (α – אַלְפָא)</h3>
@@ -896,6 +949,6 @@
 <p class="closing-line">עֶשֶׂר שָׁנִים שֶׁל מִלְחָמָה. עֶשֶׂר שָׁנִים שֶׁל נְדוּדִים. מַסָּע אֶחָד הַבַּיְתָה.</p>
 <p>הָאוֹדִיסֵאָה לְהוֹמֵרוֹס — מַהֲדוּרָה מְאֻיֶּרֶת וּמְבֹאֶרֶת בְּעִבְרִית</p>
 </footer>
-<script data-root="" src="assets/js/site-nav.js?v=8"></script>
+<script data-root="" src="assets/js/site-nav.js?v=9"></script>
 </body>
 </html>
