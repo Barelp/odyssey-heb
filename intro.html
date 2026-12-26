@@ -250,6 +250,69 @@
       color: var(--ink-primary);
     }
 
+    /* ציר שלושת דורות האלים */
+    .generations-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.9rem;
+      margin-bottom: 1.5rem;
+      background: var(--bg-sidebar);
+      border: 1px solid var(--border-subtle);
+      border-right: 5px solid var(--accent-gold);
+      border-radius: 10px;
+      padding: 1rem 1.25rem;
+      box-shadow: 0 3px 10px rgba(35, 29, 24, 0.04);
+    }
+
+    @media (max-width: 760px) {
+      .generations-strip {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .generation-step {
+      position: relative;
+      padding-left: 0.6rem;
+    }
+
+    .generation-step:not(:last-child) {
+      border-left: 1px dashed var(--border-subtle);
+    }
+
+    @media (max-width: 760px) {
+      .generation-step:not(:last-child) {
+        border-left: none;
+        border-bottom: 1px dashed var(--border-subtle);
+        padding-bottom: 0.7rem;
+        padding-left: 0;
+      }
+    }
+
+    .generation-badge {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--accent-terracotta);
+      background: rgba(139, 58, 43, 0.1);
+      padding: 0.1rem 0.55rem;
+      border-radius: 4px;
+      margin-bottom: 0.25rem;
+    }
+
+    .generation-step h3 {
+      font-family: 'Frank Ruhl Libre', serif;
+      font-size: 1.12rem;
+      color: var(--ink-primary);
+      margin-bottom: 0.2rem;
+    }
+
+    .generation-step p {
+      font-size: 0.88rem;
+      color: var(--ink-secondary);
+      margin: 0;
+      line-height: 1.55;
+    }
+
     /* רשת כרטיסי ישויות (סוגי דמויות) */
     .entities-grid {
       display: grid;
@@ -847,14 +910,33 @@
       <h2>מִי פּוֹעֵל בָּאוֹדִיסֵאָה? סוּגֵי הַיֵּשׁוּיוֹת בַּסֵּדֶר הַקּוֹסְמִי</h2>
     </div>
 
+    <!-- ציר שלושת דורות האלים -->
+    <div class="generations-strip" aria-label="שלושת דורות האלים">
+      <div class="generation-step">
+        <span class="generation-badge">דּוֹר א׳ • הָרִאשׁוֹנִים</span>
+        <h3>הָאֵלִים הַקַּדְמוֹנִיִּים</h3>
+        <p>מִתּוֹךְ <strong>כָּאוֹס</strong> נוֹצְרוּ יְסוֹדוֹת הַיְּקוּם: <strong>גָאיָה</strong> (הָאֲדָמָה), <strong>אוּרָנוֹס</strong> (הַשָּׁמַיִם) וְ<strong>טַרְטָרוֹס</strong> (הַתְּהוֹם).</p>
+      </div>
+      <div class="generation-step">
+        <span class="generation-badge">דּוֹר ב׳ • בְּנֵי אוּרָנוֹס וְגָאיָה</span>
+        <h3>הַטִּיטָאנִים</h3>
+        <p>שַׁלִּיטֵי הָעוֹלָם הַקְּדוּמִים: <strong>קְרוֹנוֹס</strong> (שֶׁהֵדִיחַ אֶת אוּרָנוֹס), <strong>אוֹקְיָנוֹס</strong>, <strong>הֵלִיוֹס</strong> וְ<strong>אַטְלָס</strong>.</p>
+      </div>
+      <div class="generation-step">
+        <span class="generation-badge">דּוֹר ג׳ • לְאַחַר הַטִּיטָאנוֹמַכְיָה</span>
+        <h3>הָאֵלִים הַגְּדוֹלִים</h3>
+        <p><strong>זֵאוּס</strong>, <strong>פּוֹסֵידוֹן</strong> וְ<strong>הָאדֵס</strong> הֵדִיחוּ אֶת הַטִּיטָאנִים וְחִלְּקוּ בֵּינֵיהֶם אֶת הַשָּׁמַיִם, הַיָּם וְהַשְּׁאוֹל.</p>
+      </div>
+    </div>
+
     <div class="entities-grid">
       <!-- 1. טיטאנים -->
       <article class="entity-card titans">
         <div>
-          <span class="entity-tier">הַדּוֹר הַקַּדְמוֹן • כֹּחוֹת הַטֶּבַע הָרִאשׁוֹנִיִּים</span>
+          <span class="entity-tier">דּוֹר שֵׁנִי • בְּנֵי אוּרָנוֹס וְגָאיָה</span>
           <h3>1. הַטִּיטָאנִים (Titans)</h3>
           <p>
-            גֶּזַע הָאֵלִים הָעֲנָקִים וְהַקַּדְמוֹנִים, בְּנֵיהֶם שֶׁל <strong>אוּרָנוֹס</strong> (הַשָּׁמַיִם) וְ<strong>גָאיָה</strong> (הָאֲדָמָה), שֶׁשָּׁלְטוּ בָּעוֹלָם לִפְנֵי עֲלִיַּת הָאֵלִים הָאוֹלִימְפִּיִּים. לְאַחַר מִלְחֶמֶת הַטִּיטָאנוֹמַכְיָה הֵם הֻדְּחוּ מֵהַשִּׁלְטוֹן עַל יְדֵי זֵאוּס וְאֶחָיו, וְחֶלְקָם נִכְלְאוּ בְּמַעֲמַקֵּי טַרְטָרוֹס אוֹ הֻטְּלוּ עֲלֵיהֶם מְשִׂימוֹת קוֹסְמִיּוֹת.
+            גֶּזַע הָאֵלִים הָעֲנָקִים שֶׁל הַדּוֹר הַשֵּׁנִי, בְּנֵיהֶם שֶׁל <strong>אוּרָנוֹס</strong> (הַשָּׁמַיִם) וְ<strong>גָאיָה</strong> (הָאֲדָמָה), שֶׁשָּׁלְטוּ בָּעוֹלָם לִפְנֵי עֲלִיַּת הָאֵלִים הָאוֹלִימְפִּיִּים. לְאַחַר מִלְחֶמֶת הַטִּיטָאנוֹמַכְיָה הֵם הֻדְּחוּ מֵהַשִּׁלְטוֹן עַל יְדֵי זֵאוּס וְאֶחָיו, וְחֶלְקָם נִכְלְאוּ בְּמַעֲמַקֵּי טַרְטָרוֹס אוֹ הֻטְּלוּ עֲלֵיהֶם מְשִׂימוֹת קוֹסְמִיּוֹת.
           </p>
         </div>
         <div class="entity-examples">
@@ -865,14 +947,14 @@
       <!-- 2. האלים הגדולים -->
       <article class="entity-card gods">
         <div>
-          <span class="entity-tier">שַׁלִּיטֵי הָעוֹלָם • בְּנֵי אַלְמָוֶת</span>
+          <span class="entity-tier">דּוֹר שְׁלִישִׁי • שַׁלִּיטֵי הָעוֹלָם</span>
           <h3>2. הָאֵלִים הַגְּדוֹלִים (אוֹלִימְפּוּס וְהַשְּׁאוֹל)</h3>
           <p>
-            הַדּוֹר הַשְּׁלִישִׁי שֶׁל הָאֵלִים, הַמּוֹשְׁלִים בְּהֵיכְלוֹת הַזָּהָב בְּרֹאשׁ <strong>הַר אוֹלִימְפּוּס</strong>, בַּיָּם וּבַשְּׁאוֹל. הֵם בְּנֵי אַלְמָוֶת (בְּעוֹרְקֵיהֶם זוֹרֵם <em>אִיכוֹר</em> וְלֹא דָּם, וְהֵם נִזּוֹנִים מֵאַמְבְּרוֹסְיָה וְנֶקְטָר), אַךְ רִגְשׁוֹתֵיהֶם אֱנוֹשִׁיִּים מְאֹד — מְקַנְּאִים, כּוֹעֲסִים, מְגִנִּים עַל מְקֹרְבֵיהֶם וְנוֹקְמִים בְּמִי שֶׁפּוֹגֵעַ בִּכְבוֹדָם.
+            הַדּוֹר הַשְּׁלִישִׁי שֶׁל הָאֵלִים (בַּמָּסֹרֶת: <strong>שְׁנֵים־עָשָׂר אֵלִים רָאשִׁיִּים</strong>, רֻבָּם אַחָיו וִילָדָיו שֶׁל זֵאוּס), הַמּוֹשְׁלִים בְּהֵיכְלוֹת הַזָּהָב בְּרֹאשׁ <strong>הַר אוֹלִימְפּוּס</strong>, בַּיָּם וּבַשְּׁאוֹל. הֵם בְּנֵי אַלְמָוֶת (בְּעוֹרְקֵיהֶם זוֹרֵם <em>אִיכוֹר</em> וְהֵם נִזּוֹנִים מֵאַמְבְּרוֹסְיָה וְנֶקְטָר). אֵין בֵּינֵיהֶם אַחְדוּת דֵּעוֹת: הֵם מִתְוַכְּחִים בְּמוֹעֶצֶת הָאֵלִים, כּוֹרְתִים בְּרִיתוֹת וְנוֹקְמִים זֶה בָּזֶה דֶּרֶךְ גּוֹרַל בְּנֵי הָאָדָם.
           </p>
         </div>
         <div class="entity-examples">
-          <strong>בָּאוֹדִיסֵאָה:</strong> <strong>זֵאוּס</strong> (מֶלֶךְ הָאֵלִים וְשׁוֹמֵר חֹק הַכְנָסַת הָאוֹרְחִים), <strong>אַתֵנָה</strong> (פַּטְרוֹנִיתוֹ שֶׁל אוֹדִיסֵאוּס), <strong>פּוֹסֵידוֹן</strong> (אֵל הַיָּם, אוֹיְבוֹ), <strong>הֶרְמֵס</strong> (שְׁלִיחַ הָאֵלִים), <strong>אַפּוֹלוֹן</strong> (אֵל הַקֶּשֶׁת וְהַנְּבוּאָה), וְכֵן <strong>הָאדֵס וּפֶרְסֶפוֹנֶה</strong> (שַׁלִּיטֵי הַשְּׁאוֹל).
+          <strong>בָּאוֹדִיסֵאָה:</strong> <strong>זֵאוּס</strong> (מֶלֶךְ הָאֵלִים וְשׁוֹמֵר <strong>חֹק הַכְנָסַת הָאוֹרְחִים — <em>Xenia</em></strong>, שֶׁהֲפָרָתוֹ מְבִיאָה עֹנֶשׁ מִן הַשָּׁמַיִם עַל פּוֹלִיפֵמוֹס וְהַמְּחַזְּרִים); <strong>אַתֵנָה</strong> וְ<strong>הֶרְמֵס</strong> מְסַיְּעִים לְאוֹדִיסֵאוּס מוּל <strong>פּוֹסֵידוֹן</strong> הַמְּעַכֵּב אוֹתוֹ; וְכֵן <strong>אַפּוֹלוֹן</strong> (אֵל הַקֶּשֶׁת וְהַנְּבוּאָה) וְ<strong>הָאדֵס וּפֶרְסֶפוֹנֶה</strong> (שַׁלִּיטֵי הַשְּׁאוֹל).
         </div>
       </article>
 
