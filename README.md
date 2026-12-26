@@ -8,8 +8,17 @@
 - `about.html` — אודות המהדורה
 - `book-01/` עד `book-09/` — עמוד המבוא (`index.html`) ועמודי הקריאה (`page-01.html` וכו') לכל תשעת השירים הראשונים
 - `data/toc.json` — אינדקס מרכזי של כל השירים והעמודים
-- `assets/js/site-nav.js` — תפריט ניווט צף (תוכן העניינים) עם נתוני תוכן העניינים מוטמעים ישירות בקובץ (מסונכרן עם `data/toc.json` ו־`index.html`)
+- `data/search-db-schema.md` — תיעוד מבנה בסיס הנתונים והאינדקס המורפולוגי
+- `search.html` — עמוד חיפוש מורפולוגי ייעודי (טקסט שירה, ביאורים ומבואות)
+- `assets/js/site-nav.js` — תפריט ניווט צף (תוכן העניינים + כפתור חיפוש אוניברסלי) עם נתוני תוכן העניינים מוטמעים ישירות בקובץ (מסונכרן עם `data/toc.json` ו־`index.html`)
+- `assets/js/hebrew-morph.js`, `assets/js/search-engine.js`, `assets/js/search-index.js` — מנוע החיפוש המורפולוגי ובסיס הנתונים
+- `scripts/build_search_index.py` ו־`scripts/hebrew_morph_data.json` — כלי בניית אינדקס החיפוש (ללא תלויות חיצוניות)
 - `.nojekyll` — מבטיח הגשה ישירה ב־GitHub Pages ללא עיבוד Jekyll
+
+## עדכון אינדקס החיפוש (בעת הוספת שירים או עמודים חדשים)
+```bash
+python3 scripts/build_search_index.py
+```
 
 ## פריסה ב־GitHub Pages
 1. העלו את כל תכולת התיקייה לשורש מאגר `odyssey-heb` ב־GitHub.

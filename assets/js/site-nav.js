@@ -401,16 +401,22 @@
 
   const style = document.createElement('style');
   style.textContent = `
-    .ody-fab {
+    .ody-fab-group {
       position: fixed;
       bottom: 20px;
       right: 20px;
       z-index: 950;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      direction: rtl;
+    }
+    .ody-fab {
       background: #2b211a;
       color: #f4dfb6;
       border: 2px solid #b08338;
       border-radius: 999px;
-      padding: 0.6rem 1.2rem;
+      padding: 0.6rem 1.15rem;
       font-family: 'Heebo', sans-serif;
       font-size: 0.95rem;
       font-weight: 700;
@@ -419,6 +425,16 @@
       transition: transform 0.15s ease, background 0.15s ease;
     }
     .ody-fab:hover { background: #3e2f24; transform: translateY(-2px); }
+    .ody-fab-search {
+      background: #8b3a2b;
+      color: #fcf9f2;
+      border-color: #b08338;
+    }
+    .ody-fab-search:hover { background: #a34534; }
+    @media (max-width: 520px) {
+      .ody-fab-group { bottom: 14px; right: 12px; gap: 0.4rem; }
+      .ody-fab { padding: 0.52rem 0.9rem; font-size: 0.88rem; }
+    }
     .ody-drawer-backdrop {
       display: none;
       position: fixed;
@@ -588,10 +604,23 @@
   `;
   document.head.appendChild(style);
 
+  const fabGroup = document.createElement('div');
+  fabGroup.className = 'ody-fab-group';
+
   const fab = document.createElement('button');
   fab.className = 'ody-fab';
   fab.type = 'button';
   fab.textContent = '☰ תוכן העניינים';
+
+  const searchFab = document.createElement('button');
+  searchFab.className = 'ody-fab ody-fab-search';
+  searchFab.type = 'button';
+  searchFab.textContent = '🔍 חיפוש';
+  searchFab.title = 'חיפוש בשירה ובביאורים (Ctrl+K או /)';
+  searchFab.setAttribute('aria-label', 'פתח חיפוש באתר האודיסאה');
+
+  fabGroup.appendChild(fab);
+  fabGroup.appendChild(searchFab);
 
   const backdrop = document.createElement('div');
   backdrop.className = 'ody-drawer-backdrop';
@@ -604,16 +633,17 @@
       <button class="ody-drawer-close" type="button" aria-label="סגור">✕</button>
     </div>
     <a href="${root}index.html" data-rel="index.html"><strong>שער הספר (דף הבית)</strong></a>
+    <a href="${root}search.html" data-rel="search.html"><strong>🔍 חיפוש בשירה ובביאורים</strong></a>
     <a href="${root}intro.html" data-rel="intro.html">מבוא כללי לאודיסאה</a>
     <a href="${root}about.html" data-rel="about.html">אודות המהדורה והתרגום</a>
     <div class="ody-drawer-toolbar">
-      <span class="ody-drawer-toolbar-title">שירים 1–8</span>
+      <span class="ody-drawer-toolbar-title">שירים 1–${tocData.books.length}</span>
       <button class="ody-drawer-toggle-all" id="odyToggleAll" type="button">הרחב הכול</button>
     </div>
     <div class="ody-drawer-section" id="odyTocContainer"></div>
   `;
 
-  document.body.appendChild(fab);
+  document.body.appendChild(fabGroup);
   document.body.appendChild(backdrop);
   document.body.appendChild(drawer);
 
@@ -626,6 +656,7 @@
   });
 
   const currentPath = window.location.pathname.replace(/\/$/, '/index.html');
+  const isSearchPage = currentPath.endsWith('/search.html');
   const isCurrentRel = (relPath) => {
     if (relPath === 'index.html') {
       return !root && currentPath.endsWith('/index.html') && !/\/book-\d+\//.test(currentPath);
@@ -664,7 +695,7 @@
     if (!hasPages && !addedIntroOnlyHeader) {
       const grp = document.createElement('div');
       grp.className = 'ody-drawer-group-title';
-      grp.textContent = 'מבואות שירים 7–8 (עמודי הקריאה בקרוב)';
+      grp.textContent = 'מבואות שירים (עמודי הקריאה בקרוב)';
       box.appendChild(grp);
       addedIntroOnlyHeader = true;
     }
@@ -727,4 +758,80 @@
     collapsibleGroups.forEach(g => setGroupExpanded(g, shouldExpand));
     syncToggleAllLabel();
   });
+
+  // === טעינה עצלנית של מנוע החיפוש המורפולוגי (ללא fetch, תואם GitHub Pages ו־file://) ===
+  const loadedScripts = {};
+  const loadScript = (relSrc) => {
+    const fullSrc = root + relSrc;
+    if (loadedScripts[relSrc]) return loadedScripts[relSrc];
+    loadedScripts[relSrc] = new Promise((resolve, reject) => {
+      const s = document.createElement('script');
+      s.src = fullSrc;
+      s.async = false;
+      s.onload = () => resolve();
+      s.onerror = () => reject(new Error('Failed to load ' + fullSrc));
+      document.head.appendChild(s);
+    });
+    return loadedScripts[relSrc];
+  };
+
+  let searchBundlePromise = null;
+  let searchModalInstance = null;
+
+  const ensureSearchReady = () => {
+    if (searchBundlePromise) return searchBundlePromise;
+    const pMorph = window.OdyMorph ? Promise.resolve() : loadScript('assets/js/hebrew-morph.js?v=1');
+    searchBundlePromise = pMorph
+      .then(() => window.OdySearch ? Promise.resolve() : loadScript('assets/js/search-engine.js?v=1'))
+      .then(() => window.__ODY_SEARCH_DB__ ? Promise.resolve() : loadScript('assets/js/search-index.js?v=1'));
+    return searchBundlePromise;
+  };
+
+  const openSearch = () => {
+    if (isSearchPage) {
+      const pageInput = document.querySelector('.ody-search-input');
+      if (pageInput) { pageInput.focus(); pageInput.select(); }
+      return;
+    }
+    close();
+    const prevText = searchFab.textContent;
+    if (!searchModalInstance) searchFab.textContent = 'טוען חיפוש…';
+    ensureSearchReady()
+      .then(() => {
+        searchFab.textContent = prevText;
+        if (!searchModalInstance) {
+          const engine = window.OdySearch.createEngine(window.__ODY_SEARCH_DB__);
+          searchModalInstance = window.OdySearch.createModal(engine, root);
+        }
+        searchModalInstance.open();
+      })
+      .catch(() => {
+        searchFab.textContent = prevText;
+        window.location.href = root + 'search.html';
+      });
+  };
+
+  searchFab.addEventListener('click', openSearch);
+
+  // קיצורי מקלדת: Ctrl+K / Cmd+K או "/" מחוץ לשדה קלט
+  document.addEventListener('keydown', (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      openSearch();
+    } else if (
+      e.key === '/' &&
+      !e.ctrlKey && !e.metaKey && !e.altKey &&
+      !['INPUT', 'TEXTAREA', 'SELECT'].includes((document.activeElement && document.activeElement.tagName) || '')
+    ) {
+      e.preventDefault();
+      openSearch();
+    }
+  });
+
+  // הדגשה אוטומטית בעמוד היעד בהגעה מקישור תוצאת חיפוש (?q=...)
+  if (!isSearchPage && window.location.search && /[?&]q=/.test(window.location.search)) {
+    ensureSearchReady().then(() => {
+      window.OdySearch.applyArrivalHighlight(window.__ODY_SEARCH_DB__.morph);
+    }).catch(() => {});
+  }
 })();

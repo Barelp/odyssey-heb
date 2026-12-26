@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="he">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>חיפוש באודיסאה — האודיסאה להומרוס (מהדורה מבוארת)</title>
+  <meta name="description" content="מנוע חיפוש מורפולוגי בטקסט השירה ובביאורים של האודיסאה להומרוס בעברית."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""/>
+  <link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;700;900&amp;family=Heebo:wght@300;400;500;700&amp;display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --bg-parchment: #f7f2e7;
+      --bg-card: #fcf9f2;
+      --bg-sidebar: #efe7d6;
+      --ink-primary: #231d18;
+      --ink-secondary: #5a4d41;
+      --accent-terracotta: #8b3a2b;
+      --accent-gold: #b08338;
+      --accent-gold-soft: #f4dfb6;
+      --accent-olive: #4a5d4e;
+      --border-subtle: #d8ccb8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Heebo', sans-serif;
+      background-color: var(--bg-parchment);
+      color: var(--ink-primary);
+      line-height: 1.75;
+      background-image: radial-gradient(rgba(176, 131, 56, 0.08) 1px, transparent 0);
+      background-size: 24px 24px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    header.page-banner {
+      background: linear-gradient(155deg, #211913 0%, #3a2b20 55%, #2b211a 100%);
+      color: var(--bg-parchment);
+      padding: 1.8rem 1.5rem 1.5rem;
+      border-bottom: 4px solid var(--accent-gold);
+    }
+    .banner-inner {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+    .banner-eyebrow {
+      display: inline-block;
+      background: rgba(176, 131, 56, 0.16);
+      color: var(--accent-gold-soft);
+      border: 1px solid var(--accent-gold);
+      padding: 0.22rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      margin-bottom: 0.65rem;
+    }
+    header.page-banner h1 {
+      font-family: 'Frank Ruhl Libre', serif;
+      font-size: clamp(1.9rem, 4vw, 2.75rem);
+      font-weight: 900;
+      color: var(--accent-gold-soft);
+      line-height: 1.15;
+      margin-bottom: 0.35rem;
+    }
+    .banner-subtitle {
+      font-size: 0.96rem;
+      color: #dfd0ba;
+    }
+    .greek-meander {
+      height: 8px;
+      background-color: var(--accent-terracotta);
+      background-image: repeating-linear-gradient(
+        90deg,
+        transparent,
+        transparent 10px,
+        rgba(247, 242, 231, 0.35) 10px,
+        rgba(247, 242, 231, 0.35) 12px
+      );
+    }
+    main.container {
+      max-width: 960px;
+      width: 100%;
+      margin: 1.8rem auto 4.5rem;
+      padding: 0 1.2rem;
+      flex: 1;
+    }
+    .search-shell {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-top: 4px solid var(--accent-terracotta);
+      border-radius: 14px;
+      box-shadow: 0 8px 28px rgba(35, 29, 24, 0.08);
+      overflow: hidden;
+    }
+    .search-shell .ody-search-results {
+      overflow-y: visible;
+      min-height: 260px;
+    }
+    .back-row {
+      margin-top: 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      font-size: 0.88rem;
+      color: var(--ink-secondary);
+    }
+    .back-link {
+      color: var(--accent-terracotta);
+      text-decoration: none;
+      font-weight: 700;
+      border-bottom: 1px dashed var(--accent-gold);
+      padding-bottom: 1px;
+    }
+    .back-link:hover { border-bottom-style: solid; }
+  </style>
+</head>
+<body>
+  <header class="page-banner">
+    <div class="banner-inner">
+      <span class="banner-eyebrow">הָאוֹדִיסֵאָה לְהוֹמֵרוֹס • מְנוֹעַ חִפּוּשׂ מוֹרְפוֹלוֹגִי</span>
+      <h1>חִפּוּשׂ בַּשִּׁירָה וּבַבֵּאוּרִים</h1>
+      <p class="banner-subtitle">חיפוש לפי מילה, מילים או ״ביטוי מדויק״ — כולל התמודדות עם הטיות, שייכות, כתיב מלא וחסר ותעתיקי שמות יווניים.</p>
+    </div>
+  </header>
+  <div class="greek-meander"></div>
+
+  <main class="container">
+    <section class="search-shell" id="odySearchPageMount" aria-label="מנוע חיפוש">
+      <p style="padding:2rem;text-align:center;color:#5a4d41;">טוען את מאגר החיפוש…</p>
+    </section>
+    <div class="back-row">
+      <a class="back-link" href="index.html">→ חזרה לשער הספר (דף הבית)</a>
+      <span>טיפ: בכל עמוד באתר ניתן ללחוץ על <strong>🔍 חיפוש</strong> או להקיש <strong>/</strong></span>
+    </div>
+  </main>
+
+  <script src="assets/js/hebrew-morph.js?v=1"></script>
+  <script src="assets/js/search-engine.js?v=1"></script>
+  <script src="assets/js/search-index.js?v=1"></script>
+  <script>
+    (function () {
+      const mount = document.getElementById('odySearchPageMount');
+      if (window.OdySearch && window.__ODY_SEARCH_DB__) {
+        const engine = window.OdySearch.createEngine(window.__ODY_SEARCH_DB__);
+        const widget = window.OdySearch.mountSearchWidget(mount, engine, {
+          rootPrefix: '',
+          syncUrl: true,
+          isModal: false
+        });
+        if (!new URLSearchParams(window.location.search).get('q')) {
+          widget.focus();
+        }
+      } else {
+        mount.innerHTML = '<p style="padding:2rem;text-align:center;color:#8b3a2b;">לא ניתן היה לטעון את מאגר החיפוש.</p>';
+      }
+    })();
+  </script>
+  <script src="assets/js/site-nav.js?v=7" data-root=""></script>
+</body>
+</html>

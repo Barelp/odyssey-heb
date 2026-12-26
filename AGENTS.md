@@ -23,3 +23,8 @@ https://barelp.github.io/odyssey-heb/
   - תוכן העניינים הגלוי נמצא ב־`index.html` כקישורים סטטיים בלבד, ללא `fetch`.
   - הכפתור הצף (בצד ימין למטה) נטען מ־`assets/js/site-nav.js` כאשר נתוני תוכן העניינים מוטמעים ישירות בתוך הקובץ (ללא `fetch`).
   - בעדכון עמודים או שירים חדשים, יש לשמור על סנכרון מלא בין `index.html`, `assets/js/site-nav.js` ו־`data/toc.json`.
+- **מנוע חיפוש מורפולוגי:**
+  - כפתור החיפוש הצף (לצד כפתור תוכן העניינים) נטען דרך `assets/js/site-nav.js` וטוען עצלנית (ללא `fetch`) את `assets/js/hebrew-morph.js`, `assets/js/search-engine.js` ו־`assets/js/search-index.js`.
+  - עמוד החיפוש המלא נמצא ב־`search.html` (אין תיבת חיפוש נפרדת בשער `index.html`).
+  - **לאחר הוספה או עדכון של שיר/עמוד חדש**, יש להריץ `python3 scripts/build_search_index.py` כדי לבנות מחדש את בסיס נתוני החיפוש (`assets/js/search-index.js`). פירוט מבנה בסיס הנתונים ב־`data/search-db-schema.md`.
+
