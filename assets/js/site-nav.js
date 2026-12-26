@@ -395,6 +395,54 @@
           "path": "book-09/page-08.html"
         }
       ]
+    },
+    {
+      "num": 10,
+      "slug": "book-10",
+      "title": "שִׁיר עֲשִׂירִי (κ – קַפָּא)",
+      "intro": "book-10/index.html",
+      "pages": [
+        {
+          "num": 1,
+          "title": "אִי אָיוֹלוֹס וְנֹאד הָרוּחוֹת",
+          "path": "book-10/page-01.html"
+        },
+        {
+          "num": 2,
+          "title": "טֵלֶפִּילוֹס וְטֶבַח הַלַּיְסְטְרִיגוֹנִים",
+          "path": "book-10/page-02.html"
+        },
+        {
+          "num": 3,
+          "title": "הָאִי אַיָּאיָה, צַיִד הָאַיָּל וְחֲלֻקַּת הַצֶּוֶת",
+          "path": "book-10/page-03.html"
+        },
+        {
+          "num": 4,
+          "title": "הֵיכַל קִירְקֵה, הַכִּשּׁוּף וְשׁוּב אֶוּרִילוֹכוֹס",
+          "path": "book-10/page-04.html"
+        },
+        {
+          "num": 5,
+          "title": "הֶרְמֵס, עֵשֶׂב הַמּוֹלִי וְהַכְנָעַת קִירְקֵה",
+          "path": "book-10/page-05.html"
+        },
+        {
+          "num": 6,
+          "title": "הַמִּשְׁתֶּה, הַתָּרַת הַכִּשּׁוּף וְהַשִּׁיבָה אֶל הַחוֹף",
+          "path": "book-10/page-06.html"
+        },
+        {
+          "num": 7,
+          "title": "מֶרֶד אֶוּרִילוֹכוֹס, שְׁנַת הַשְּׁהִיָּה וּצַו הַיְּרִידָה לַשְּׁאוֹל",
+          "path": "book-10/page-07.html"
+        },
+        {
+          "num": 8,
+          "title": "הוֹרָאוֹת הַנֶּקְיָה, מוֹת אֶלְפֵּנוֹר וְהַיְּצִיאָה לַשְּׁאוֹל",
+          "path": "book-10/page-08.html"
+        }
+      ]
     }
   ]
 };
@@ -783,7 +831,7 @@
     const pMorph = window.OdyMorph ? Promise.resolve() : loadScript('assets/js/hebrew-morph.js?v=1');
     searchBundlePromise = pMorph
       .then(() => window.OdySearch ? Promise.resolve() : loadScript('assets/js/search-engine.js?v=1'))
-      .then(() => window.__ODY_SEARCH_DB__ ? Promise.resolve() : loadScript('assets/js/search-index.js?v=1'));
+      .then(() => window.__ODY_SEARCH_DB__ ? Promise.resolve() : loadScript('assets/js/search-index.js?v=2'));
     return searchBundlePromise;
   };
 
