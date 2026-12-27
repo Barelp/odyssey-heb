@@ -673,6 +673,7 @@
 
     .map-showcase img {
       max-width: 100%;
+      height: auto;
       max-height: 520px;
       border-radius: 8px;
       border: 2px solid var(--accent-gold);
@@ -683,6 +684,12 @@
       margin-top: 0.85rem;
       font-size: 0.95rem;
       color: var(--ink-secondary);
+    }
+
+    @media (max-width: 760px) {
+      .map-showcase {
+        padding: 0.9rem;
+      }
     }
 
     /* ביטויים שמקורם באודיסאה */

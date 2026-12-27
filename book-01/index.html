@@ -173,7 +173,7 @@
     /* אזור האיורים המובילים: מפה ותרשים דמויות */
     .illustrations-banner {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr));
       gap: 1.5rem;
       margin-bottom: 2.5rem;
     }
@@ -206,6 +206,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      flex-wrap: wrap;
       font-size: 0.92rem;
       color: var(--ink-secondary);
       gap: 0.5rem;
@@ -215,6 +216,22 @@
       color: var(--accent-terracotta);
       font-family: 'Frank Ruhl Libre', serif;
       font-size: 1.08rem;
+    }
+
+    @media (max-width: 760px) {
+      .illustrations-banner {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+      }
+
+      .illustration-card img {
+        height: auto;
+        object-fit: contain;
+      }
+
+      .illustration-caption {
+        padding: 0.75rem 1rem;
+      }
     }
 
     /* כותרות חלקים */

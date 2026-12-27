@@ -195,7 +195,7 @@
       border-radius: 8px;
       overflow: hidden;
       cursor: zoom-in;
-      background: var(--card-bg);
+      background: var(--parchment);
       transition: transform 0.2s ease;
     }
 
@@ -207,7 +207,7 @@
       width: 100%;
       height: 100%;
       display: block;
-      object-fit: cover;
+      object-fit: contain;
     }
 
     .diag-title {
@@ -276,6 +276,47 @@
       white-space: nowrap;
       pointer-events: none;
       box-shadow: 0 1px 4px rgba(53, 40, 31, 0.08);
+    }
+
+    /* מקרא רספונסיבי למסכים קטנים — מונע חפיפה ועיוות של תוויות על גבי האיור */
+    .diagram-mobile-legend {
+      display: none;
+      margin-top: 12px;
+      gap: 8px;
+    }
+
+    .mobile-legend-item {
+      background: var(--parchment-deep);
+      border: 1px solid var(--border);
+      border-right: 4px solid var(--terracotta);
+      border-radius: 8px;
+      padding: 8px 12px;
+      text-align: right;
+    }
+
+    .mobile-legend-item.center {
+      border-right-color: var(--gold-line);
+    }
+
+    .mobile-legend-item.left {
+      border-right-color: var(--olive);
+    }
+
+    .mobile-legend-title {
+      display: block;
+      font-family: 'Frank Ruhl Libre', serif;
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--espresso);
+      line-height: 1.3;
+    }
+
+    .mobile-legend-sub {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--ink-soft);
+      margin-top: 2px;
+      line-height: 1.45;
     }
 
     .figure-caption {
@@ -495,12 +536,14 @@
 
     .lightbox-inner {
       width: min(1240px, 95vw);
+      max-height: 90vh;
       position: relative;
       cursor: default;
     }
 
     .lightbox-inner .diagram-stage {
       cursor: default;
+      max-height: 86vh;
       box-shadow: 0 16px 48px rgba(0, 0, 0, 0.5);
     }
 
@@ -530,6 +573,35 @@
       .toc-grid { grid-template-columns: 1fr; }
       .banner-title { font-size: 1.75rem; }
       .diag-label { padding: 1px 6px; }
+    }
+
+    @media (max-width: 760px) {
+      .figure-card { padding: 10px; }
+      .diagram-stage {
+        aspect-ratio: 16 / 9;
+        height: auto;
+      }
+      .diagram-stage img {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 16 / 9;
+        object-fit: contain;
+      }
+      .diagram-stage .diag-title,
+      .diagram-stage .diag-label,
+      .diagram-stage .diag-sub {
+        display: none;
+      }
+      .diagram-mobile-legend {
+        display: grid;
+        grid-template-columns: 1fr;
+      }
+      .lightbox {
+        padding: 12px;
+      }
+      .lightbox-inner {
+        width: 96vw;
+      }
     }
   </style>
 </head>
@@ -569,7 +641,7 @@
 </section>
 <figure class="figure-card">
 <div aria-label="לחצו להגדלת תרשים הדמויות והקשרים לשיר השביעי" class="diagram-stage" id="diagramTrigger" role="button" tabindex="0">
-<img alt="האודיסאה – שיר שביעי: תרשים דמויות וקשרים בין שערי סכריה, ארמון אלקינואוס והגן הנצחי" src="../assets/images/book-07-diagram.jpg"/>
+<img alt="האודיסאה – שיר שביעי: תרשים דמויות וקשרים בין שערי סכריה, ארמון אלקינואוס והגן הנצחי" height="756" src="../assets/images/book-07-diagram.jpg" width="1344"/>
 <div class="diag-title">דְּמוּיוֹת וּקְשָׁרִים — שִׁיר שְׁבִיעִי (η – אֵטָא)</div>
 <!-- אזור ימני: שערי העיר וערפל אתנה -->
 <span class="diag-label zone" style="top:22%; left:86%;">שַׁעֲרֵי סְכֶרְיָה</span>
@@ -587,6 +659,20 @@
 <span class="diag-label zone" style="top:20.5%; left:16.5%;">הַגַּן הַנִּצְחִי</span>
 <span class="diag-label olive" style="top:61.5%; left:23%;">שְׁנֵי הַמַּעְיָנוֹת</span>
 <span class="diag-label terracotta" style="top:90.5%; left:22%;">סְפִינַת הַשִּׁיבָה לְאִיתָקָה</span>
+</div>
+<div aria-label="מקרא תרשים השיר למסכים קטנים" class="diagram-mobile-legend">
+<div class="mobile-legend-item">
+<span class="mobile-legend-title">1. יָמִין — שַׁעֲרֵי סְכֶרְיָה</span>
+<span class="mobile-legend-sub">אַתֵנָה בִּדְמוּת נַעֲרָה מַנְחָה אֶת אוֹדִיסֵאוּס בָּעֲרָפֶל בִּכְנִיסָה סְמוּיָה אֶל הָעִיר.</span>
+</div>
+<div class="mobile-legend-item center">
+<span class="mobile-legend-title">2. מֶרְכָּז — אַרְמוֹן אַלְקִינוֹאוֹס וַאֲרֵטָה</span>
+<span class="mobile-legend-sub">כַּלְבֵי הֵפַיְסְטוֹס, תַּחֲנוּנֵי אוֹדִיסֵאוּס אֶל הַמַּלְכָּה אֲרֵטָה לְצַד אַלְקִינוֹאוֹס וְאֶכֶנֵאוֹס — מִבְחַן הַבְּגָדִים וְקַבָּלַת הַפָּנִים לְיַד הָאָח.</span>
+</div>
+<div class="mobile-legend-item left">
+<span class="mobile-legend-title">3. שְׂמֹאל — הַגַּן הַנִּצְחִי וּסְפִינַת הַשִּׁיבָה</span>
+<span class="mobile-legend-sub">הַגַּן הַנִּצְחִי עִם שְׁנֵי הַמַּעְיָנוֹת לְצַד סְפִינַת הַשִּׁיבָה לְאִיתָקָה.</span>
+</div>
 </div>
 <figcaption class="figure-caption">תַּרְשִׁים דְּמֻיּוֹת וּקְשָׁרִים לַשִּׁיר הַשְּׁבִיעִי: שַׁעֲרֵי סְכֶרְיָה וַעֲרָפֶל אַתֵנָה, אַרְמוֹן אַלְקִינוֹאוֹס וְהַתְּחִנָּה לַאֲרֵטָה, וְהַגַּן הַנִּצְחִי לְצַד סְפִינַת הַשִּׁיבָה (לַחֲצוּ לְהַגְדָּלָה)</figcaption>
 </figure>
