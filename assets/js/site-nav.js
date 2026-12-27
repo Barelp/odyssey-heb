@@ -1044,10 +1044,10 @@
 
   const ensureSearchReady = () => {
     if (searchBundlePromise) return searchBundlePromise;
-    const pMorph = window.OdyMorph ? Promise.resolve() : loadScript('assets/js/hebrew-morph.js?v=1');
+    const pMorph = window.OdyMorph ? Promise.resolve() : loadScript('assets/js/hebrew-morph.js?v=2');
     searchBundlePromise = pMorph
-      .then(() => window.OdySearch ? Promise.resolve() : loadScript('assets/js/search-engine.js?v=1'))
-      .then(() => window.__ODY_SEARCH_DB__ ? Promise.resolve() : loadScript('assets/js/search-index.js?v=3'));
+      .then(() => window.OdySearch ? Promise.resolve() : loadScript('assets/js/search-engine.js?v=2'))
+      .then(() => window.__ODY_SEARCH_DB__ ? Promise.resolve() : loadScript('assets/js/search-index.js?v=4'));
     return searchBundlePromise;
   };
 

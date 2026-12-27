@@ -31,6 +31,8 @@ OUT_JS_PATH = ROOT / "assets" / "js" / "search-index.js"
 
 # === כללי נרמול ומורפולוגיה (זהים 1:1 ל-assets/js/hebrew-morph.js) ===
 NIKKUD_RE = re.compile(r"[\u0591-\u05BD\u05BF\u05C1-\u05C2\u05C4-\u05C5\u05C7]")
+VOWEL_RE = re.compile(r"[\u05B0-\u05BB\u05C7]")
+A_VOWEL_RE = re.compile(r"[\u05B7\u05B8]")
 FINAL_TRANS = str.maketrans({"ך": "כ", "ם": "מ", "ן": "נ", "ף": "פ", "ץ": "צ"})
 HEBREW_WORD_RE = re.compile(r"^[\u05D0-\u05EA]+$")
 TOKEN_RE = re.compile(
@@ -48,6 +50,7 @@ PROCLITIC_PREFIXES = [
     "שה", "שב", "שכ", "של", "שמ", "מה", "בה", "כה", "לה",
     "ה", "ו", "ב", "כ", "ל", "מ", "ש",
 ]
+PROCLITIC_SET = set(PROCLITIC_PREFIXES)
 
 SHORT_VALID_BASES = {
     "אב", "אח", "אי", "אל", "אמ", "אש", "בא", "בנ", "בת", "גג", "גל", "גנ",
@@ -104,6 +107,61 @@ def normalize_token(raw: str) -> str:
     return stripped.lower()
 
 
+def parse_pointed_units(raw: str) -> List[List[str]]:
+    units: List[List[str]] = []
+    for ch in raw:
+        code = ord(ch)
+        if 0x05D0 <= code <= 0x05EA:
+            units.append([ch.translate(FINAL_TRANS), ""])
+        elif units and (
+            0x0591 <= code <= 0x05BD
+            or code in (0x05BF, 0x05C1, 0x05C2, 0x05C4, 0x05C5, 0x05C7)
+        ):
+            units[-1][1] += ch
+    return units
+
+
+def is_silent_aleph_unit(units: List[List[str]], i: int) -> bool:
+    if i <= 0 or i >= len(units) - 1 or units[i][0] != "א":
+        return False
+    marks = units[i][1]
+    if not VOWEL_RE.search(marks):
+        nch, nmarks = units[i + 1]
+        if nch == "ו" and ("\u05B9" in nmarks or "\u05BC" in nmarks):
+            return False
+        return bool(A_VOWEL_RE.search(units[i - 1][1]))
+    if (
+        i >= 2
+        and units[i - 1][0] == "י"
+        and not VOWEL_RE.search(units[i - 1][1])
+        and "\u05B5" in units[i - 2][1]
+        and "\u05B8" in marks
+    ):
+        return True
+    return False
+
+
+def strip_unpointed_aleph(word: str) -> str:
+    if not word or len(word) < 4 or "א" not in word[1:-1]:
+        return ""
+    out: List[str] = [word[0]]
+    changed = False
+    for i in range(1, len(word)):
+        ch = word[i]
+        if ch == "א" and i < len(word) - 1:
+            if word[:i] in PROCLITIC_SET:
+                out.append(ch)
+                continue
+            if i == len(word) - 2 and word[i + 1] == "ה" and word[i - 1] != "י":
+                out.append(ch)
+                continue
+            changed = True
+            continue
+        out.append(ch)
+    res = "".join(out)
+    return res if changed and len(res) >= 4 else ""
+
+
 def get_skeleton(norm_word: str) -> str:
     if not norm_word or not HEBREW_WORD_RE.match(norm_word):
         return ""
@@ -117,26 +175,30 @@ def get_skeleton(norm_word: str) -> str:
 def expand_nikkud_variants(raw: str) -> List[str]:
     if not raw or not NIKKUD_RE.search(raw):
         return []
-    units: List[List[str]] = []
-    for ch in raw:
-        code = ord(ch)
-        if 0x05D0 <= code <= 0x05EA:
-            units.append([ch, ""])
-        elif units and (
-            0x0591 <= code <= 0x05BD
-            or code in (0x05BF, 0x05C1, 0x05C2, 0x05C4, 0x05C5, 0x05C7)
-        ):
-            units[-1][1] += ch
+    units = parse_pointed_units(raw)
     if len(units) < 2:
         return []
 
     vav_parts: List[str] = []
     vav_yod_parts: List[str] = []
+    no_aleph_parts: List[str] = []
+    vav_no_aleph_parts: List[str] = []
+    vav_yod_no_aleph_parts: List[str] = []
+    has_silent_aleph = False
+
     for i, (ch, marks) in enumerate(units):
         next_ch = units[i + 1][0] if i + 1 < len(units) else ""
         next_marks = units[i + 1][1] if i + 1 < len(units) else ""
+        silent_a = is_silent_aleph_unit(units, i)
+        if silent_a:
+            has_silent_aleph = True
+
         vav_parts.append(ch)
         vav_yod_parts.append(ch)
+        if not silent_a:
+            no_aleph_parts.append(ch)
+            vav_no_aleph_parts.append(ch)
+            vav_yod_no_aleph_parts.append(ch)
 
         has_kubbutz = "\u05BB" in marks
         has_hataf_qamatz = "\u05B3" in marks
@@ -148,20 +210,28 @@ def expand_nikkud_variants(raw: str) -> List[str]:
         if add_vav:
             vav_parts.append("ו")
             vav_yod_parts.append("ו")
+            vav_no_aleph_parts.append("ו")
+            vav_yod_no_aleph_parts.append("ו")
 
         next_has_shva = "\u05B0" in next_marks
         add_yod = has_hiriq and i < len(units) - 1 and next_ch != "י" and not next_has_shva
         if add_yod:
             vav_yod_parts.append("י")
+            vav_yod_no_aleph_parts.append("י")
 
     base_norm = normalize_finals(strip_nikkud(raw).replace("״", "").replace("׳", "").replace('"', "").replace("'", ""))
-    nv = normalize_finals("".join(vav_parts))
-    nvy = normalize_finals("".join(vav_yod_parts))
     out: List[str] = []
-    if nv and nv != base_norm:
-        out.append(nv)
-    if nvy and nvy != base_norm and nvy != nv:
-        out.append(nvy)
+
+    def push_unique(cand: str, min_len: int) -> None:
+        if cand and len(cand) >= min_len and cand != base_norm and cand not in out:
+            out.append(cand)
+
+    push_unique("".join(vav_parts), 2)
+    push_unique("".join(vav_yod_parts), 2)
+    if has_silent_aleph:
+        push_unique("".join(no_aleph_parts), 4)
+        push_unique("".join(vav_no_aleph_parts), 4)
+        push_unique("".join(vav_yod_no_aleph_parts), 4)
     return out
 
 
@@ -262,17 +332,19 @@ class MorphAnalyzer:
             return exact, morphs, skeletons
 
         base_forms = [exact] + expand_nikkud_variants(raw)
-        for idx, bf in enumerate(base_forms):
+        if not NIKKUD_RE.search(raw):
+            no_a = strip_unpointed_aleph(exact)
+            if no_a and no_a not in base_forms:
+                base_forms.append(no_a)
+        for bf in base_forms:
             stems, core = self._generate_stems(bf)
             for st in stems:
                 morphs.add(st)
                 self._add_group_keys(st, morphs)
-            # שלד עיצורי נגזר מהצורה הראשית (לא צריך כפילות מכל וריאנט ניקוד כי ו'/י' ממילא מוסרות בשלד)
-            if idx == 0:
-                for c in core:
-                    sk = get_skeleton(c)
-                    if sk:
-                        skeletons.add(sk)
+            for c in core:
+                sk = get_skeleton(c)
+                if sk:
+                    skeletons.add(sk)
 
         morphs.discard(exact)
         return exact, morphs, skeletons

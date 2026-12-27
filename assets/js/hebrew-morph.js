@@ -14,6 +14,8 @@
 
   // ניקוד וטעמים — ללא מקף עברי (\u05BE) שמשמש מפריד מילים!
   const NIKKUD_RE = /[\u0591-\u05BD\u05BF\u05C1-\u05C2\u05C4-\u05C5\u05C7]/g;
+  const VOWEL_RE = /[\u05B0-\u05BB\u05C7]/;
+  const A_VOWEL_RE = /[\u05B7\u05B8]/;
   const FINAL_MAP = { 'ך': 'כ', 'ם': 'מ', 'ן': 'נ', 'ף': 'פ', 'ץ': 'צ' };
   const FINAL_RE = /[ךםןףץ]/g;
   const HEBREW_WORD_RE = /^[\u05D0-\u05EA]+$/;
@@ -28,6 +30,7 @@
     'שה', 'שב', 'שכ', 'של', 'שמ', 'מה', 'בה', 'כה', 'לה',
     'ה', 'ו', 'ב', 'כ', 'ל', 'מ', 'ש'
   ];
+  const PROCLITIC_SET = new Set(PROCLITIC_PREFIXES);
 
   // שמות ושורשים דו־אותיים אמיתיים שמותר להישאר איתם לאחר הסרת תחילית (מניעת פירוק־יתר כגון מלך -> מ+לך)
   const SHORT_VALID_BASES = new Set([
@@ -60,6 +63,14 @@
     return str.replace(NIKKUD_RE, '');
   }
 
+  function hasNikkud(str) {
+    if (!str) return false;
+    NIKKUD_RE.lastIndex = 0;
+    const ok = NIKKUD_RE.test(str);
+    NIKKUD_RE.lastIndex = 0;
+    return ok;
+  }
+
   function normalizeFinals(str) {
     return str.replace(FINAL_RE, function (ch) {
       return FINAL_MAP[ch] || ch;
@@ -78,6 +89,102 @@
       return normalizeFinals(stripped);
     }
     return stripped.toLowerCase();
+  }
+
+  /**
+   * פירוק מילה עברית (מנוקדת או לא) לצמדי [אות מנורמלת מנצפ״ך, סימני ניקוד]
+   */
+  function parsePointedUnits(raw) {
+    const units = [];
+    if (!raw) return units;
+    for (let i = 0; i < raw.length; i++) {
+      const ch = raw[i];
+      const code = raw.charCodeAt(i);
+      if (code >= 0x05D0 && code <= 0x05EA) {
+        units.push([FINAL_MAP[ch] || ch, '']);
+      } else if (
+        units.length > 0 &&
+        ((code >= 0x0591 && code <= 0x05BD) ||
+          code === 0x05BF ||
+          code === 0x05C1 ||
+          code === 0x05C2 ||
+          code === 0x05C4 ||
+          code === 0x05C5 ||
+          code === 0x05C7)
+      ) {
+        units[units.length - 1][1] += ch;
+      }
+    }
+    return units;
+  }
+
+  /**
+   * מזהה א׳ נחה (אם קריאה לתנועת a) בתוך מילה מנוקדת:
+   * - א׳ פנימית ללא תנועה משלה אחרי קמץ/פתח (שאינה נושאת וֹ/וּ, כגון טֵלֵמָאכוֹס, תְּרָאקִי)
+   * - או תבנית צירה + י׳ נחה + אָ (כגון אוֹקֵיאָנוֹס, אֶוּרִיקְלֵיאָה, אַנְטִיקְלֵיאָה)
+   */
+  function isSilentAlephUnit(units, i) {
+    if (i <= 0 || i >= units.length - 1 || units[i][0] !== 'א') return false;
+    const marks = units[i][1];
+    if (!VOWEL_RE.test(marks)) {
+      const next = units[i + 1];
+      if (next[0] === 'ו' && (next[1].indexOf('\u05B9') !== -1 || next[1].indexOf('\u05BC') !== -1)) {
+        return false;
+      }
+      return A_VOWEL_RE.test(units[i - 1][1]);
+    }
+    if (
+      i >= 2 &&
+      units[i - 1][0] === 'י' &&
+      !VOWEL_RE.test(units[i - 1][1]) &&
+      units[i - 2][1].indexOf('\u05B5') !== -1 &&
+      marks.indexOf('\u05B8') !== -1
+    ) {
+      return true;
+    }
+    return false;
+  }
+
+  /**
+   * האם לאחר האות המנוקדת במיקום j ניתן להוסיף א׳ נחה (אם קריאה לתנועת a) בכתיב חלופי
+   */
+  function canAcceptSilentAlephAfter(units, j) {
+    if (j < 0 || j >= units.length - 1) return false;
+    const ch = units[j][0];
+    const marks = units[j][1];
+    if (!A_VOWEL_RE.test(marks)) return false;
+    // מונע התאמות שווא לפני ה׳ סופית (שָׁנָה/שנאה, קָרָה/קראה, שִׁירָה/שיראה), אך מתיר אחרי י׳ (אוֹרִיקְלֵיָה/אוריקליאה)
+    if (j === units.length - 2 && units[j + 1][0] === 'ה' && ch !== 'י') {
+      return false;
+    }
+    return true;
+  }
+
+  /**
+   * הסרת מועמדי א׳ נחה פנימית ממילה לא־מנוקדת (תוך שמירת א׳ תחילית, א׳ מיד אחרי תחילית מש״ה וכל״ב,
+   * וא׳ לפני ה׳ סופית שאינה אחרי י׳). מופעל רק כשהצורה הנותרת בת 4+ אותיות.
+   */
+  function stripUnpointedAleph(word) {
+    if (!word || word.length < 4 || word.indexOf('א', 1) === -1) return '';
+    let out = word[0];
+    let changed = false;
+    for (let i = 1; i < word.length; i++) {
+      const ch = word[i];
+      if (ch === 'א' && i < word.length - 1) {
+        if (PROCLITIC_SET.has(word.slice(0, i))) {
+          out += ch;
+          continue;
+        }
+        if (i === word.length - 2 && word[i + 1] === 'ה' && word[i - 1] !== 'י') {
+          out += ch;
+          continue;
+        }
+        changed = true;
+        continue;
+      }
+      out += ch;
+    }
+    return changed && out.length >= 4 ? out : '';
   }
 
   /**
@@ -118,38 +225,40 @@
   }
 
   /**
-   * הרחבת מילה מנוקדת לצורות כתיב מלא תקניות לפי הניקוד:
+   * הרחבת מילה מנוקדת לצורות כתיב מלא תקניות לפי הניקוד + השמטת א׳ נחה פנימית:
    * קובוץ (\u05BB), חולם חסר (\u05B9 ללא ו'), חטף־קמץ (\u05B3) -> הוספת ו'
    * חיריק חסר (\u05B4 ללא י' עוקבת) -> וריאנט אופציונלי עם י'
+   * א׳ נחה פנימית (אחרי קמץ/פתח, כגון טֵלֵמָאכוֹס, תְּרָאקִי) -> וריאנט ללא א׳ (באורך 4+)
    */
   function expandNikkudVariants(raw) {
     const out = [];
-    if (!raw || !NIKKUD_RE.test(raw)) return out;
-    NIKKUD_RE.lastIndex = 0;
+    if (!hasNikkud(raw)) return out;
 
-    // פירוק לצמדי [אות עברית, סימני ניקוד]
-    const units = [];
-    for (let i = 0; i < raw.length; i++) {
-      const ch = raw[i];
-      const code = raw.charCodeAt(i);
-      if (code >= 0x05D0 && code <= 0x05EA) {
-        units.push([ch, '']);
-      } else if (units.length > 0 && ((code >= 0x0591 && code <= 0x05BD) || code === 0x05BF || code === 0x05C1 || code === 0x05C2 || code === 0x05C4 || code === 0x05C5 || code === 0x05C7)) {
-        units[units.length - 1][1] += ch;
-      }
-    }
+    const units = parsePointedUnits(raw);
     if (units.length < 2) return out;
 
     let vavForm = '';
     let vavYodForm = '';
+    let noAlephForm = '';
+    let vavNoAlephForm = '';
+    let vavYodNoAlephForm = '';
+    let hasSilentAleph = false;
+
     for (let i = 0; i < units.length; i++) {
       const ch = units[i][0];
       const marks = units[i][1];
       const nextCh = i + 1 < units.length ? units[i + 1][0] : '';
       const nextMarks = i + 1 < units.length ? units[i + 1][1] : '';
+      const silentA = isSilentAlephUnit(units, i);
+      if (silentA) hasSilentAleph = true;
 
       vavForm += ch;
       vavYodForm += ch;
+      if (!silentA) {
+        noAlephForm += ch;
+        vavNoAlephForm += ch;
+        vavYodNoAlephForm += ch;
+      }
 
       const hasKubbutz = marks.indexOf('\u05BB') !== -1;
       const hasHatafQamatz = marks.indexOf('\u05B3') !== -1;
@@ -161,6 +270,8 @@
       if (addVav) {
         vavForm += 'ו';
         vavYodForm += 'ו';
+        vavNoAlephForm += 'ו';
+        vavYodNoAlephForm += 'ו';
       }
 
       // חיריק חסר (לא בסוף מילה, לא לפני י', ולא לפני שווא נח מובהק)
@@ -168,14 +279,23 @@
       const addYod = hasHiriq && i < units.length - 1 && nextCh !== 'י' && !nextHasShva;
       if (addYod) {
         vavYodForm += 'י';
+        vavYodNoAlephForm += 'י';
       }
     }
 
     const baseNorm = normalizeFinals(stripNikkud(raw).replace(/[״׳"']/g, ''));
-    const nv = normalizeFinals(vavForm);
-    const nvy = normalizeFinals(vavYodForm);
-    if (nv && nv !== baseNorm) out.push(nv);
-    if (nvy && nvy !== baseNorm && nvy !== nv) out.push(nvy);
+    const pushUnique = function (cand, minLen) {
+      if (cand && cand.length >= minLen && cand !== baseNorm && out.indexOf(cand) === -1) {
+        out.push(cand);
+      }
+    };
+    pushUnique(vavForm, 2);
+    pushUnique(vavYodForm, 2);
+    if (hasSilentAleph) {
+      pushUnique(noAlephForm, 4);
+      pushUnique(vavNoAlephForm, 4);
+      pushUnique(vavYodNoAlephForm, 4);
+    }
     return out;
   }
 
@@ -304,23 +424,244 @@
     }
 
     /**
-     * ניתוח מלא של טוקן: מחזיר exact, morphs (למות/גזעים/תעתיקים/כתיב) ו־skeletons (שלד עיצורי)
+     * חילוץ גזעים מנוקדים (המילה המלאה + הסרת תחיליות מש״ה וכל״ב + הסרת סיומות) עבור אימות א׳ נחה
+     */
+    function extractPointedStemUnits(units) {
+      const results = [units];
+      const fullNorm = units.map(function (u) { return u[0]; }).join('');
+      const prefixSlices = [];
+
+      for (let i = 0; i < PROCLITIC_PREFIXES.length; i++) {
+        const pref = PROCLITIC_PREFIXES[i];
+        if (fullNorm.length > pref.length && fullNorm.startsWith(pref)) {
+          const restLen = fullNorm.length - pref.length;
+          if (restLen >= 4) {
+            const sl = units.slice(pref.length);
+            results.push(sl);
+            prefixSlices.push(sl);
+            if (prefixSlices.length >= 2) break;
+          }
+        }
+      }
+
+      const targets = [units].concat(prefixSlices);
+      for (let t = 0; t < targets.length; t++) {
+        const cand = targets[t];
+        const candNorm = cand.map(function (u) { return u[0]; }).join('');
+        let matchedSuf = 0;
+        for (let s = 0; s < SUFFIX_RULES.length; s++) {
+          const suf = SUFFIX_RULES[s][0];
+          const minLen = SUFFIX_RULES[s][1];
+          if (candNorm.length - suf.length >= Math.max(minLen, 4) && candNorm.endsWith(suf)) {
+            results.push(cand.slice(0, cand.length - suf.length));
+            matchedSuf++;
+            if (matchedSuf >= 2) break;
+          }
+        }
+      }
+      return results;
+    }
+
+    /**
+     * יישור מבוסס־ניקוד בין גזע מנוקד (units) לגזע שאילתה (qStem) תוך התרת השמטה/הוספה של א׳ נחה.
+     * במצב looseMatres=true מתיר גם דילוג על ו׳/י׳ פנימיות (שכבת שלד עיצורי).
+     */
+    function alignPointedUnitsWithQuery(units, qStem, looseMatres) {
+      const n = units.length;
+      const m = qStem.length;
+      const minMatched = looseMatres ? 3 : 4;
+      const stride = (m + 1) * 2;
+      const memo = new Int16Array((n + 1) * stride);
+      memo.fill(-2);
+
+      function dp(i, k, skipped) {
+        const idx = i * stride + k * 2 + skipped;
+        const cached = memo[idx];
+        if (cached !== -2) return cached;
+
+        if (i === n && k === m) {
+          const base = skipped ? 0 : -1;
+          memo[idx] = base;
+          return base;
+        }
+
+        let best = -1;
+
+        // 1. התאמת אות זהה
+        if (i < n && k < m && units[i][0] === qStem[k]) {
+          const sub = dp(i + 1, k + 1, skipped);
+          if (sub >= 0) {
+            const inc = (!looseMatres || i === 0 || (units[i][0] !== 'ו' && units[i][0] !== 'י')) ? 1 : 0;
+            if (sub + inc > best) best = sub + inc;
+          }
+        }
+
+        // 1b. כיווץ וו/יי כפולות בטקסט מנוקד (מול qStem שכבר כווץ)
+        if (
+          i + 1 < n &&
+          (units[i][0] === 'ו' || units[i][0] === 'י') &&
+          units[i][0] === units[i + 1][0]
+        ) {
+          const sub = dp(i + 1, k, skipped);
+          if (sub > best) best = sub;
+        } else if (
+          i > 0 &&
+          i < n &&
+          (units[i][0] === 'ו' || units[i][0] === 'י') &&
+          units[i][0] === units[i - 1][0] &&
+          !VOWEL_RE.test(units[i][1])
+        ) {
+          const sub = dp(i + 1, k, skipped);
+          if (sub > best) best = sub;
+        }
+
+        // 2. דילוג על א׳ נחה בתוך הטקסט המנוקד
+        if (i < n && isSilentAlephUnit(units, i)) {
+          const sub = dp(i + 1, k, 1);
+          if (sub > best) best = sub;
+        }
+
+        // 3. דילוג על א׳ נחה בשאילתה כאשר בטקסט המנוקד קדמה לה תנועת a (קמץ/פתח)
+        if (
+          k < m &&
+          qStem[k] === 'א' &&
+          k > 0 &&
+          k < m - 1 &&
+          !PROCLITIC_SET.has(qStem.slice(0, k)) &&
+          canAcceptSilentAlephAfter(units, i - 1)
+        ) {
+          const sub = dp(i, k + 1, 1);
+          if (sub > best) best = sub;
+        }
+
+        // 4. בשכבת שלד (looseMatres): דילוג על ו׳/י׳ פנימיות
+        if (looseMatres) {
+          if (i > 0 && i < n && (units[i][0] === 'ו' || units[i][0] === 'י')) {
+            const sub = dp(i + 1, k, skipped);
+            if (sub > best) best = sub;
+          }
+          if (k > 0 && k < m && (qStem[k] === 'ו' || qStem[k] === 'י')) {
+            const sub = dp(i, k + 1, skipped);
+            if (sub > best) best = sub;
+          }
+        }
+
+        memo[idx] = best;
+        return best;
+      }
+
+      return dp(0, 0, 0) >= minMatched;
+    }
+
+    /**
+     * בדיקת התאמת א׳ נחה בין טוקן מהטקסט (מנוקד או לא־מנוקד) למונח שאילתה.
+     * מחזיר: 2 = התאמת א׳ נחה מדויקת, 1 = התאמת א׳ נחה + שלד (ו׳/י׳), 0 = אין התאמה.
+     */
+    function silentAlephMatchToken(rawToken, normToken, queryTerm) {
+      if (!normToken || !queryTerm || !queryTerm.exact) return 0;
+      if (normToken.length < 4 || queryTerm.exact.length < 4) return 0;
+      if (!HEBREW_WORD_RE.test(normToken) || !HEBREW_WORD_RE.test(queryTerm.exact)) return 0;
+
+      // מסלול מהיר: לפחות לאחד הצדדים חייבת להיות א׳ פנימית
+      const tokHasInnerA = normToken.indexOf('א', 1) !== -1;
+      const qHasInnerA = queryTerm.exact.indexOf('א', 1) !== -1;
+      if (!tokHasInnerA && !qHasInnerA) return 0;
+
+      const qStems = queryTerm.coreStems || [collapseMatres(queryTerm.exact)];
+
+      if (hasNikkud(rawToken)) {
+        const units = parsePointedUnits(rawToken);
+        if (units.length < 4) return 0;
+        const tokUnitStems = extractPointedStemUnits(units);
+
+        for (let t = 0; t < tokUnitStems.length; t++) {
+          const uStem = tokUnitStems[t];
+          for (let q = 0; q < qStems.length; q++) {
+            const qs = qStems[q];
+            if (qs.length < 4) continue;
+            if (alignPointedUnitsWithQuery(uStem, qs, false)) return 2;
+          }
+        }
+
+        // שכבת שלד + א׳ נחה (כגון אסמארוס <-> אִיסְמָרוֹס)
+        if (queryTerm.alephSkeletons && queryTerm.alephSkeletons.size > 0) {
+          for (let t = 0; t < tokUnitStems.length; t++) {
+            const uStem = tokUnitStems[t];
+            for (let q = 0; q < qStems.length; q++) {
+              const qs = qStems[q];
+              if (qs.length < 4) continue;
+              if (alignPointedUnitsWithQuery(uStem, qs, true)) return 1;
+            }
+          }
+        }
+        return 0;
+      }
+
+      // טוקן לא־מנוקד בטקסט (כגון הערות/מבוא ללא ניקוד)
+      const tokCore = generateStems(normToken).core;
+      const tokNormNoA = new Set();
+      const tokSkelNoA = new Set();
+      tokCore.forEach(function (ts) {
+        const col = collapseMatres(ts);
+        const noA = stripUnpointedAleph(col) || col;
+        if (noA.length >= 4) {
+          tokNormNoA.add(noA);
+          const sk = getSkeleton(noA);
+          if (sk) tokSkelNoA.add(sk);
+        }
+      });
+
+      for (let q = 0; q < qStems.length; q++) {
+        const qs = qStems[q];
+        const qNoA = stripUnpointedAleph(qs) || qs;
+        if (qNoA.length >= 4 && tokNormNoA.has(qNoA)) return 2;
+      }
+      for (let q = 0; q < qStems.length; q++) {
+        const qs = qStems[q];
+        const qNoA = stripUnpointedAleph(qs) || qs;
+        const qSk = getSkeleton(qNoA);
+        if (qSk && tokSkelNoA.has(qSk)) return 1;
+      }
+      return 0;
+    }
+
+    /**
+     * ניתוח מלא של טוקן: מחזיר exact, morphs (למות/גזעים/תעתיקים/כתיב), skeletons, ומועמדי א׳ נחה
      */
     function analyzeToken(raw) {
       const exact = normalizeToken(raw);
       const morphs = new Set();
       const skeletons = new Set();
+      const alephAlts = new Set();
+      const alephSkeletons = new Set();
 
       if (!exact) {
-        return { exact: '', morphs: morphs, skeletons: skeletons, isStop: false };
+        return {
+          exact: '',
+          morphs: morphs,
+          skeletons: skeletons,
+          alephAlts: alephAlts,
+          alephSkeletons: alephSkeletons,
+          coreStems: [],
+          isStop: false
+        };
       }
 
       const isHeb = HEBREW_WORD_RE.test(exact);
       if (!isHeb) {
         morphs.add(exact);
-        return { exact: exact, morphs: morphs, skeletons: skeletons, isStop: false };
+        return {
+          exact: exact,
+          morphs: morphs,
+          skeletons: skeletons,
+          alephAlts: alephAlts,
+          alephSkeletons: alephSkeletons,
+          coreStems: [exact],
+          isStop: false
+        };
       }
 
+      const coreStemSet = new Set();
       const baseForms = [exact].concat(expandNikkudVariants(raw));
       for (let b = 0; b < baseForms.length; b++) {
         const res = generateStems(baseForms[b]);
@@ -328,10 +669,29 @@
           morphs.add(st);
           addGroupKeys(st, morphs);
         });
+        res.core.forEach(function (c) {
+          const colC = collapseMatres(c);
+          if (b === 0) {
+            coreStemSet.add(colC);
+          }
+          const sk = getSkeleton(c);
+          if (sk) skeletons.add(sk);
+        });
         if (b === 0) {
+          res.stems.forEach(function (st) {
+            const alt = stripUnpointedAleph(st);
+            if (alt && alt !== exact) {
+              alephAlts.add(alt);
+              const colAlt = collapseMatres(alt);
+              if (colAlt !== alt) alephAlts.add(colAlt);
+            }
+          });
           res.core.forEach(function (c) {
-            const sk = getSkeleton(c);
-            if (sk) skeletons.add(sk);
+            const alt = stripUnpointedAleph(c);
+            if (alt) {
+              const sk = getSkeleton(alt);
+              if (sk && !skeletons.has(sk)) alephSkeletons.add(sk);
+            }
           });
         }
       }
@@ -340,6 +700,9 @@
         exact: exact,
         morphs: morphs,
         skeletons: skeletons,
+        alephAlts: alephAlts,
+        alephSkeletons: alephSkeletons,
+        coreStems: Array.from(coreStemSet),
         isStop: stopwords.has(exact)
       };
     }
@@ -385,7 +748,7 @@
 
     /**
      * בדיקת התאמה של טוקן מנוקד מתוך טקסט מול מונחי שאילתה (עבור הדגשה ושכבת ציון)
-     * מחזיר: 3 = exact, 2 = morph/ktiv/lemma, 1 = skeleton, 0 = no match
+     * מחזיר: 3 = exact, 2 = morph/ktiv/lemma/silent-aleph, 1 = skeleton, 0 = no match
      */
     function matchTokenLevel(rawToken, queryTerm, exactOnly) {
       const norm = normalizeToken(rawToken);
@@ -410,10 +773,16 @@
         }
       }
 
+      // בדיקת התאמת א׳ נחה מבוססת ניקוד (למשל אומיוס <-> אומאיוס, איסמרוס <-> איסמארוס)
+      const alephLvl = silentAlephMatchToken(rawToken, norm, queryTerm);
+      if (alephLvl === 2) return 2;
+
       // בדיקת שלד עיצורי (שכבה 3)
       for (const sk of queryTerm.skeletons) {
         if (tokAnalysis.skeletons.has(sk)) return 1;
       }
+
+      if (alephLvl === 1) return 1;
 
       return 0;
     }
@@ -432,6 +801,9 @@
     normalizeFinals: normalizeFinals,
     collapseMatres: collapseMatres,
     normalizeToken: normalizeToken,
+    parsePointedUnits: parsePointedUnits,
+    isSilentAlephUnit: isSilentAlephUnit,
+    stripUnpointedAleph: stripUnpointedAleph,
     expandNikkudVariants: expandNikkudVariants,
     getSkeleton: getSkeleton,
     tokenizeWithSpans: tokenizeWithSpans,

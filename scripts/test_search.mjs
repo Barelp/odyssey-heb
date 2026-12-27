@@ -208,4 +208,90 @@ test('הדגשת ניקוד שמורה ב־highlightSnippet', () => {
   assert.ok(html.includes('<mark class="ody-hit">בָּאֳנִיּוֹת</mark>'), `got: ${html}`);
 });
 
+// 8. א׳ נחה (עם ובלי א׳ נחה בשני הכיוונים + מניעת התאמות שווא)
+test('א׳ נחה: אומאיוס מוצא אֵוּמָיוֹס (בדיוק כמו אומיוס)', () => {
+  const withoutA = engine.search('אומיוס');
+  const withA = engine.search('אומאיוס');
+  assert.ok(withoutA.total >= 1 && withA.total === withoutA.total, `withoutA=${withoutA.total}, withA=${withA.total}`);
+  assert.ok(anyTextMatches(withA.results, /אֵוּמָיוֹס/), 'should match אֵוּמָיוֹס');
+});
+
+test('א׳ נחה: איסמארוס ו־באיסמארוס מוצאים אִיסְמָרוֹס ו־בְּאִיסְמָרוֹס (בדיוק כמו איסמרוס)', () => {
+  const withoutA = engine.search('איסמרוס');
+  const withA = engine.search('איסמארוס');
+  const prefixed = engine.search('באיסמארוס');
+  const loose = engine.search('אסמארוס');
+  assert.ok(withoutA.total >= 5, `expected >=5, got ${withoutA.total}`);
+  assert.equal(withA.total, withoutA.total, `withA=${withA.total} vs withoutA=${withoutA.total}`);
+  assert.equal(prefixed.total, withoutA.total, `prefixed=${prefixed.total} vs withoutA=${withoutA.total}`);
+  assert.equal(loose.total, withoutA.total, `loose=${loose.total} vs withoutA=${withoutA.total}`);
+  assert.ok(anyTextMatches(withA.results, /אִיסְמָרוֹס/), 'should match אִיסְמָרוֹס');
+  assert.ok(anyTextMatches(withA.results, /בְּאִיסְמָרוֹס/), 'should match בְּאִיסְמָרוֹס');
+  const exact = engine.search('איסמארוס', { exactOnly: true });
+  assert.equal(exact.total, 0, 'exactOnly should disable silent-aleph expansion');
+});
+
+test('א׳ נחה כללית (ללא מילון תעתיקים): הוספת א׳ נחה בשאילתה', () => {
+  const p1 = engine.search('פיסיסטראטוס');
+  const p2 = engine.search('פיסיסטרטוס');
+  assert.ok(p1.total >= 10 && p1.total === p2.total, `p1=${p1.total}, p2=${p2.total}`);
+
+  const i1 = engine.search('איקאריוס');
+  const i2 = engine.search('איקריוס');
+  assert.ok(i1.total >= 8 && i1.total === i2.total, `i1=${i1.total}, i2=${i2.total}`);
+
+  const pt1 = engine.search('פאטרוקלוס');
+  const pt2 = engine.search('פטרוקלוס');
+  assert.ok(pt1.total >= 4 && pt1.total === pt2.total, `pt1=${pt1.total}, pt2=${pt2.total}`);
+});
+
+test('א׳ נחה כללית (ללא מילון תעתיקים): השמטת א׳ נחה בשאילתה מול טקסט עם א׳ נחה', () => {
+  const th = engine.search('תרקי');
+  assert.ok(anyTextMatches(th.results, /תְּרָאקִי/), 'תרקי should match תְּרָאקִי');
+
+  const ti1 = engine.search('טיטנים');
+  const ti2 = engine.search('טיטאנים');
+  assert.ok(ti1.total >= 8 && ti1.total === ti2.total, `ti1=${ti1.total}, ti2=${ti2.total}`);
+  assert.ok(anyTextMatches(ti1.results, /הַטִּיטָאנִים/), 'טיטנים should match הַטִּיטָאנִים');
+
+  const lao1 = engine.search('לאודמס');
+  const lao2 = engine.search('לאודאמס');
+  const lao3 = engine.search('לאודאמאס');
+  assert.ok(lao1.total >= 10 && lao1.total === lao2.total && lao2.total === lao3.total, `lao=${lao1.total}/${lao2.total}/${lao3.total}`);
+
+  const oc1 = engine.search('אוקינוס');
+  const oc2 = engine.search('אוקיאנוס');
+  assert.ok(oc1.total >= 15 && oc1.total === oc2.total, `oc1=${oc1.total}, oc2=${oc2.total}`);
+
+  const an1 = engine.search('אנטיקליה');
+  const an2 = engine.search('אנטיקליאה');
+  assert.ok(an1.total >= 10 && an1.total === an2.total, `an1=${an1.total}, an2=${an2.total}`);
+});
+
+test('א׳ נחה: הדגשת ניקוד מדויקת ב־highlightSnippet', () => {
+  const h1 = engine.highlightSnippet('הַנֶּאֱמָן אֵוּמָיוֹס הוּא מִתְאַחֵד', engine.analyzer.parseQuery('אומאיוס').allTerms, false, 0);
+  assert.ok(h1.includes('<mark class="ody-hit">אֵוּמָיוֹס</mark>'), `got: ${h1}`);
+  const h2 = engine.highlightSnippet('הַקִּיקוֹנִים בְּאִיסְמָרוֹס שֵׁבֶט תְּרָאקִי', engine.analyzer.parseQuery('איסמארוס').allTerms, false, 0);
+  assert.ok(h2.includes('<mark class="ody-hit">בְּאִיסְמָרוֹס</mark>'), `got: ${h2}`);
+  const h3 = engine.highlightSnippet('שֵׁבֶט תְּרָאקִי עַל הַחוֹף', engine.analyzer.parseQuery('תרקי').allTerms, false, 0);
+  assert.ok(h3.includes('<mark class="ody-hit">תְּרָאקִי</mark>'), `got: ${h3}`);
+});
+
+test('א׳ נחה: מניעת התאמות שווא (מלאך/מלך, השאיר/השיר, שונאים/שונים, מתאים/מתים, האדם/הדם)', () => {
+  const checks = [
+    ['מלאך', /מֶלֶך|מַלְכֵי/],
+    ['המלאך', /מֶלֶך|מַלְכֵי/],
+    ['השאיר', /הַשִּׁיר|שִׁיר/],
+    ['שונאים', /שׁוֹנִים/],
+    ['מתאים', /מֵתִים/],
+    ['האדם', /הַדָּם|דָּם/],
+    ['שנאה', /שָׁנָה|שָׁנִים/],
+  ];
+  for (const [q, forbiddenRe] of checks) {
+    const out = engine.search(q);
+    const bad = out.results.filter((r) => forbiddenRe.test(r.matchedSurface.join(' ')));
+    assert.equal(bad.length, 0, `query "${q}" falsely matched: ${bad.map((r) => r.matchedSurface.join(',')).join(' | ')}`);
+  }
+});
+
 console.log(`\nPassed ${passed} tests.`);

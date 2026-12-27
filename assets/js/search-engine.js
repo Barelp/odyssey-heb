@@ -80,9 +80,33 @@
       return dec;
     }
 
+    function unitMatchesTermByAleph(unit, qTerm) {
+      const texts = [];
+      const type = unit[1];
+      if (type === 0) {
+        texts.push(unit[4]);
+      } else if (type === 1) {
+        if (unit[4]) texts.push(unit[4]);
+        if (unit[5]) texts.push(unit[5]);
+        if (unit[3]) texts.push(unit[3]);
+      } else {
+        if (unit[3]) texts.push(unit[3]);
+        if (unit[4]) texts.push(unit[4]);
+      }
+      for (let ti = 0; ti < texts.length; ti++) {
+        const toks = Morph.tokenizeWithSpans(texts[ti]);
+        for (let i = 0; i < toks.length; i++) {
+          if (analyzer.matchTokenLevel(toks[i].raw, qTerm, false) > 0) {
+            return true;
+          }
+        }
+      }
+      return false;
+    }
+
     /**
      * החזרת Map<unitId, tierWeight> עבור מונח שאילתה יחיד
-     * tier: 3 = exact (1.0), 2.5 = morph/ktiv/group (0.85), 2 = stem (0.72), 1 = skeleton (0.48)
+     * tier: 3 = exact (1.0), 2.5 = morph/ktiv/group (0.85), 2 = stem/silent-aleph (0.72-0.78), 1 = skeleton (0.44-0.55)
      */
     function lookupTerm(qTerm, exactOnly) {
       const hits = new Map();
@@ -125,6 +149,38 @@
         addList(getPostings('m', sk), 0.52);
         addList(getPostings('e', sk), 0.55);
       });
+
+      // שכבת א׳ נחה (כגון אומאיוס -> אומיוס, איסמארוס -> איסמרוס) — מאומתת מול ניקוד הטקסט בפועל
+      if (qTerm.alephAlts && qTerm.alephAlts.size > 0) {
+        const verifiedCache = new Map();
+        const addVerifiedList = function (list, weight) {
+          if (!list) return;
+          for (let i = 0; i < list.length; i++) {
+            const uid = list[i];
+            const prev = hits.get(uid);
+            if (prev && prev >= weight) continue;
+            let ok = prev > 0 ? true : verifiedCache.get(uid);
+            if (ok === undefined) {
+              ok = unitMatchesTermByAleph(db.units[uid], qTerm);
+              verifiedCache.set(uid, ok);
+            }
+            if (ok) hits.set(uid, weight);
+          }
+        };
+
+        qTerm.alephAlts.forEach(function (ak) {
+          addVerifiedList(getPostings('e', ak), 0.76);
+          addVerifiedList(getPostings('m', ak), 0.72);
+        });
+
+        if (qTerm.alephSkeletons && qTerm.alephSkeletons.size > 0) {
+          qTerm.alephSkeletons.forEach(function (ask) {
+            addVerifiedList(getPostings('s', ask), 0.44);
+            addVerifiedList(getPostings('m', ask), 0.46);
+            addVerifiedList(getPostings('e', ask), 0.48);
+          });
+        }
+      }
 
       return hits;
     }
