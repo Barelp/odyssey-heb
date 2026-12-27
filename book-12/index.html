@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+
+<html dir="rtl" lang="he">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>הָאוֹדִיסֵאָה לְהוֹמֵרוֹס • מָבוֹא לַשִּׁיר הַשְּׁנֵים־עָשָׂר (μ – מוּ)</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;700&amp;family=Heebo:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<style>
+    :root {
+      --parchment: #f7f2e7;
+      --parchment-deep: #ede5d4;
+      --card-bg: #fffdf9;
+      --ink: #1e293b;
+      --ink-soft: #4a453f;
+      --espresso: #35281f;
+      --gold-light: #f4dfb6;
+      --gold-muted: #d6c7b2;
+      --gold-line: #b08338;
+      --terracotta: #7e3527;
+      --terracotta-bright: #9c4221;
+      --terracotta-soft: #f6e7e0;
+      --olive: #4a5d4e;
+      --border: #dfd4be;
+      --shadow: 0 6px 24px rgba(53, 40, 31, 0.07);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--parchment);
+      color: var(--ink);
+      font-family: 'Heebo', sans-serif;
+      line-height: 1.75;
+      direction: rtl;
+    }
+
+    /* באנר עליון תואם לדפי המבוא 1–11 */
+    .top-banner {
+      background: var(--espresso);
+      color: var(--gold-light);
+      padding: 28px 32px 24px;
+      text-align: right;
+    }
+
+    .top-banner-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .banner-pill {
+      display: inline-block;
+      border: 1px solid var(--gold-line);
+      background: rgba(176, 131, 56, 0.14);
+      color: var(--gold-light);
+      font-family: 'Heebo', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 500;
+      padding: 4px 16px;
+      border-radius: 999px;
+      letter-spacing: 0.02em;
+    }
+
+    .banner-title {
+      margin: 0;
+      font-family: 'Frank Ruhl Libre', serif;
+      font-size: 2.3rem;
+      font-weight: 700;
+      color: var(--gold-light);
+      line-height: 1.18;
+    }
+
+    .banner-subtitle {
+      margin: 0;
+      font-family: 'Heebo', sans-serif;
+      font-size: 0.98rem;
+      font-weight: 400;
+      color: var(--gold-muted);
+      line-height: 1.5;
+    }
+
+    .greek-meander {
+      height: 10px;
+      width: 100%;
+      border-top: 4px solid var(--gold-line);
+      background-color: var(--terracotta);
+      background-image: repeating-linear-gradient(
+        90deg,
+        rgba(244, 223, 182, 0.38) 0px,
+        rgba(244, 223, 182, 0.38) 2px,
+        transparent 2px,
+        transparent 16px
+      );
+      box-sizing: content-box;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 32px 20px 56px;
+    }
+
+    /* כרטיסיית סקירה דו־טורית */
+    .overview-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-right: 5px solid var(--terracotta);
+      border-radius: 14px;
+      padding: 30px 32px;
+      box-shadow: var(--shadow);
+      margin-bottom: 28px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.75fr) minmax(260px, 1fr);
+      gap: 28px;
+      align-items: center;
+    }
+
+    .overview-main h2 {
+      margin: 0 0 12px;
+      font-family: 'Frank Ruhl Libre', serif;
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--terracotta);
+      line-height: 1.25;
+    }
+
+    .overview-main p {
+      margin: 0;
+      color: var(--ink-soft);
+      font-size: 1rem;
+      line-height: 1.85;
+    }
+
+    .overview-meta-box {
+      background: var(--parchment-deep);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .meta-row {
+      display: grid;
+      grid-template-columns: 98px minmax(0, 1fr);
+      gap: 10px;
+      align-items: baseline;
+      font-size: 0.9rem;
+      line-height: 1.5;
+      padding-bottom: 8px;
+      border-bottom: 1px dashed #d3c5aa;
+    }
+
+    .meta-row:last-child {
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .meta-label {
+      color: var(--ink-soft);
+      font-weight: 500;
+    }
+
+    .meta-value {
+      color: var(--terracotta);
+      font-weight: 700;
+    }
+
+    /* כרטיסיית תרשים הדמויות והקשרים */
+    .figure-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--gold-line);
+      border-bottom: 3px solid var(--gold-line);
+      border-radius: 14px;
+      padding: 16px;
+      margin: 0 0 32px;
+      box-shadow: var(--shadow);
+    }
+
+    .diagram-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 8px;
+      overflow: hidden;
+      cursor: zoom-in;
+      background: var(--parchment);
+      transition: transform 0.2s ease;
+    }
+
+    .diagram-stage:hover {
+      transform: scale(1.004);
+    }
+
+    .diagram-stage img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: contain;
+    }
+
+    .diag-title {
+      position: absolute;
+      top: 5.5%;
+      left: 50%;
+      transform: translateX(-50%);
+      font-family: 'Frank Ruhl Libre', serif;
+      font-size: clamp(0.85rem, 1.75vw, 1.38rem);
+      font-weight: 700;
+      color: var(--espresso);
+      background: rgba(255, 253, 249, 0.94);
+      padding: 2px 16px;
+      border-bottom: 2px solid var(--gold-line);
+      border-radius: 4px;
+      white-space: nowrap;
+      pointer-events: none;
+    }
+
+    .diag-label {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      background: rgba(255, 253, 249, 0.94);
+      border: 1.5px solid var(--gold-line);
+      border-radius: 999px;
+      padding: 2px 10px;
+      font-family: 'Heebo', sans-serif;
+      font-size: clamp(0.58rem, 0.92vw, 0.82rem);
+      font-weight: 700;
+      color: var(--espresso);
+      white-space: nowrap;
+      box-shadow: 0 2px 6px rgba(53, 40, 31, 0.14);
+      pointer-events: none;
+      line-height: 1.3;
+    }
+
+    .diag-label.zone {
+      background: var(--espresso);
+      color: var(--gold-light);
+      border: 1px solid var(--gold-line);
+      font-family: 'Frank Ruhl Libre', serif;
+      font-size: clamp(0.64rem, 1.08vw, 0.92rem);
+      padding: 3px 13px;
+    }
+
+    .diag-label.terracotta {
+      border-color: var(--terracotta);
+      color: var(--terracotta);
+    }
+
+    .diag-label.olive {
+      border-color: var(--olive);
+      color: #2f3e32;
+    }
+
+    .diag-sub {
+      position: absolute;
+      transform: translate(-50%, 0);
+      font-family: 'Heebo', sans-serif;
+      font-size: clamp(0.54rem, 0.84vw, 0.74rem);
+      font-weight: 500;
+      color: var(--ink-soft);
+      background: rgba(255, 253, 249, 0.92);
+      padding: 1px 9px;
+      border-radius: 4px;
+      white-space: nowrap;
+      pointer-events: none;
+      box-shadow: 0 1px 4px rgba(53, 40, 31, 0.08);
+    }
+
+    /* מקרא רספונסיבי למסכים קטנים — מונע חפיפה ועיוות של תוויות על גבי האיור */
+    .diagram-mobile-legend {
+      display: none;
+      margin-top: 12px;
+      gap: 8px;
+    }
+
+    .mobile-legend-item {
+      background: var(--parchment-deep);
+      border: 1px solid var(--border);
+      border-right: 4px solid var(--terracotta);
+      border-radius: 8px;
+      padding: 8px 12px;
+      text-align: right;
+    }
+
+    .mobile-legend-item.center {
+      border-right-color: var(--gold-line);
+    }
+
+    .mobile-legend-item.left {
+      border-right-color: var(--olive);
+    }
+
+    .mobile-legend-title {
+      display: block;
+      font-family: 'Frank Ruhl Libre', serif;
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--espresso);
+      line-height: 1.3;
+    }
+
+    .mobile-legend-sub {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--ink-soft);
+      margin-top: 2px;
+      line-height: 1.45;
+    }
+
+    .figure-caption {
+      margin-top: 10px;
+      font-size: 0.88rem;
+      color: var(--ink-soft);
+      text-align: center;
+    }
+
+    /* כותרות חלקים */
+    .section-heading {
+      margin: 34px 0 16px;
+      font-family: 'Frank Ruhl Libre', serif;
+      font-size: 1.55rem;
+      color: var(--terracotta);
+      padding-bottom: 6px;
+      border-bottom: 2px solid var(--gold-line);
+    }
+
+    /* מפתח העמודים */
+    .toc-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 32px;
+    }
+
+    .toc-item {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-right: 4px solid var(--terracotta);
+      border-radius: 12px;
+      padding: 14px 18px;
+      text-decoration: none;
+      color: inherit;
+      box-shadow: 0 3px 12px rgba(53, 40, 31, 0.04);
+      transition: transform 0.15s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .toc-item:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(126, 53, 39, 0.1);
+      border-right-color: var(--gold-line);
+    }
+
+    .toc-item:last-child:nth-child(odd) {
+      grid-column: 1 / -1;
+    }
+
+    .toc-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.8rem;
+      color: var(--olive);
+      font-weight: 700;
+    }
+
+    .toc-title {
+      font-family: 'Frank Ruhl Libre', serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--espresso);
+    }
+
+    .toc-desc {
+      font-size: 0.9rem;
+      color: var(--ink-soft);
+      line-height: 1.5;
+    }
+
+    /* הדמויות המרכזיות */
+    .characters-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .character-card {
+      background: var(--parchment-deep);
+      border: 1px solid var(--border);
+      border-right: 4px solid var(--olive);
+      border-radius: 10px;
+      padding: 18px 20px;
+    }
+
+    .character-role {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--olive);
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .character-card h3 {
+      margin: 0 0 6px;
+      font-family: 'Frank Ruhl Libre', serif;
+      font-size: 1.24rem;
+      color: var(--espresso);
+    }
+
+    .character-card p {
+      margin: 0;
+      font-size: 0.93rem;
+      color: var(--ink-soft);
+      line-height: 1.65;
+    }
+
+    /* צירים ונושאים מרכזיים */
+    .themes-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      margin-bottom: 28px;
+    }
+
+    .theme-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-right: 4px solid var(--gold-line);
+      border-radius: 12px;
+      padding: 18px 20px;
+      box-shadow: 0 3px 14px rgba(53, 40, 31, 0.04);
+    }
+
+    .theme-card h3 {
+      margin: 0 0 8px;
+      font-family: 'Frank Ruhl Libre', serif;
+      font-size: 1.2rem;
+      color: var(--espresso);
+    }
+
+    .theme-card p {
+      margin: 0;
+      font-size: 0.94rem;
+      color: var(--ink-soft);
+      line-height: 1.65;
+    }
+
+    /* כפתורי ניווט תחתונים */
+    .chapter-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      margin: 2.5rem 0 0.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid #d8ccb8;
+    }
+
+    .chapter-nav .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 58px;
+      height: 48px;
+      padding: 0;
+      background-color: #2b211a;
+      color: #f4dfb6;
+      text-decoration: none;
+      border-radius: 10px;
+      border: 1.5px solid #b08338;
+      box-shadow: 0 4px 12px rgba(35, 29, 24, 0.16);
+      transition: background-color 0.2s ease, color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+    }
+
+    .chapter-nav .nav-btn:hover {
+      background-color: #8b3a2b;
+      color: #fcf9f2;
+      border-color: #b08338;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(139, 58, 43, 0.28);
+    }
+
+    .chapter-nav .nav-btn:focus-visible {
+      outline: 2px solid #b08338;
+      outline-offset: 3px;
+    }
+
+    .chapter-nav .nav-btn svg {
+      width: 22px;
+      height: 22px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2.2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      display: block;
+    }
+
+    .footer-note {
+      text-align: center;
+      margin-top: 26px;
+      font-size: 0.82rem;
+      color: #64748b;
+    }
+
+    /* Lightbox */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 16, 12, 0.88);
+      z-index: 9999;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      cursor: zoom-out;
+    }
+
+    .lightbox.open { display: flex; }
+
+    .lightbox-inner {
+      width: min(1240px, 95vw);
+      max-height: 90vh;
+      position: relative;
+      cursor: default;
+    }
+
+    .lightbox-inner .diagram-stage {
+      cursor: default;
+      max-height: 86vh;
+      box-shadow: 0 16px 48px rgba(0, 0, 0, 0.5);
+    }
+
+    .lightbox-inner .diagram-stage:hover {
+      transform: none;
+    }
+
+    .lightbox-close {
+      position: fixed;
+      top: 18px;
+      left: 22px;
+      background: #fffdf9;
+      color: var(--ink);
+      border: 1px solid var(--gold-line);
+      border-radius: 50%;
+      width: 38px;
+      height: 38px;
+      font-size: 1.25rem;
+      font-weight: 700;
+      cursor: pointer;
+      z-index: 10000;
+    }
+
+    @media (max-width: 900px) {
+      .overview-card { grid-template-columns: 1fr; padding: 22px 20px; }
+      .themes-grid { grid-template-columns: 1fr; }
+      .toc-grid { grid-template-columns: 1fr; }
+      .banner-title { font-size: 1.75rem; }
+      .diag-label { padding: 1px 6px; }
+    }
+
+    @media (max-width: 760px) {
+      .figure-card { padding: 10px; }
+      .diagram-stage {
+        aspect-ratio: 16 / 9;
+        height: auto;
+      }
+      .diagram-stage img {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 16 / 9;
+        object-fit: contain;
+      }
+      .diagram-stage .diag-title,
+      .diagram-stage .diag-label,
+      .diagram-stage .diag-sub {
+        display: none;
+      }
+      .diagram-mobile-legend {
+        display: grid;
+        grid-template-columns: 1fr;
+      }
+      .lightbox {
+        padding: 12px;
+      }
+      .lightbox-inner {
+        width: 96vw;
+      }
+    }
+  </style>
+</head>
+<body>
+<header class="top-banner">
+<div class="top-banner-inner">
+<span class="banner-pill">הָאוֹדִיסֵאָה לְהוֹמֵרוֹס • מָבוֹא לַשִּׁיר הַשְּׁנֵים־עָשָׂר (μ – מוּ)</span>
+<h1 class="banner-title">הַסִּירֶנוֹת, סְקִילָה וְכָרִיבְּדִיס וּפָרוֹת הֵלְיוֹס</h1>
+<p class="banner-subtitle">מִקְּבוּרַת אֶלְפֵּנוֹר וְאַזְהָרוֹת קִירְקֵה בְּאַיָּאיָה, דֶּרֶךְ שִׁירַת הַסִּירֶנוֹת הַמְּפַתָּה וְהַמֵּצַר הַנּוֹרָא בֵּין סְקִילָה לְכָרִיבְּדִיס — עַד שְׁחִיטַת פָּרוֹת הַשֶּׁמֶשׁ, בְּרַק זֵאוּס, עֵץ הַתְּאֵנָה וְהַהַגָּעָה לְאוֹגִיגְיָה</p>
+</div>
+</header>
+<div aria-hidden="true" class="greek-meander"></div>
+<main class="container">
+<section aria-label="סקירה כללית" class="overview-card">
+<div class="overview-main">
+<h2>מִבְנֵה הַשִּׁיר הַשְּׁנֵים־עָשָׂר (μ – מוּ)</h2>
+<p>הַשִּׁיר הַשְּׁנֵים־עָשָׂר חוֹתֵם אֶת חֲטִיבַת ״סִפּוּרֵי הַנְּדוּדִים״ בְּאַרְמוֹן אַלְקִינוֹאוֹס וּמְרַכֵּז בְּעֹצְמָה דְּחוּסָה אֶת הַמִּכְשׁוֹלִים הַמְּפֻרְסָמִים בְּיוֹתֵר בָּאוֹדִיסֵאָה. אוֹדִיסֵאוּס שָׁב מִן הַשְּׁאוֹל לְאִי אַיָּאיָה, קוֹבֵר אֶת אֶלְפֵּנוֹר וְתוֹקֵעַ אֶת מְשׁוֹטוֹ עַל קִבְרוֹ, וְשׁוֹמֵעַ מִפִּי קִירְקֵה נְבוּאָה מְפֹרֶטֶת עַל שְׁלֹשֶׁת הַמִּבְחָנִים הָאַחֲרוֹנִים. בַּמִּבְחָן הָרִאשׁוֹן הוּא אוֹטֵם אֶת אָזְנֵי רֵעָיו בְּשַׁעֲוָה וְנִקְשָׁר לַתֹּרֶן כְּדֵי לְהַאֲזִין בְּלִי לִסְטוֹת לְשִׁירַת הַסִּירֶנוֹת הַמַּבְטִיחָה דַּעַת כֹּל. בַּמִּבְחָן הַשֵּׁנִי הוּא בּוֹחֵר לַחֲלֹף קָרוֹב לְצוּק סְקִילָה וּלְאַבֵּד שִׁשָּׁה רֵעִים לְשֵׁשׁ רָאשֶׁיהָ, כְּדֵי לֹא לְהִשָּׁאֵב בִּמְלוֹא הַסְּפִינָה לְמַעְרְבֹלֶת כָרִיבְּדִיס. אַךְ בַּמִּבְחָן הַשְּׁלִישִׁי, בָּאִי תְּרִינָאקְיָה, נִכְנָעִים הַמַּלָּחִים לָרָעָב וּלְפִתּוּי אֶוּרִילוֹכוֹס וְשׁוֹחֲטִים אֶת פָּרוֹת הֵלְיוֹס הַמְּקֻדָּשׁוֹת — חֵטְא שֶׁגּוֹרֵר אֶת בְּרַק זֵאוּס, אֶת טְבִיעַת הַצֶּוֶת כֻּלּוֹ וְאֶת נְסִיחָתוֹ שֶׁל אוֹדִיסֵאוּס הַבּוֹדֵד אֶל אִי קָלִיפְּסוֹ, בְּדִיּוּק בַּנְּקֻדָּה שֶׁמִּמֶּנָּה הֵחֵל סִפּוּרוֹ.</p>
+</div>
+<aside aria-label="פרטי מפתח" class="overview-meta-box">
+<div class="meta-row">
+<span class="meta-label">זִירוֹת הִתְרַחֲשׁוּת:</span>
+<span class="meta-value">הָאִי אַיָּאיָה • אִי הַסִּירֶנוֹת • מֵצַר סְקִילָה וְכָרִיבְּדִיס • תְּרִינָאקְיָה (אִי הַשֶּׁמֶשׁ) • אוֹגִיגְיָה</span>
+</div>
+<div class="meta-row">
+<span class="meta-label">דְּמוּיוֹת מֶרְכָּזִיּוֹת:</span>
+<span class="meta-value">אוֹדִיסֵאוּס, קִירְקֵה, הַסִּירֶנוֹת, סְקִילָה וְכָרִיבְּדִיס, אֶוּרִילוֹכוֹס, לַמְפֶּטְיָה, הֵלְיוֹס, זֵאוּס</span>
+</div>
+<div class="meta-row">
+<span class="meta-label">הֶקֵּף הַשִּׁיר:</span>
+<span class="meta-value">453 שׁוּרוֹת (7 עַמּוּדִים)</span>
+</div>
+<div class="meta-row">
+<span class="meta-label">צִיר מֶרְכָּזִי:</span>
+<span class="meta-value">פִּתּוּי וּשְׁלִיטָה עַצְמִית, בְּחִירָה בֵּין שְׁתֵּי רָעוֹת, מִשְׁמַעַת וְהֶפְקֵרוּת, וּבְדִידוּת הַשּׂוֹרֵד</span>
+</div>
+</aside>
+</section>
+<figure class="figure-card">
+<div aria-label="לחצו להגדלת תרשים הדמויות ומהלך העלילה לשיר השנים־עשר" class="diagram-stage" id="diagramTrigger" role="button" tabindex="0">
+<img alt="האודיסאה – שיר שנים־עשר: תרשים סצנות משירת הסירנות והקשירה לתורן, המעבר במצר בין סקילה בת שש הראשים למערבולת כריבדיס, ושחיטת פרות הליוס בתרינאקיה וברק זאוס המטביע את הספינה" height="756" src="../assets/images/book-12-diagram.jpg" width="1344"/>
+<div class="diag-title">דְּמוּיוֹת וּמַהֲלַךְ הָעֲלִילָה — שִׁיר שְׁנֵים־עָשָׂר (μ – מוּ)</div>
+<!-- אזור ימני: שירת הסירנות -->
+<span class="diag-label zone" style="top:19.5%; left:80%;">שִׁירַת הַסִּירֶנוֹת</span>
+<span class="diag-label olive" style="top:80.5%; left:73.5%;">הַקְּשִׁירָה לַתֹּרֶן</span>
+<span class="diag-label terracotta" style="top:80.5%; left:86.5%;">אִי הַסִּירֶנוֹת</span>
+<span class="diag-sub" style="top:87%; left:80%;">שַׁעֲוָה בָּאָזְנַיִם וְשִׁירַת הַדַּעַת הַמְּמִיתָה</span>
+<!-- אזור אמצעי: סקילה וכריבדיס -->
+<span class="diag-label zone" style="top:19.5%; left:50%;">סְקִילָה וְכָרִיבְּדִיס</span>
+<span class="diag-label olive" style="top:80.5%; left:42%;">מַעְרְבֹלֶת כָרִיבְּדִיס</span>
+<span class="diag-label terracotta" style="top:80.5%; left:58%;">סְקִילָה בַּת שֵׁשׁ הָרָאשִׁים</span>
+<span class="diag-sub" style="top:87%; left:50%;">הַמֵּצַר הַנּוֹרָא וַחֲטִיפַת שֵׁשֶׁת הָרֵעִים</span>
+<!-- אזור שמאלי: פרות הליוס וברק זאוס -->
+<span class="diag-label zone" style="top:19.5%; left:19.5%;">פָּרוֹת הֵלְיוֹס וְהַסּוּפָה</span>
+<span class="diag-label olive" style="top:80.5%; left:13%;">בְּרַק זֵאוּס וְהַטְּבִיעָה</span>
+<span class="diag-label terracotta" style="top:80.5%; left:26.5%;">אִי הַשֶּׁמֶשׁ תְּרִינָאקְיָה</span>
+<span class="diag-sub" style="top:87%; left:19.5%;">הַזֶּבַח הָאָסוּר וְהַשּׂוֹרֵד הַיָּחִיד</span>
+</div>
+<div aria-label="מקרא תרשים השיר למסכים קטנים" class="diagram-mobile-legend">
+<div class="mobile-legend-item">
+<span class="mobile-legend-title">1. יָמִין — שִׁירַת הַסִּירֶנוֹת</span>
+<span class="mobile-legend-sub">אוֹדִיסֵאוּס קָשׁוּר לַתֹּרֶן וּמַאֲזִין לְשִׁירַת הַסִּירֶנוֹת הַמְּכֻנָּפוֹת עַל אִי הָעֲצָמוֹת, בְּעוֹד מַלָּחָיו חוֹתְרִים בְּאָזְנַיִם אֲטוּמוֹת בְּשַׁעֲוָה.</span>
+</div>
+<div class="mobile-legend-item center">
+<span class="mobile-legend-title">2. מֶרְכָּז — סְקִילָה וְכָרִיבְּדִיס</span>
+<span class="mobile-legend-sub">הַסְּפִינָה חוֹצָה אֶת הַמֵּצַר בֵּין מְעָרַת סְקִילָה בַּת שֵׁשׁ הָרָאשִׁים לְבֵין מַעְרְבֹלֶת כָרִיבְּדִיס הַשּׁוֹאֶבֶת תַּחַת עֵץ הַתְּאֵנָה.</span>
+</div>
+<div class="mobile-legend-item left">
+<span class="mobile-legend-title">3. שְׂמֹאל — פָּרוֹת הֵלְיוֹס וּבְרַק זֵאוּס</span>
+<span class="mobile-legend-sub">עֶדְרֵי הַשֶּׁמֶשׁ בָּאִי תְּרִינָאקְיָה, הַסְּעָרָה וּבְרַק זֵאוּס הַמְּנַתֵּץ אֶת הַסְּפִינָה וּמוֹתִיר אֶת אוֹדִיסֵאוּס נֶאֱחָז בַּשְּׁדֵרִית וּבַתֹּרֶן.</span>
+</div>
+</div>
+<figcaption class="figure-caption">תַּרְשִׁים דְּמֻיּוֹת וּמַהֲלַךְ הַשִּׁיר הַשְּׁנֵים־עָשָׂר: שִׁירַת הַסִּירֶנוֹת וְהַקְּשִׁירָה לַתֹּרֶן, הַמֵּצַר בֵּין סְקִילָה לְכָרִיבְּדִיס, וְאִי פָּרוֹת הֵלְיוֹס עַד בְּרַק זֵאוּס וּמַסָּעוֹ שֶׁל הַשּׂוֹרֵד הַיָּחִיד (לַחֲצוּ לְהַגְדָּלָה)</figcaption>
+</figure>
+<h2 class="section-heading">מַפְתֵּחַ הָעַמּוּדִים</h2>
+<nav aria-label="מפתח העמודים" class="toc-grid">
+<a class="toc-item" href="page-01.html">
+<div class="toc-meta"><span>עַמּוּד 1</span><span>שׁוּרוֹת 1–72</span></div>
+<div class="toc-title">קְבוּרַת אֶלְפֵּנוֹר, מִשְׁתֵּה קִירְקֵה וְאַזְהָרוֹת הַסִּירֶנוֹת וְהַפְּלַנְקְטוֹת</div>
+<div class="toc-desc">אוֹדִיסֵאוּס וְרֵעָיו שָׁבִים לְאַיָּאיָה, שׂוֹרְפִים אֶת גּוּפַת אֶלְפֵּנוֹר וְתוֹקְעִים אֶת מְשׁוֹטוֹ עַל הַתֵּל; קִירְקֵה מְקַבֶּלֶת אֶת ״הַמֵּתִים פַּעֲמַיִם״ וּמַזְהִירָה בַּסֵּתֶר מִפְּנֵי הַסִּירֶנוֹת וְהַסְּלָעִים הַמְּשׁוֹטְטִים שֶׁרַק הָאַרְגּוֹ עָבְרָה אוֹתָם.</div>
+</a>
+<a class="toc-item" href="page-02.html">
+<div class="toc-meta"><span>עַמּוּד 2</span><span>שׁוּרוֹת 73–141</span></div>
+<div class="toc-title">תֵּאוּר סְקִילָה וְכָרִיבְּדִיס וְאַזְהָרַת אִי הַשֶּׁמֶשׁ</div>
+<div class="toc-desc">קִירְקֵה מְתָאֶרֶת אֶת צוּק סְקִילָה בַּת שֵׁשׁ הָרָאשִׁים וּשְׁנֵים־עָשָׂר הָרַגְלַיִם וְאֶת מַעְרְבֹלֶת כָרִיבְּדִיס, מוֹכִיחָה אֶת אוֹדִיסֵאוּס עַל רְצוֹנוֹ לְהִלָּחֵם בְּרָעָה אַלְמוֹתִית וּמַזְהִירָה בְּחֻמְרָה מִפְּגִיעָה בְּעֶדְרֵי הֵלְיוֹס בִּתְרִינָאקְיָה.</div>
+</a>
+<a class="toc-item" href="page-03.html">
+<div class="toc-meta"><span>עַמּוּד 3</span><span>שׁוּרוֹת 142–200</span></div>
+<div class="toc-title">הַהַפְלָגָה מֵאַיָּאיָה וְשִׁירַת הַסִּירֶנוֹת</div>
+<div class="toc-desc">אוֹדִיסֵאוּס מְגַלֶּה לָרֵעִים אֶת סַכָּנַת הַסִּירֶנוֹת, אוֹטֵם אֶת אָזְנֵיהֶם בְּשַׁעֲוַת דְּבוֹרִים וְנִקְשָׁר זָקוּף אֶל הַתֹּרֶן; הַסִּירֶנוֹת מְפַתּוֹת אוֹתוֹ בְּשִׁירַת דַּעַת עַל טְרוֹיָה וְעַל כָּל הַקּוֹרֶה בָּאָרֶץ, וּפֶרִימֵדֵס וְאֶוּרִילוֹכוֹס מְהַדְּקִים אֶת כְּבָלָיו.</div>
+</a>
+<a class="toc-item" href="page-04.html">
+<div class="toc-meta"><span>עַמּוּד 4</span><span>שׁוּרוֹת 201–259</span></div>
+<div class="toc-title">בֵּין סְקִילָה לְכָרִיבְּדִיס: חֲטִיפַת שֵׁשֶׁת הָרֵעִים</div>
+<div class="toc-desc">הַמְּשׁוֹטִים נִשְׁמָטִים מֵאֵימָה מוּל הֶעָשָׁן וְהָרַעַם; אוֹדִיסֵאוּס מְעוֹדֵד אֶת צִוְתוֹ, מִתְחַמֵּשׁ לַשָּׁוְא עַל הַחַרְטֹם, וּבְעוֹד הַמַּבָּט מֻפְנֶה לְכָרִיבְּדִיס חוֹטֶפֶת סְקִילָה שִׁשָּׁה מִטּוֹבֵי רֵעָיו וְאוֹכֶלֶת אוֹתָם כְּדָגִים בְּחַכָּה.</div>
+</a>
+<a class="toc-item" href="page-05.html">
+<div class="toc-meta"><span>עַמּוּד 5</span><span>שׁוּרוֹת 260–324</span></div>
+<div class="toc-title">הָאִי תְּרִינָאקְיָה, מֶרֶד אֶוּרִילוֹכוֹס וּשְׁבוּעַת הָרֵעִים</div>
+<div class="toc-desc">לְמִשְׁמַע גְּעִיַּת הַבָּקָר מִתְחַנֵּן אוֹדִיסֵאוּס לַעֲקֹף אֶת אִי הַשֶּׁמֶשׁ, אַךְ אֶוּרִילוֹכוֹס מַמְרִיד אֶת הַמַּלָּחִים הַמֻּתָּשִׁים (״כֻּלְּךָ עָשׂוּי בַּרְזֶל״); אוֹדִיסֵאוּס מַשְׁבִּיעַ אוֹתָם לֹא לִגֹּעַ בָּעֵדֶר, וְזֵאוּס מַנְחִית סוּפַת לַיְלָה.</div>
+</a>
+<a class="toc-item" href="page-06.html">
+<div class="toc-meta"><span>עַמּוּד 6</span><span>שׁוּרוֹת 325–396</span></div>
+<div class="toc-title">הָרָעָב, שְׁחִיטַת פָּרוֹת הֵלְיוֹס וְזַעַם הַשֶּׁמֶשׁ בָּאוֹלִימְפּוּס</div>
+<div class="toc-desc">חֹדֶשׁ שֶׁל רוּחוֹת נֶגְדִּיּוֹת מֵבִיא רָעָב כָּבֵד; כְּשֶׁאוֹדִיסֵאוּס נִרְדָּם בִּתְפִלָּה מְשַׁכְנֵעַ אֶוּרִילוֹכוֹס אֶת הָרֵעִים לִשְׁחֹט מִפָּרוֹת הֵלְיוֹס; לַמְפֶּטְיָה מַזְעִיקָה אֶת אָבִיהָ, הֵלְיוֹס מְאַיֵּם לָרֶדֶת לַשְּׁאוֹל וּזֵאוּס גּוֹזֵר כְּלָיָה, בְּעוֹד אוֹתוֹת זְוָעָה מִתְחַוְּלִים בַּבָּשָׂר הַצָּלוּי.</div>
+</a>
+<a class="toc-item" href="page-07.html">
+<div class="toc-meta"><span>עַמּוּד 7</span><span>שׁוּרוֹת 397–453</span></div>
+<div class="toc-title">בְּרַק זֵאוּס, טְבִיעַת הַצֶּוֶת, עֵץ הַתְּאֵנָה וְהַגָּעָה לְאוֹגִיגְיָה</div>
+<div class="toc-desc">לְאַחַר הַהַפְלָגָה מְנַתֵּץ בְּרַק זֵאוּס אֶת הַסְּפִינָה וּמַטְבִּיעַ אֶת כָּל הָרֵעִים כְּעוֹפוֹת־יָם; אוֹדִיסֵאוּס נֶהֱדָף שׁוּב אֶל כָרִיבְּדִיס, נִתְלֶה כְּעֲטַלֵּף עַל עֵץ הַתְּאֵנָה עַד שֶׁקּוֹרוֹתָיו נִפְלָטוֹת מֵחָדָשׁ, וְנִסְחָף תִּשְׁעָה יָמִים אֶל אוֹגִיגְיָה שֶׁל קָלִיפְּסוֹ.</div>
+</a>
+</nav>
+<h2 class="section-heading">הַדְּמוּיוֹת הַמֶּרְכָּזִיּוֹת</h2>
+<section aria-label="הדמויות המרכזיות" class="characters-grid">
+<article class="character-card">
+<span class="character-role">הַזַּמָּרוֹת הַמְּפַתּוֹת בַּיָּם</span>
+<h3>הַסִּירֶנוֹת (Σειρῆνες)</h3>
+<p>שְׁתֵּי יֵשׁוּיוֹת־פֶּלֶא (בַּמָּסֹרֶת הַיְּוָנִית הַקְּדוּמָה נָשִׁים בַּעֲלוֹת גּוּף צִפּוֹר) הַיּוֹשְׁבוֹת בְּאָחוּ זָרוּעַ עֲצָמוֹת אָדָם. פִּתּוּיָן אֵינוֹ רַק בְּעַרְבוּת קוֹלָן אֶלָּא בַּהַבְטָחָה לִידִיעָה מְלֵאָה שֶׁל מִלְחֶמֶת טְרוֹיָה וְשֶׁל כָּל הַמִּתְרַחֵשׁ בָּאָרֶץ — מַלְכֹּדֶת מֻשְׁלֶמֶת לְסַקְרָנוּתוֹ שֶׁל אוֹדִיסֵאוּס.</p>
+</article>
+<article class="character-card">
+<span class="character-role">הַמֵּצַר הַכָּפוּל שֶׁל אֵימָה</span>
+<h3>סְקִילָה וְכָרִיבְּדִיס (Σκύλλα καὶ Χάρυβδις)</h3>
+<p>שְׁתֵּי סַכָּנוֹת מִתְנַגְּדוֹת מִשְּׁנֵי עֶבְרֵי מֵצַר צַר: סְקִילָה, מִפְלֶצֶת אַלְמוֹתִית בַּעֲלַת שֵׁשׁ רָאשִׁים וּשְׁלוֹשׁ שׁוּרוֹת שִׁנַּיִם הַחוֹטֶפֶת שִׁשָּׁה מַלָּחִים, וּמוּלָהּ כָרִיבְּדִיס הַבּוֹלַעַת וּמַקִּיאָה אֶת הַיָּם שָׁלוֹשׁ פְּעָמִים בַּיּוֹם — סֵמֶל נִצְחִי לִבְחִירָה בֵּין שְׁתֵּי רָעוֹת.</p>
+</article>
+<article class="character-card">
+<span class="character-role">דּוֹבֵר הַצֶּוֶת הַמּוֹרֵד</span>
+<h3>אֶוּרִילוֹכוֹס (Εὐρύλοχος)</h3>
+<p>סְגָנוֹ וְגִיסוֹ שֶׁל אוֹדִיסֵאוּס, הַמְּייַצֵּג אֶת תְּשִׁישׁוּת הָאָדָם הָרָגִיל מוּל הַמַּנְהִיג הַבִּלְתִּי־נִלְאֶה. הוּא כּוֹפֶה אֶת הָעֲגִינָה בִּתְרִינָאקְיָה וּמַנְהִיג אֶת שְׁחִיטַת פָּרוֹת הֵלְיוֹס בְּטַעֲנָה כִּי מָוֶת בָּרָעָב הוּא הָאַכְזָר מִכָּל הַמִּיתוֹת — וּמֵבִיא כְּלָיָה עַל הַצֶּוֶת כֻּלּוֹ.</p>
+</article>
+<article class="character-card">
+<span class="character-role">אֵל הַשֶּׁמֶשׁ הָרוֹאֶה הַכֹּל</span>
+<h3>הֵלְיוֹס וּבְנוֹתָיו (Ἥλιος)</h3>
+<p>אֵל הַשֶּׁמֶשׁ הַמֵּאִיר לָאֵלִים וְלִבְנֵי־תְּמוּתָה, שֶׁבְּנוֹתָיו פָאתוּסָה וְלַמְפֶּטְיָה רוֹעוֹת בִּתְרִינָאקְיָה אֶת שֶׁבַע עֶדְרֵי הַבָּקָר וְהַצֹּאן הַנִּצְחִיִּים שֶׁלּוֹ. מִשֶּׁנִּשְׁחֲטוּ פָּרוֹתָיו הוּא מְאַיֵּם לְהַשְׁבִּית אֶת הַיְּקוּם וּלְהָאִיר בַּשְּׁאוֹל עַד שֶׁזֵּאוּס מַעֲנִישׁ אֶת הַחַטָּאִים.</p>
+</article>
+</section>
+<h2 class="section-heading">צִירִים וְנוֹשְׂאִים מֶרְכָּזִיִּים</h2>
+<section aria-label="נושאים מרכזיים" class="themes-grid">
+<article class="theme-card">
+<h3>הַקְּשִׁירָה לַתֹּרֶן: סַקְרָנוּת מוּל שְׁלִיטָה עַצְמִית</h3>
+<p>אוֹדִיסֵאוּס מְסָרֵב לְוַתֵּר עַל הַהִזְדַּמְּנוּת לִשְׁמֹעַ אֶת הַסִּירֶנוֹת, אַךְ מַכִּיר מֵרֹאשׁ בְּמִגְבְּלוֹת כֹּחַ הָרָצוֹן הָאֱנוֹשִׁי. כְּבִילָתוֹ לַתֹּרֶן הָפְכָה בַּפִילוֹסוֹפְיָה וּבַכַּלְכָּלָה לְמָשָׁל קְלָאסִי לְ״הִתְחַיְּבוּת מֻקְדֶּמֶת״ (<em>Ulysses Pact</em>) — חָכְמָה הַמְּגֵנָה עַל הָאָדָם מִפְּנֵי חֻלְשָׁתוֹ הָעֲתִידִית.</p>
+</article>
+<article class="theme-card">
+<h3>בֵּין סְקִילָה לְכָרִיבְּדִיס: מַנְהִיגוּת בְּבְחִירָה טְרָגִית</h3>
+<p>לָרִאשׁוֹנָה בַּמַּסָּע אֵין תַּחְבּוּלָה שֶׁתַּצִּיל אֶת כֻּלָּם: קִירְקֵה אוֹמֶרֶת בִּמְפֹרָשׁ שֶׁמּוּטָב לְאַבֵּד שִׁשָּׁה מִלְּאַבֵּד אֶת כָּל הַצֶּוֶת. אוֹדִיסֵאוּס מַסְתִּיר אֶת סְקִילָה מֵרֵעָיו פֶּן יִשְׁתַּתְּקוּ מֵאֵימָה, וּמִתְחַמֵּשׁ לַשָּׁוְא בְּרֶפְלֶקְס הֵרוֹאִי שֶׁמֻּכְרָח לְהִכָּנַע לְרָעָה אַלְמוֹתִית.</p>
+</article>
+<article class="theme-card">
+<h3>״אָטַסְתַלְיָה״: הַחֵטְא הַיָּדוּעַ מֵרֹאשׁ בִּתְרִינָאקְיָה</h3>
+<p>שְׁחִיטַת פָּרוֹת הֵלְיוֹס הִיא הָאֵרוּעַ שֶׁבּוֹ פָּתְחָה הָאוֹדִיסֵאָה כֻּלָּהּ (שִׁיר 1, שׁוּרוֹת 7–9): ״כִּי בְּאִוַּלְתָּם הֵם אָבְדוּ״ (<em>ἀτασθαλίῃσιν</em>). כָּאן חוֹשֵׂף הוֹמֵרוֹס אֶת הַמֻּרְכָּבוּת הָאֱנוֹשִׁית — זֶה אֵינוֹ רֹעַ סְתָמִי אֶלָּא שְׁבִירָה תַּחַת חֹדֶשׁ שֶׁל רָעָב, הַמְּחֻפָּה בְּטֶקֶס זֶבַח מְזֻיָּף שֶׁל עָלֵי אַלּוֹן וּמַיִם.</p>
+</article>
+<article class="theme-card">
+<h3>סְגִירַת הַמַּעְגָּל: מִסִּפּוּרֵי הַנְּדוּדִים אֶל אוֹגִיגְיָה</h3>
+<p>בְּשׁוּרוֹת 447–453 מַשְׁלִים אוֹדִיסֵאוּס אֶת הַפְּלַשְׁבֶּק הָאָרֹךְ שֶׁל שִׁירִים 9–12 וּמַגִּיעַ אֶל אִי קָלִיפְּסוֹ, שֶׁעָלָיו כְּבָר סִפֵּר בְּשִׁיר 7. בְּדַקּוּת מְבַדַּחַת הוּא מְסָרֵב לַחֲזֹר עַל דְּבָרִים שֶׁכְּבָר סֻפְּרוּ — וּמַחֲזִיר אֶת הָאֶפּוֹס אֶל הַהוֹוֶה וְאֶל הַשִּׁיבָה הַמַּמָּשִׁית לְאִיתָקָה בְּשִׁיר 13.</p>
+</article>
+</section>
+<nav aria-label="ניווט בין עמודים" class="chapter-nav">
+<a aria-label="חזרה אל שיר אחד־עשר — עמוד 9" class="nav-btn" href="../book-11/page-09.html" title="חזרה אל שיר אחד־עשר — עמוד 9">
+<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+</a>
+<a aria-label="המשך אל שיר שנים־עשר — עמוד 1" class="nav-btn" href="page-01.html" title="המשך אל שיר שנים־עשר — עמוד 1">
+<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg>
+</a>
+</nav>
+<p class="footer-note">הָאוֹדִיסֵאָה לְהוֹמֵרוֹס — סֵפֶר מְאֻיָּר וּמְבֹאָר · תַּרְגּוּם יָשִׁיר מִן הַמָּקוֹר הַיְּוָנִי הָעַתִּיק</p>
+</main>
+<div aria-label="תצוגה מוגדלת" aria-modal="true" class="lightbox" id="diagramLightbox" role="dialog">
+<button aria-label="סגירה" class="lightbox-close" id="closeLightbox" type="button">×</button>
+<div class="lightbox-inner">
+<div class="diagram-stage" id="lightboxStage"></div>
+</div>
+</div>
+<script>
+    (function () {
+      const trigger = document.getElementById('diagramTrigger');
+      const lightbox = document.getElementById('diagramLightbox');
+      const stage = document.getElementById('lightboxStage');
+      const closeBtn = document.getElementById('closeLightbox');
+      if (!trigger || !lightbox || !stage) return;
+
+      function openBox() {
+        stage.innerHTML = trigger.innerHTML;
+        lightbox.classList.add('open');
+      }
+      function closeBox() {
+        lightbox.classList.remove('open');
+      }
+
+      trigger.addEventListener('click', openBox);
+      trigger.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openBox(); }
+      });
+      if (closeBtn) closeBtn.addEventListener('click', closeBox);
+      lightbox.addEventListener('click', function (e) {
+        if (e.target === lightbox) closeBox();
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') closeBox();
+      });
+    })();
+  </script>
+<script data-root="../" src="../assets/js/site-nav.js?v=11"></script>
+</body>
+</html>

@@ -567,6 +567,49 @@
           "path": "book-11/page-09.html"
         }
       ]
+    },
+    {
+      "num": 12,
+      "slug": "book-12",
+      "title": "שִׁיר שְׁנֵים־עָשָׂר (μ – מוּ)",
+      "intro": "book-12/index.html",
+      "pages": [
+        {
+          "num": 1,
+          "title": "קְבוּרַת אֶלְפֵּנוֹר, מִשְׁתֵּה קִירְקֵה וְאַזְהָרוֹת הַסִּירֶנוֹת וְהַפְּלַנְקְטוֹת",
+          "path": "book-12/page-01.html"
+        },
+        {
+          "num": 2,
+          "title": "תֵּאוּר סְקִילָה וְכָרִיבְּדִיס וְאַזְהָרַת אִי הַשֶּׁמֶשׁ",
+          "path": "book-12/page-02.html"
+        },
+        {
+          "num": 3,
+          "title": "הַהַפְלָגָה מֵאַיָּאיָה וְשִׁירַת הַסִּירֶנוֹת",
+          "path": "book-12/page-03.html"
+        },
+        {
+          "num": 4,
+          "title": "בֵּין סְקִילָה לְכָרִיבְּדִיס: חֲטִיפַת שֵׁשֶׁת הָרֵעִים",
+          "path": "book-12/page-04.html"
+        },
+        {
+          "num": 5,
+          "title": "הָאִי תְּרִינָאקְיָה, מֶרֶד אֶוּרִילוֹכוֹס וּשְׁבוּעַת הָרֵעִים",
+          "path": "book-12/page-05.html"
+        },
+        {
+          "num": 6,
+          "title": "הָרָעָב, שְׁחִיטַת פָּרוֹת הֵלְיוֹס וְזַעַם הַשֶּׁמֶשׁ בָּאוֹלִימְפּוּס",
+          "path": "book-12/page-06.html"
+        },
+        {
+          "num": 7,
+          "title": "בְּרַק זֵאוּס, טְבִיעַת הַצֶּוֶת, עֵץ הַתְּאֵנָה וְהַגָּעָה לְאוֹגִיגְיָה",
+          "path": "book-12/page-07.html"
+        }
+      ]
     }
   ]
 };
@@ -1047,7 +1090,7 @@
     const pMorph = window.OdyMorph ? Promise.resolve() : loadScript('assets/js/hebrew-morph.js?v=2');
     searchBundlePromise = pMorph
       .then(() => window.OdySearch ? Promise.resolve() : loadScript('assets/js/search-engine.js?v=2'))
-      .then(() => window.__ODY_SEARCH_DB__ ? Promise.resolve() : loadScript('assets/js/search-index.js?v=4'));
+      .then(() => window.__ODY_SEARCH_DB__ ? Promise.resolve() : loadScript('assets/js/search-index.js?v=5'));
     return searchBundlePromise;
   };
 
