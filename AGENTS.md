@@ -28,8 +28,10 @@ https://barelp.github.io/odyssey-heb/
   - עמוד החיפוש המלא נמצא ב־`search.html` (אין תיבת חיפוש נפרדת בשער `index.html`).
   - **בכל שינוי תוכן** (שירה, ביאורים, כותרות, תגיות, מבואות, אודות, תיקוני ניקוד/כתיב, שינוי מבנה HTML או הוספת שיר/עמוד חדש), יש להריץ `python3 scripts/build_search_index.py` כדי לבנות מחדש את אינדקס החיפוש (`assets/js/search-index.js`) ולוודא תקינות (`node scripts/test_search.mjs`). פירוט מבנה בסיס הנתונים ב־`data/search-db-schema.md`.
 - **מפתח השמות ומפתח המקומות:**
-  - קובצי המקור העריכתיים הם `data/characters.json` (דמויות) ו־`data/places.json` (מקומות): השמות מנוקדים, ההסבר הקצר ללא ניקוד, וההפניות הן לשירת העמודים בלבד (ללא ביאורים).
-  - העמודים הסטטיים `names.html` ו־`places.html` (וקובצי הנתונים `assets/js/names-data.js`, `assets/js/places-data.js`) נוצרים אוטומטית ע״י `python3 scripts/build_indexes.py`.
-  - **בכל הוספת שיר חדש (14–24):** יש להריץ `python3 scripts/build_indexes.py --discover` כדי לעדכן אוטומטית הפניות קיימות ולאתר שמות ומקומות חדשים להוספה ל־JSON, לאחר מכן לבנות מחדש (`python3 scripts/build_indexes.py`) ולוודא תקינות (`node scripts/test_indexes.mjs`).
-  - קישורים למפתחות נמצאים בתפריט/תוכן העניינים בלבד (`assets/js/site-nav.js`, `data/toc.json`, ואזור תוכן העניינים ב־`index.html`), לא בבאנרים העליונים.
-
+  - קובצי המקור העריכתיים הם `data/characters.json` (דמויות) ו־`data/places.json` (מקומות): השמות מנוקדים, ההסבר הקצר ללא ניקוד, וההפניות הן לטקסט השירה בלבד (`.verse-line`, ללא ביאורים וללא מבואות).
+  - העמודים הסטטיים `names.html` ו־`places.html` (וקובצי הנתונים `assets/js/names-data.js`, `assets/js/places-data.js`) נוצרים אוטומטית ע״י `python3 scripts/build_indexes.py` (אין לערוך אותם ידנית).
+  - **חובת עדכון אחרי כל עדכון בשירים** (הוספת שיר חדש, הוספה או שינוי עמודים, תיקון ניקוד/איות בטקסט השירה או שינוי מספור שורות):
+    1. מריצים `python3 scripts/build_indexes.py --discover` כדי לעדכן אוטומטית את כל ההפניות הקיימות ולאתר שמות ומקומות חדשים שהופיעו בשירה וטרם הוגדרו.
+    2. מוסיפים ל־`data/characters.json` ו־`data/places.json` כל דמות או מקום ששמם מופיע בפועל בטקסט השירה (שם מנוקד + הסבר קצר ללא ניקוד; בשמות דו־משמעיים משתמשים ב־`pointedForms` או `excludePhrases` למניעת התאמות שווא).
+    3. מריצים מחדש `python3 scripts/build_indexes.py` ומאמתים תקינות באמצעות `node scripts/test_indexes.mjs` (ובנוסף מריצים `python3 scripts/build_search_index.py` ו־`node scripts/test_search.mjs`).
+  - קישורים למפתחות נמצאים בתפריט/תוכן העניינים בלבד (`assets/js/site-nav.js`, `data/toc.json`, ואזור תוכן העניינים ב־`index.html`), ולא בבאנרים העליונים.
