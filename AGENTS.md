@@ -27,4 +27,9 @@ https://barelp.github.io/odyssey-heb/
   - כפתור החיפוש הצף (לצד כפתור תוכן העניינים) נטען דרך `assets/js/site-nav.js` וטוען עצלנית (ללא `fetch`) את `assets/js/hebrew-morph.js`, `assets/js/search-engine.js` ו־`assets/js/search-index.js`.
   - עמוד החיפוש המלא נמצא ב־`search.html` (אין תיבת חיפוש נפרדת בשער `index.html`).
   - **בכל שינוי תוכן** (שירה, ביאורים, כותרות, תגיות, מבואות, אודות, תיקוני ניקוד/כתיב, שינוי מבנה HTML או הוספת שיר/עמוד חדש), יש להריץ `python3 scripts/build_search_index.py` כדי לבנות מחדש את אינדקס החיפוש (`assets/js/search-index.js`) ולוודא תקינות (`node scripts/test_search.mjs`). פירוט מבנה בסיס הנתונים ב־`data/search-db-schema.md`.
+- **מפתח השמות ומפתח המקומות:**
+  - קובצי המקור העריכתיים הם `data/characters.json` (דמויות) ו־`data/places.json` (מקומות): השמות מנוקדים, ההסבר הקצר ללא ניקוד, וההפניות הן לשירת העמודים בלבד (ללא ביאורים).
+  - העמודים הסטטיים `names.html` ו־`places.html` (וקובצי הנתונים `assets/js/names-data.js`, `assets/js/places-data.js`) נוצרים אוטומטית ע״י `python3 scripts/build_indexes.py`.
+  - **בכל הוספת שיר חדש (14–24):** יש להריץ `python3 scripts/build_indexes.py --discover` כדי לעדכן אוטומטית הפניות קיימות ולאתר שמות ומקומות חדשים להוספה ל־JSON, לאחר מכן לבנות מחדש (`python3 scripts/build_indexes.py`) ולוודא תקינות (`node scripts/test_indexes.mjs`).
+  - קישורים למפתחות נמצאים בתפריט/תוכן העניינים בלבד (`assets/js/site-nav.js`, `data/toc.json`, ואזור תוכן העניינים ב־`index.html`), לא בבאנרים העליונים.
 

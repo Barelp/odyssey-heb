@@ -77,6 +77,18 @@
           "path": "about.html#contact"
         }
       ]
+    },
+    {
+      "slug": "names",
+      "title": "מַפְתֵּחַ הַשֵּׁמוֹת וְהַדְּמֻיּוֹת",
+      "path": "names.html",
+      "sections": []
+    },
+    {
+      "slug": "places",
+      "title": "מַפְתֵּחַ הַמְּקוֹמוֹת וְהָאֲתָרִים",
+      "path": "places.html",
+      "sections": []
     }
   ],
   "books": [
