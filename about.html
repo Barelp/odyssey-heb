@@ -286,6 +286,239 @@
       transform: translateY(-1px);
     }
 
+    /* סעיף צור קשר ומשוב */
+    .contact-card {
+      background: linear-gradient(to left, var(--bg-card), #f5efe3);
+      border: 1px solid var(--border-subtle);
+      border-right: 6px solid var(--accent-olive);
+      border-top: 3px solid var(--accent-gold);
+      border-radius: 12px;
+      padding: 1.65rem 1.9rem;
+      box-shadow: 0 5px 16px rgba(35, 29, 24, 0.06);
+      scroll-margin-top: 6.5rem;
+    }
+
+    .contact-card p {
+      font-size: 0.98rem;
+      color: var(--ink-secondary);
+      margin-bottom: 1rem;
+    }
+
+    .contact-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.85rem;
+      padding-top: 0.85rem;
+      border-top: 1px dashed var(--border-subtle);
+    }
+
+    .contact-cta-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background-color: var(--accent-olive);
+      color: #fcf9f2;
+      text-decoration: none;
+      border: 1.5px solid var(--accent-gold);
+      border-radius: 8px;
+      padding: 0.55rem 1.2rem;
+      font-size: 0.95rem;
+      font-weight: 700;
+      box-shadow: 0 3px 10px rgba(74, 93, 78, 0.22);
+      transition: background-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .contact-cta-btn:hover {
+      background-color: #5a705f;
+      transform: translateY(-1px);
+    }
+
+    .contact-secondary-link {
+      color: var(--accent-terracotta);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      border-bottom: 1px dashed var(--accent-gold);
+      padding-bottom: 1px;
+    }
+
+    .contact-secondary-link:hover {
+      border-bottom-style: solid;
+    }
+
+    /* מודאל צור קשר ב־about.html */
+    .ody-contact-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 980;
+      background: rgba(20, 16, 13, 0.62);
+      padding: 20px 14px;
+      align-items: center;
+      justify-content: center;
+      direction: rtl;
+      font-family: 'Heebo', sans-serif;
+    }
+    .ody-contact-overlay.open { display: flex; }
+    .ody-contact-modal {
+      width: min(560px, 100%);
+      max-height: 92vh;
+      overflow-y: auto;
+      background: var(--bg-card);
+      color: var(--ink-primary);
+      border: 2px solid var(--accent-gold);
+      border-radius: 14px;
+      box-shadow: 0 20px 56px rgba(0, 0, 0, 0.38);
+      display: flex;
+      flex-direction: column;
+    }
+    .ody-contact-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 1rem 1.25rem;
+      background: linear-gradient(135deg, #2b211a 0%, #3e2f24 100%);
+      color: #f4dfb6;
+      border-bottom: 3px solid var(--accent-gold);
+      border-radius: 12px 12px 0 0;
+    }
+    .ody-contact-head .ody-contact-title {
+      margin: 0;
+      font-family: 'Frank Ruhl Libre', serif;
+      font-size: 1.32rem;
+      font-weight: 700;
+      color: #f4dfb6;
+    }
+    .ody-contact-close {
+      background: rgba(255, 255, 255, 0.08);
+      color: #f4dfb6;
+      border: 1px solid var(--accent-gold);
+      border-radius: 6px;
+      padding: 0.2rem 0.62rem;
+      cursor: pointer;
+      font-size: 1rem;
+      line-height: 1.3;
+    }
+    .ody-contact-close:hover { background: var(--accent-terracotta); color: var(--bg-card); }
+    .ody-contact-body {
+      padding: 1.15rem 1.25rem 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+    .ody-contact-lead {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--ink-secondary);
+      line-height: 1.6;
+    }
+    .ody-contact-label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--ink-primary);
+      margin-bottom: 0.35rem;
+    }
+    .ody-contact-cats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+    .ody-contact-cat {
+      background: var(--bg-sidebar);
+      color: var(--ink-primary);
+      border: 1px solid var(--border-subtle);
+      border-radius: 999px;
+      padding: 0.32rem 0.82rem;
+      font-family: 'Heebo', sans-serif;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .ody-contact-cat:hover { border-color: var(--accent-gold); background: var(--highlight-bg); }
+    .ody-contact-cat.active {
+      background: var(--accent-terracotta);
+      color: var(--bg-card);
+      border-color: var(--accent-terracotta);
+    }
+    .ody-contact-input,
+    .ody-contact-textarea {
+      width: 100%;
+      font-family: 'Heebo', sans-serif;
+      font-size: 0.94rem;
+      color: var(--ink-primary);
+      background: #fffdf9;
+      border: 1.5px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 0.58rem 0.78rem;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .ody-contact-input:focus,
+    .ody-contact-textarea:focus {
+      outline: none;
+      border-color: var(--accent-gold);
+      box-shadow: 0 0 0 3px rgba(176, 131, 56, 0.22);
+    }
+    .ody-contact-textarea {
+      min-height: 108px;
+      resize: vertical;
+      line-height: 1.6;
+    }
+    .ody-contact-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding-top: 0.35rem;
+    }
+    .ody-contact-submit {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      background: var(--accent-terracotta);
+      color: var(--bg-card);
+      text-decoration: none;
+      border: 1.5px solid var(--accent-gold);
+      border-radius: 8px;
+      padding: 0.62rem 1.2rem;
+      font-family: 'Heebo', sans-serif;
+      font-size: 0.94rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(139, 58, 43, 0.22);
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+    .ody-contact-submit:hover { background: #a34534; transform: translateY(-1px); }
+    .ody-contact-direct {
+      color: var(--accent-olive);
+      font-size: 0.84rem;
+      font-weight: 600;
+      text-decoration: none;
+      border-bottom: 1px dashed var(--accent-olive);
+    }
+    .ody-contact-direct:hover { color: var(--accent-terracotta); border-bottom-color: var(--accent-terracotta); border-bottom-style: solid; }
+    .ody-contact-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      font-size: 0.79rem;
+      color: var(--ink-secondary);
+      border-top: 1px dashed var(--border-subtle);
+      padding-top: 0.65rem;
+    }
+    .ody-contact-status {
+      color: var(--accent-olive);
+      font-weight: 700;
+      min-height: 1.2em;
+    }
+
     /* מד התקדמות */
     .progress-panel {
       background: var(--bg-card);
@@ -715,6 +948,23 @@
       </article>
     </div>
 
+    <!-- צור קשר ומשוב -->
+    <div class="section-heading" id="contact">
+      <span class="badge">צוּר קֶשֶׁר וּמָשׁוֹב</span>
+      <h2>דִּוּוּחַ עַל טָעוּיוֹת וְהַצָּעוֹת בְּ־GitHub</h2>
+    </div>
+
+    <section class="contact-card" aria-label="צור קשר ופתיחת פנייה ב־GitHub">
+      <p>
+        מְצָאתֶם טָעוּת בַּנִּקּוּד, בַּתַּרְגּוּם אוֹ בְּבֵאוּר, נִתְקַלְתֶּם בְּתַקָּלָה טֶכְנִית אוֹ שֶׁיֵּשׁ לָכֶם הַצָּעָה לְשִׁפּוּר הַמַּהֲדוּרָה?
+        נִתָּן לִפְתֹּחַ פְּנִיָּה (Issue) בְּמַאֲגַר הַפְּרוֹיֶקְט בְּ־GitHub יְשִׁירוֹת מִכָּאן, בְּאֶמְצָעוּת טֹפֶס קָצָר שֶׁיָּכִין אֶת הַפְּנִיָּה עֲבוּרְכֶם.
+      </p>
+      <div class="contact-actions">
+        <a class="contact-cta-btn" id="odyOpenContactBtn" href="https://github.com/Barelp/odyssey-heb/issues/new" target="_blank" rel="noopener noreferrer">✉️ צוּר קֶשֶׁר — פְּתִיחַת Issue בְּ־GitHub ↗</a>
+        <a class="contact-secondary-link" href="https://github.com/Barelp/odyssey-heb/issues" target="_blank" rel="noopener noreferrer">צְפִיָּה בִּפְנִיּוֹת קַיָּמוֹת בְּ־GitHub ↗</a>
+      </div>
+    </section>
+
     <!-- כפתורי ניווט תחתונים -->
     <nav class="chapter-nav" aria-label="ניווט בין עמודים">
       <a class="nav-btn" href="intro.html" aria-label="חזרה אל מבוא כללי לאודיסאה" title="חזרה אל מבוא כללי לאודיסאה">
@@ -726,7 +976,159 @@
     </nav>
   </main>
 
+  <div class="ody-contact-overlay" id="odyContactOverlay" role="dialog" aria-modal="true" aria-labelledby="odyContactHeading">
+    <div class="ody-contact-modal">
+      <div class="ody-contact-head">
+        <div class="ody-contact-title" id="odyContactHeading" role="heading" aria-level="3">✉️ צור קשר — פתיחת פנייה ב־GitHub</div>
+        <button type="button" class="ody-contact-close" id="odyContactClose" aria-label="סגור חלון צור קשר">✕</button>
+      </div>
+      <form class="ody-contact-body" id="odyContactForm">
+        <div class="ody-contact-lead">
+          מצאתם טעות בניקוד או בתרגום, תקלה טכנית, או שיש לכם הצעה לשיפור המהדורה?
+          מלאו את הפרטים ונפתח עבורכם Issue מוכן במאגר הפרויקט ב־GitHub.
+        </div>
+        <div>
+          <span class="ody-contact-label">סוג הפנייה</span>
+          <div class="ody-contact-cats" role="group" aria-label="סוג הפנייה">
+            <button type="button" class="ody-contact-cat active" data-cat-id="content" aria-pressed="true">תיקון טקסט / ניקוד / ביאור</button>
+            <button type="button" class="ody-contact-cat" data-cat-id="bug" aria-pressed="false">דיווח על תקלה באתר</button>
+            <button type="button" class="ody-contact-cat" data-cat-id="enhancement" aria-pressed="false">הצעה לשיפור</button>
+            <button type="button" class="ody-contact-cat" data-cat-id="question" aria-pressed="false">שאלה / משוב כללי</button>
+          </div>
+        </div>
+        <div>
+          <label class="ody-contact-label" for="odyContactTitle">נושא (רשות)</label>
+          <input type="text" id="odyContactTitle" class="ody-contact-input" placeholder="לדוגמה: תיקון ניקוד או הצעה לביאור..." autocomplete="off" />
+        </div>
+        <div>
+          <label class="ody-contact-label" for="odyContactLocation">מיקום באתר (רשות)</label>
+          <input type="text" id="odyContactLocation" class="ody-contact-input" placeholder="לדוגמה: שיר 5, עמוד 3, שורה 142" autocomplete="off" />
+        </div>
+        <div>
+          <label class="ody-contact-label" for="odyContactDetails">פירוט (רשות)</label>
+          <textarea id="odyContactDetails" class="ody-contact-textarea" placeholder="ציינו את ההערה, התיקון או ההצעה..."></textarea>
+        </div>
+        <div class="ody-contact-actions">
+          <a class="ody-contact-submit" id="odyContactSubmitLink" href="https://github.com/Barelp/odyssey-heb/issues/new" target="_blank" rel="noopener noreferrer">פתיחת Issue ב־GitHub ↗</a>
+          <a class="ody-contact-direct" href="https://github.com/Barelp/odyssey-heb/issues/new" target="_blank" rel="noopener noreferrer">או פתיחת Issue ריק ישירות ↗</a>
+        </div>
+        <div class="ody-contact-foot">
+          <span>פתיחת פנייה ב־GitHub דורשת חשבון GitHub (חינמי).</span>
+          <span class="ody-contact-status" id="odyContactStatus" aria-live="polite"></span>
+        </div>
+      </form>
+    </div>
+  </div>
 
-  <script src="assets/js/site-nav.js?v=11" data-root=""></script>
+  <script>
+    (function () {
+      const GITHUB_ISSUES_NEW_URL = 'https://github.com/Barelp/odyssey-heb/issues/new';
+      const CATEGORIES = {
+        content: { label: 'תיקון טקסט / ניקוד / ביאור', prefix: '[תוכן/ניקוד]', ghLabel: 'documentation' },
+        bug: { label: 'דיווח על תקלה באתר', prefix: '[תקלה]', ghLabel: 'bug' },
+        enhancement: { label: 'הצעה לשיפור', prefix: '[הצעה]', ghLabel: 'enhancement' },
+        question: { label: 'שאלה / משוב כללי', prefix: '[משוב]', ghLabel: 'question' }
+      };
+
+      const openBtn = document.getElementById('odyOpenContactBtn');
+      const overlay = document.getElementById('odyContactOverlay');
+      const closeBtn = document.getElementById('odyContactClose');
+      const form = document.getElementById('odyContactForm');
+      const titleInput = document.getElementById('odyContactTitle');
+      const locationInput = document.getElementById('odyContactLocation');
+      const detailsInput = document.getElementById('odyContactDetails');
+      const submitLink = document.getElementById('odyContactSubmitLink');
+      const statusEl = document.getElementById('odyContactStatus');
+      const catButtons = overlay.querySelectorAll('.ody-contact-cat');
+      let selectedCat = CATEGORIES.content;
+
+      const buildGitHubIssueUrl = () => {
+        const rawTitle = titleInput.value.trim();
+        const rawLocation = locationInput.value.trim();
+        const rawDetails = detailsInput.value.trim();
+        const fullTitle = `${selectedCat.prefix} ${rawTitle || 'פנייה מאתר האודיסאה'}`;
+
+        const bodyParts = [`**סוג הפנייה:** ${selectedCat.label}`];
+        if (rawLocation) bodyParts.push(`**מיקום באתר:** ${rawLocation}`);
+        bodyParts.push('');
+        bodyParts.push('### פירוט');
+        bodyParts.push(rawDetails || '<!-- כתבו כאן את ההערה, התיקון או ההצעה -->');
+
+        let bodyText = bodyParts.join('\n');
+        if (bodyText.length > 3500) {
+          bodyText = bodyText.slice(0, 3500) + '\n\n…(קוצר אוטומטית)';
+        }
+
+        const params = new URLSearchParams();
+        params.set('title', fullTitle);
+        params.set('body', bodyText);
+        if (selectedCat.ghLabel) params.set('labels', selectedCat.ghLabel);
+        return `${GITHUB_ISSUES_NEW_URL}?${params.toString()}`;
+      };
+
+      const syncHref = () => {
+        submitLink.href = buildGitHubIssueUrl();
+      };
+
+      const openModal = () => {
+        statusEl.textContent = '';
+        syncHref();
+        overlay.classList.add('open');
+        titleInput.focus();
+      };
+
+      const closeModal = () => {
+        overlay.classList.remove('open');
+      };
+
+      openBtn.addEventListener('click', (e) => {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+        e.preventDefault();
+        openModal();
+      });
+
+      closeBtn.addEventListener('click', closeModal);
+      overlay.addEventListener('click', (e) => {
+        if (e.target === overlay) closeModal();
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && overlay.classList.contains('open')) closeModal();
+      });
+
+      catButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const found = CATEGORIES[btn.getAttribute('data-cat-id')];
+          if (!found) return;
+          selectedCat = found;
+          catButtons.forEach((b) => {
+            const isActive = b === btn;
+            b.classList.toggle('active', isActive);
+            b.setAttribute('aria-pressed', String(isActive));
+          });
+          syncHref();
+        });
+      });
+
+      titleInput.addEventListener('input', syncHref);
+      locationInput.addEventListener('input', syncHref);
+      detailsInput.addEventListener('input', syncHref);
+
+      submitLink.addEventListener('click', () => {
+        syncHref();
+        statusEl.textContent = 'טופס Issue נפתח בכרטיסייה חדשה ✓';
+      });
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        syncHref();
+        submitLink.click();
+      });
+
+      syncHref();
+    })();
+  </script>
+
+  <script src="assets/js/site-nav.js?v=12" data-root=""></script>
 </body>
 </html>
