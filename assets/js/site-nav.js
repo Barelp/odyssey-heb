@@ -615,6 +615,49 @@
           "path": "book-12/page-07.html"
         }
       ]
+    },
+    {
+      "num": 13,
+      "slug": "book-13",
+      "title": "שִׁיר שְׁלֹשָׁה־עָשָׂר (ν – נוּ)",
+      "intro": "book-13/index.html",
+      "pages": [
+        {
+          "num": 1,
+          "title": "פְּרֵדָה מֵאַרְמוֹן הַפַּאיָאקִים: מַתְּנוֹת הַפְּרֵדָה, דִּמּוּי הַחוֹרֵשׁ וְבִרְכַּת אֲרֵטָה",
+          "path": "book-13/page-01.html"
+        },
+        {
+          "num": 2,
+          "title": "הַהַפְלָגָה בַּשֵּׁנָה, נְמַל פּוֹרְקִיס, מְעָרַת הַנִּימְפוֹת וְהַנְּחִיתָה בְּאִיתָקָה",
+          "path": "book-13/page-02.html"
+        },
+        {
+          "num": 3,
+          "title": "זַעַם פּוֹסֵידוֹן, הִתְאַבְּנוּת סְפִינַת הַפַּאיָאקִים וּנְבוּאַת אַלְקִינוֹאוֹס",
+          "path": "book-13/page-03.html"
+        },
+        {
+          "num": 4,
+          "title": "הַיְּקִיצָה בָּעֲרָפֶל, קִינַת אוֹדִיסֵאוּס וְהַמִּפְגָּשׁ עִם ״הָרוֹעֶה הַצָּעִיר״",
+          "path": "book-13/page-04.html"
+        },
+        {
+          "num": 5,
+          "title": "״הַשֶּׁקֶר הַכְּרֵתִי״ הָרִאשׁוֹן, חִיּוּךְ אַתֵנָה וְהִתְגַּלּוּת הָאֵלָה",
+          "path": "book-13/page-05.html"
+        },
+        {
+          "num": 6,
+          "title": "פִּזּוּר הָעֲרָפֶל, נְשִׁיקַת אַדְמַת אִיתָקָה וְהַטְמָנַת הָאוֹצָרוֹת בַּמְּעָרָה",
+          "path": "book-13/page-06.html"
+        },
+        {
+          "num": 7,
+          "title": "מוֹעֶצֶת עֵץ הַזַּיִת, תָּכְנִית הַנְּקָמָה וְהַתַּחְפֹּשֶׂת לְקַבְּצָן זָקֵן",
+          "path": "book-13/page-07.html"
+        }
+      ]
     }
   ]
 };
@@ -1095,7 +1138,7 @@
     const pMorph = window.OdyMorph ? Promise.resolve() : loadScript('assets/js/hebrew-morph.js?v=2');
     searchBundlePromise = pMorph
       .then(() => window.OdySearch ? Promise.resolve() : loadScript('assets/js/search-engine.js?v=2'))
-      .then(() => window.__ODY_SEARCH_DB__ ? Promise.resolve() : loadScript('assets/js/search-index.js?v=5'));
+      .then(() => window.__ODY_SEARCH_DB__ ? Promise.resolve() : loadScript('assets/js/search-index.js?v=6'));
     return searchBundlePromise;
   };
 
