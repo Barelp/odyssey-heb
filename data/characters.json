@@ -3,26 +3,33 @@
     "title": "מַפְתֵּחַ הַשֵּׁמוֹת וְהַדְּמֻיּוֹת",
     "subtitle": "מפתח אלפביתי של הדמויות, האלים, הגיבורים והישויות המיתיות המופיעים בשירת האודיסאה, עם הסבר קצר והפניות מדויקות לשיר ולעמוד.",
     "categories": [
-      { "id": "gods", "label": "אלים וטיטאנים" },
-      { "id": "ithaca", "label": "בית איתקה והמחזרים" },
-      { "id": "heroes", "label": "גיבורי טרויה והאכאים" },
-      { "id": "hosts", "label": "מארחים ודמויות במסע" },
-      { "id": "mythic", "label": "נימפות, מפלצות וישויות" },
-      { "id": "underworld", "label": "רוחות השאול וגיבורי קדם" }
+      {
+        "id": "gods",
+        "label": "אלים וטיטאנים"
+      },
+      {
+        "id": "ithaca",
+        "label": "בית איתקה והמחזרים"
+      },
+      {
+        "id": "heroes",
+        "label": "גיבורי טרויה והאכאים"
+      },
+      {
+        "id": "hosts",
+        "label": "מארחים ודמויות במסע"
+      },
+      {
+        "id": "mythic",
+        "label": "נימפות, מפלצות וישויות"
+      },
+      {
+        "id": "underworld",
+        "label": "רוחות השאול וגיבורי קדם"
+      }
     ]
   },
   "entries": [
-    {
-      "id": "agamemnon",
-      "name": "אֲגַמֶמְנוֹן",
-      "sortKey": "אגממנון",
-      "greek": "Ἀγαμέμνων",
-      "category": "heroes",
-      "summary": "מלך מיקנה ובן אטראוס, המפקד העליון של צבא היוונים במלחמת טרויה ואחיו של מנלאוס. בשובו הביתה נרצח בבגידה בידי אשתו קליטמנסטרה ומאהבה איגיסתוס, וסיפורו משמש באודיסאה דוגמה מנוגדת לגורלו של אודיסאוס.",
-      "match": { "forms": ["אגממנון", "אגאממנון"] },
-      "searchQuery": "אגממנון",
-      "related": ["menelaus", "clytemnestra", "aegisthus", "orestes"]
-    },
     {
       "id": "eos",
       "name": "אֵאוֹס",
@@ -30,9 +37,38 @@
       "greek": "Ἠώς",
       "category": "gods",
       "summary": "אלת השחר (״ורדת־האצבעות״), הקמה מדי בוקר ממיטתה שלצד טיתונוס כדי להביא אור לבני האדם ולאלים. שמה פותח אצל הומרוס ימים חדשים במסעו של אודיסאוס.",
-      "match": { "forms": ["אאוס"] },
+      "match": {
+        "forms": [
+          "אאוס"
+        ]
+      },
       "searchQuery": "אאוס",
-      "related": ["tithonus", "orion", "helios"]
+      "related": [
+        "tithonus",
+        "orion",
+        "helios"
+      ]
+    },
+    {
+      "id": "agamemnon",
+      "name": "אֲגַמֶמְנוֹן",
+      "sortKey": "אגממנון",
+      "greek": "Ἀγαμέμνων",
+      "category": "heroes",
+      "summary": "מלך מיקנה ובן אטראוס, המפקד העליון של צבא היוונים במלחמת טרויה ואחיו של מנלאוס. בשובו הביתה נרצח בבגידה בידי אשתו קליטמנסטרה ומאהבה איגיסתוס, וסיפורו משמש באודיסאה דוגמה מנוגדת לגורלו של אודיסאוס.",
+      "match": {
+        "forms": [
+          "אגממנון",
+          "אגאממנון"
+        ]
+      },
+      "searchQuery": "אגממנון",
+      "related": [
+        "menelaus",
+        "clytemnestra",
+        "aegisthus",
+        "orestes"
+      ]
     },
     {
       "id": "odysseus",
@@ -41,9 +77,19 @@
       "greek": "Ὀδυσσεύς",
       "category": "ithaca",
       "summary": "מלך איתקה וגיבור האודיסאה, בנם של לארטס ואנטיקליאה, בעלה של פנלופה ואבי טלמאכוס. נודע בתבונתו ובעורמתו (״רב־התחבולות״), הגה את תחבולת סוס העץ בטרויה ונדד עשר שנים בים עד שובו למולדתו.",
-      "match": { "forms": ["אודיסאוס", "אודיסיאוס"] },
+      "match": {
+        "forms": [
+          "אודיסאוס",
+          "אודיסיאוס"
+        ]
+      },
       "searchQuery": "אודיסאוס",
-      "related": ["penelope", "telemachus", "athena", "laertes"]
+      "related": [
+        "penelope",
+        "telemachus",
+        "athena",
+        "laertes"
+      ]
     },
     {
       "id": "otos",
@@ -52,9 +98,17 @@
       "greek": "Ὦτος",
       "category": "underworld",
       "summary": "אחד משני הענקים התאומים (יחד עם אחיו אפיאלטס), בניהם של איפימדיאה ופוסידון. האחים איימו להערים הרים ולהסתער על האולימפוס, עד שאפולון קטל אותם בנעוריהם.",
-      "match": { "forms": ["אוטוס"] },
+      "match": {
+        "forms": [
+          "אוטוס"
+        ]
+      },
       "searchQuery": "אוטוס",
-      "related": ["ephialtes", "iphimedeia", "aloeus"]
+      "related": [
+        "ephialtes",
+        "iphimedeia",
+        "aloeus"
+      ]
     },
     {
       "id": "oedipus",
@@ -63,9 +117,37 @@
       "greek": "Οἰδίπους",
       "category": "underworld",
       "summary": "מלך תבי הטראגי שהרג בשגגה את אביו ונשא את אמו אפיקסטה (יוקסטה). אף שגילה את האסון, המשיך למלוך על הקדמאים בייסורים קשים תחת קללת האריניות.",
-      "match": { "forms": ["אוידיפוס", "אדיפוס"] },
+      "match": {
+        "forms": [
+          "אוידיפוס",
+          "אדיפוס"
+        ]
+      },
       "searchQuery": "אוידיפוס",
-      "related": ["epicaste"]
+      "related": [
+        "epicaste"
+      ]
+    },
+    {
+      "id": "eumaeus",
+      "name": "אֶוּמָיוֹס",
+      "sortKey": "אומיוס",
+      "greek": "Εὔμαιος",
+      "category": "ithaca",
+      "summary": "רועה החזירים הנאמן של אודיסאוס באיתקה (״רועה החזירים האלוהי״ ו״שר הגברים״). הראשון שמארח את אודיסאוס המחופש לקבצן ומגשים מופת טהור של הכנסת אורחים ונאמנות לאדונו בהעדרו; הדמות היחידה באודיסאה שהמשורר פונה אליה בגוף שני.",
+      "match": {
+        "forms": [
+          "אומיוס",
+          "אומאיוס"
+        ]
+      },
+      "searchQuery": "אומיוס",
+      "related": [
+        "odysseus",
+        "telemachus",
+        "laertes",
+        "mesaulius"
+      ]
     },
     {
       "id": "eumelus",
@@ -74,9 +156,16 @@
       "greek": "Εὔμηλος",
       "category": "heroes",
       "summary": "מלך פרס שבתסליה ובעלה של איפתימה, אחותה של פנלופה.",
-      "match": { "forms": ["אומלוס"] },
+      "match": {
+        "forms": [
+          "אומלוס"
+        ]
+      },
       "searchQuery": "אומלוס",
-      "related": ["iphthime", "penelope"]
+      "related": [
+        "iphthime",
+        "penelope"
+      ]
     },
     {
       "id": "onetor",
@@ -85,9 +174,15 @@
       "greek": "Ὀνήτωρ",
       "category": "heroes",
       "summary": "אביו של פרונטיס, ההגאי המהולל של ספינת מנלאוס שמת לפתע מחצי אפולון ליד כף סוניון.",
-      "match": { "forms": ["אונטור"] },
+      "match": {
+        "forms": [
+          "אונטור"
+        ]
+      },
       "searchQuery": "אונטור",
-      "related": ["menelaus"]
+      "related": [
+        "menelaus"
+      ]
     },
     {
       "id": "ops",
@@ -96,9 +191,15 @@
       "greek": "Ὦψ",
       "category": "ithaca",
       "summary": "בן פיסנור ואביה של האומנת הנאמנה אוריקליאה.",
-      "match": { "pointedForms": ["אוֹפְּס"] },
+      "match": {
+        "pointedForms": [
+          "אוֹפְּס"
+        ]
+      },
       "searchQuery": "אופס",
-      "related": ["eurycleia"]
+      "related": [
+        "eurycleia"
+      ]
     },
     {
       "id": "ocyaeus",
@@ -107,9 +208,15 @@
       "greek": "Ὠκύαλος",
       "category": "hosts",
       "summary": "אציל פאיאקי צעיר שהשתתף בתחרויות האתלטיקה בחצר אלקינואוס לכבוד אודיסאוס.",
-      "match": { "forms": ["אוקיאלוס"] },
+      "match": {
+        "forms": [
+          "אוקיאלוס"
+        ]
+      },
       "searchQuery": "אוקיאלוס",
-      "related": ["alcinous"]
+      "related": [
+        "alcinous"
+      ]
     },
     {
       "id": "eurus",
@@ -118,9 +225,17 @@
       "greek": "Εὖρος",
       "category": "gods",
       "summary": "רוח המזרח, אחת מארבע הרוחות הקדומות שפוסידון משלח בסערה הגדולה על רפסודתו של אודיסאוס.",
-      "match": { "pointedForms": ["אֶוּרוֹס"] },
+      "match": {
+        "pointedForms": [
+          "אֶוּרוֹס"
+        ]
+      },
       "searchQuery": "אורוס",
-      "related": ["notus", "zephyrus", "boreas"]
+      "related": [
+        "notus",
+        "zephyrus",
+        "boreas"
+      ]
     },
     {
       "id": "ortilochus",
@@ -129,9 +244,16 @@
       "greek": "Ὀρτίλοχος",
       "category": "hosts",
       "summary": "בנו של אל הנהר אלפאוס ואביו של דיוקלס, שליט פראי שבה לן טלמאכוס בדרכו מפילוס לספרטה.",
-      "match": { "forms": ["אורטילוכוס"] },
+      "match": {
+        "forms": [
+          "אורטילוכוס"
+        ]
+      },
       "searchQuery": "אורטילוכוס",
-      "related": ["diocles", "alpheus"]
+      "related": [
+        "diocles",
+        "alpheus"
+      ]
     },
     {
       "id": "euryalus",
@@ -140,9 +262,18 @@
       "greek": "Εὐρύαλος",
       "category": "hosts",
       "summary": "אלוף ההיאבקות בקרב הפאיאקים. תחילה העליב את אודיסאוס וכינה אותו ״סוחר רוכל״, אך לאחר ניצחונו של אודיסאוס בזריקת הדיסקוס התפייס עמו והעניק לו חרב נחושת מפוארת.",
-      "match": { "forms": ["אוריאלוס", "אבריאלוס"] },
+      "match": {
+        "forms": [
+          "אוריאלוס",
+          "אבריאלוס"
+        ]
+      },
       "searchQuery": "אוריאלוס",
-      "related": ["alcinous", "laodamas", "odysseus"]
+      "related": [
+        "alcinous",
+        "laodamas",
+        "odysseus"
+      ]
     },
     {
       "id": "orion",
@@ -151,9 +282,16 @@
       "greek": "Ὠρίων",
       "category": "underworld",
       "summary": "צייד ענק ויפה־תואר שאהבה אותו אאוס אלת השחר, עד שארטמיס קטלה אותו באורטיגיה. אודיסאוס מנווט לפי קבוצת הכוכבים שלו בים ורואה את צלו צד חיות בשאול.",
-      "match": { "forms": ["אוריון"] },
+      "match": {
+        "forms": [
+          "אוריון"
+        ]
+      },
       "searchQuery": "אוריון",
-      "related": ["eos", "artemis"]
+      "related": [
+        "eos",
+        "artemis"
+      ]
     },
     {
       "id": "eurytus",
@@ -162,9 +300,16 @@
       "greek": "Εὔρυτος",
       "category": "underworld",
       "summary": "מלך אויכליה וקשת מהולל שהעז להזמין את אפולון עצמו לתחרות קשתות ונענש במיתה בידי האל.",
-      "match": { "forms": ["אוריטוס"] },
+      "match": {
+        "forms": [
+          "אוריטוס"
+        ]
+      },
       "searchQuery": "אוריטוס",
-      "related": ["heracles", "apollo"]
+      "related": [
+        "heracles",
+        "apollo"
+      ]
     },
     {
       "id": "eurylochus",
@@ -173,42 +318,18 @@
       "greek": "Εὐρύλοχος",
       "category": "heroes",
       "summary": "סגנו של אודיסאוס וקרוב משפחתו במסע השיבה. התריע על כישוף קירקה, אך בהמשך הנהיג את המרד באי תרינאקיה ושכנע את הרעים לשחוט את פרות הליוס המקודשות — מה שהביא למות הצוות.",
-      "match": { "forms": ["אורילוכוס"] },
+      "match": {
+        "forms": [
+          "אורילוכוס"
+        ]
+      },
       "searchQuery": "אורילוכוס",
-      "related": ["odysseus", "circe", "helios", "perimedes"]
-    },
-    {
-      "id": "eurymedusa",
-      "name": "אֶוּרִימֶדוּזָה",
-      "sortKey": "אורימדוזה",
-      "greek": "Εὐρυμέδουσα",
-      "category": "hosts",
-      "summary": "האומנת הזקנה של נאוסיקאה בארמון הפאיאקים, שנלקחה בשבי מאפירה והוענקה כמתנת כבוד למלך אלקינואוס.",
-      "match": { "forms": ["אורימדוזה"] },
-      "searchQuery": "אורימדוזה",
-      "related": ["nausicaa", "alcinous"]
-    },
-    {
-      "id": "eurymedon",
-      "name": "אֶוּרִימֵדוֹן",
-      "sortKey": "אורימדון",
-      "greek": "Εὐρυμέδων",
-      "category": "mythic",
-      "summary": "מלך הגיגנטים הפראיים, אביה של פריבויה וסב־סבה של המלכה ארטה לבית הפאיאקים. הוביל את עמו הפרוע לאבדון.",
-      "match": { "forms": ["אורימדון"] },
-      "searchQuery": "אורימדון",
-      "related": ["periboea", "nausithous", "arete"]
-    },
-    {
-      "id": "eurymus",
-      "name": "אֶוּרִימוֹס",
-      "sortKey": "אורימוס",
-      "greek": "Εὔρυμος",
-      "category": "mythic",
-      "summary": "אביו של הנביא טלמוס, שניבא לקיקלופ פוליפמוס שעתיד אודיסאוס לעוור את עינו.",
-      "match": { "forms": ["אורימוס"] },
-      "searchQuery": "אורימוס",
-      "related": ["telemus", "polyphemus"]
+      "related": [
+        "odysseus",
+        "circe",
+        "helios",
+        "perimedes"
+      ]
     },
     {
       "id": "eurymachus",
@@ -217,9 +338,74 @@
       "greek": "Εὐρύμαχος",
       "category": "ithaca",
       "summary": "בן פוליבוס ואחד משני המנהיגים הבולטים של המחזרים באיתקה (לצד אנטינואוס). מתאפיין בחלקלקות לשון, בעורמה ובצביעות מול טלמאכוס ופנלופה.",
-      "match": { "forms": ["אורימאכוס", "אורימכוס", "אברימכוס"] },
+      "match": {
+        "forms": [
+          "אורימאכוס",
+          "אורימכוס",
+          "אברימכוס"
+        ]
+      },
       "searchQuery": "אורימאכוס",
-      "related": ["antinous", "telemachus", "penelope"]
+      "related": [
+        "antinous",
+        "telemachus",
+        "penelope"
+      ]
+    },
+    {
+      "id": "eurymedusa",
+      "name": "אֶוּרִימֶדוּזָה",
+      "sortKey": "אורימדוזה",
+      "greek": "Εὐρυμέδουσα",
+      "category": "hosts",
+      "summary": "האומנת הזקנה של נאוסיקאה בארמון הפאיאקים, שנלקחה בשבי מאפירה והוענקה כמתנת כבוד למלך אלקינואוס.",
+      "match": {
+        "forms": [
+          "אורימדוזה"
+        ]
+      },
+      "searchQuery": "אורימדוזה",
+      "related": [
+        "nausicaa",
+        "alcinous"
+      ]
+    },
+    {
+      "id": "eurymedon",
+      "name": "אֶוּרִימֵדוֹן",
+      "sortKey": "אורימדון",
+      "greek": "Εὐρυμέδων",
+      "category": "mythic",
+      "summary": "מלך הגיגנטים הפראיים, אביה של פריבויה וסב־סבה של המלכה ארטה לבית הפאיאקים. הוביל את עמו הפרוע לאבדון.",
+      "match": {
+        "forms": [
+          "אורימדון"
+        ]
+      },
+      "searchQuery": "אורימדון",
+      "related": [
+        "periboea",
+        "nausithous",
+        "arete"
+      ]
+    },
+    {
+      "id": "eurymus",
+      "name": "אֶוּרִימוֹס",
+      "sortKey": "אורימוס",
+      "greek": "Εὔρυμος",
+      "category": "mythic",
+      "summary": "אביו של הנביא טלמוס, שניבא לקיקלופ פוליפמוס שעתיד אודיסאוס לעוור את עינו.",
+      "match": {
+        "forms": [
+          "אורימוס"
+        ]
+      },
+      "searchQuery": "אורימוס",
+      "related": [
+        "telemus",
+        "polyphemus"
+      ]
     },
     {
       "id": "eurynomus",
@@ -228,9 +414,15 @@
       "greek": "Εὐρύνομος",
       "category": "ithaca",
       "summary": "בנו של איגיפטיוס הזקן מאיתקה, שהצטרף אל שורות המחזרים החצופים בארמון אודיסאוס.",
-      "match": { "forms": ["אורינומוס"] },
+      "match": {
+        "forms": [
+          "אורינומוס"
+        ]
+      },
       "searchQuery": "אורינומוס",
-      "related": ["aegyptius"]
+      "related": [
+        "aegyptius"
+      ]
     },
     {
       "id": "eurypylus",
@@ -239,9 +431,16 @@
       "greek": "Εὐρύπυλος",
       "category": "heroes",
       "summary": "בן טלפוס ויפה־תואר מבני בריתה של טרויה, שנפל בקרב בידי נאופטולמוס בן אכילס.",
-      "match": { "forms": ["אוריפילוס"] },
+      "match": {
+        "forms": [
+          "אוריפילוס"
+        ]
+      },
       "searchQuery": "אוריפילוס",
-      "related": ["telephus", "neoptolemus"]
+      "related": [
+        "telephus",
+        "neoptolemus"
+      ]
     },
     {
       "id": "eurycleia",
@@ -250,20 +449,21 @@
       "greek": "Εὐρύκλεια",
       "category": "ithaca",
       "summary": "בת אופס, האומנת הנאמנה ומנהלת משק הבית של ארמון אודיסאוס. גידלה את אודיסאוס ואת טלמאכוס, ושמרה בסוד על הפלגתו של טלמאכוס לפילוס.",
-      "match": { "forms": ["אוריקליאה", "אוריקלאה", "אוריקליה", "אבריקליאה"] },
+      "match": {
+        "forms": [
+          "אוריקליאה",
+          "אוריקלאה",
+          "אוריקליה",
+          "אבריקליאה"
+        ]
+      },
       "searchQuery": "אוריקליאה",
-      "related": ["odysseus", "telemachus", "penelope", "ops"]
-    },
-    {
-      "id": "orsilochus",
-      "name": "אוֹרְסִילוֹכוֹס",
-      "sortKey": "אורסילוכוס",
-      "greek": "Ὀρσίλοχος",
-      "category": "heroes",
-      "summary": "בנו מהיר־הרגליים של אידומנאוס מלך כרתים. ב״שקר הכרתי״ הראשון שלו בשיר 13 ממציא אודיסאוס כי ארב לו והרגו בשל סכסוך על שלל טרויה.",
-      "match": { "forms": ["אורסילוכוס"] },
-      "searchQuery": "אורסילוכוס",
-      "related": ["idomeneus", "odysseus"]
+      "related": [
+        "odysseus",
+        "telemachus",
+        "penelope",
+        "ops"
+      ]
     },
     {
       "id": "orestes",
@@ -272,9 +472,37 @@
       "greek": "Ὀρέστης",
       "category": "heroes",
       "summary": "בנו של אגממנון שנקם את רצח אביו והרג את איגיסתוס (ואת אמו קליטמנסטרה). זאוס, אתנה ונסטור מציבים אותו כמופת של אומץ וגמול צודק בפני טלמאכוס הצעיר.",
-      "match": { "forms": ["אורסטס", "אוריסטס"] },
+      "match": {
+        "forms": [
+          "אורסטס",
+          "אוריסטס"
+        ]
+      },
       "searchQuery": "אורסטס",
-      "related": ["agamemnon", "aegisthus", "clytemnestra", "telemachus"]
+      "related": [
+        "agamemnon",
+        "aegisthus",
+        "clytemnestra",
+        "telemachus"
+      ]
+    },
+    {
+      "id": "orsilochus",
+      "name": "אוֹרְסִילוֹכוֹס",
+      "sortKey": "אורסילוכוס",
+      "greek": "Ὀρσίλοχος",
+      "category": "heroes",
+      "summary": "בנו מהיר־הרגליים של אידומנאוס מלך כרתים. ב״שקר הכרתי״ הראשון שלו בשיר 13 ממציא אודיסאוס כי ארב לו והרגו בשל סכסוך על שלל טרויה.",
+      "match": {
+        "forms": [
+          "אורסילוכוס"
+        ]
+      },
+      "searchQuery": "אורסילוכוס",
+      "related": [
+        "idomeneus",
+        "odysseus"
+      ]
     },
     {
       "id": "eteoneus",
@@ -283,9 +511,16 @@
       "greek": "Ἐτεωνεύς",
       "category": "hosts",
       "summary": "בן בואתואוס וראש המשרתים בארמון מנלאוס בספרטה, המקבל את פני טלמאכוס ופיסיסטרטוס.",
-      "match": { "forms": ["אטאונאוס"] },
+      "match": {
+        "forms": [
+          "אטאונאוס"
+        ]
+      },
       "searchQuery": "אטאונאוס",
-      "related": ["menelaus", "boethous"]
+      "related": [
+        "menelaus",
+        "boethous"
+      ]
     },
     {
       "id": "atlas",
@@ -294,9 +529,15 @@
       "greek": "Ἄτλας",
       "category": "gods",
       "summary": "טיטאן קדום היודע את כל מעמקי הים ומחזיק את העמודים הגבוהים המפרידים בין השמיים לארץ. אביה של הנימפה קליפסו.",
-      "match": { "forms": ["אטלס"] },
+      "match": {
+        "forms": [
+          "אטלס"
+        ]
+      },
       "searchQuery": "אטלס",
-      "related": ["calypso"]
+      "related": [
+        "calypso"
+      ]
     },
     {
       "id": "atreus",
@@ -305,20 +546,18 @@
       "greek": "Ἀτρεύς",
       "category": "heroes",
       "summary": "אביהם של אגממנון ומנלאוס (״בני־אטראוס״), שעל שמו נקראת שושלת המלוכה של מיקנה וספרטה, ואחיו היריב של תיאסטס.",
-      "match": { "forms": ["אטראוס", "אטריאוס"] },
+      "match": {
+        "forms": [
+          "אטראוס",
+          "אטריאוס"
+        ]
+      },
       "searchQuery": "אטראוס",
-      "related": ["agamemnon", "menelaus", "thyestes"]
-    },
-    {
-      "id": "iasion",
-      "name": "אִיאַסְיוֹן",
-      "sortKey": "איאסיון",
-      "greek": "Ἰασίων",
-      "category": "underworld",
-      "summary": "בן־תמותה שאהבה אותו האלה דמטר ונפגשה עמו בשדה החרוש שלוש פעמים; זאוס קינא והיכה אותו בברק. קליפסו מזכירה אותו כדוגמה לקנאת האלים.",
-      "match": { "forms": ["איאסיון"] },
-      "searchQuery": "איאסיון",
-      "related": ["demeter", "calypso", "zeus"]
+      "related": [
+        "agamemnon",
+        "menelaus",
+        "thyestes"
+      ]
     },
     {
       "id": "ajax_greater",
@@ -327,9 +566,19 @@
       "greek": "Αἴας Τελαμώνιος",
       "category": "heroes",
       "summary": "החזק בגיבורי האכאים במלחמת טרויה לאחר אכילס. לאחר שכלי נשקו של אכילס הוענקו לאודיסאוס נטרפה דעתו ושם קץ לחייו; בשאול הוא פונה עורף לאודיסאוס בשתיקה זועמת.",
-      "match": { "forms": ["איאס"], "excludePages": ["book-04/page-06.html"] },
+      "match": {
+        "forms": [
+          "איאס"
+        ],
+        "excludePages": [
+          "book-04/page-06.html"
+        ]
+      },
       "searchQuery": "איאס",
-      "related": ["achilles", "odysseus"]
+      "related": [
+        "achilles",
+        "odysseus"
+      ]
     },
     {
       "id": "ajax_lesser",
@@ -338,9 +587,35 @@
       "greek": "Αἴας Ὀϊλιάδης",
       "category": "heroes",
       "summary": "לוחם אכאי מהיר שעורר את זעם אתנה בכיבוש טרויה. פוסידון העלה אותו על סלעי גיראי, אך משהתרברב שיינצל גם על אפם של האלים — ביקע פוסידון את הסלע בקלשונו והטביעו.",
-      "match": { "includePages": ["book-04/page-06.html"] },
+      "match": {
+        "includePages": [
+          "book-04/page-06.html"
+        ]
+      },
       "searchQuery": "איאס",
-      "related": ["poseidon", "athena"]
+      "related": [
+        "poseidon",
+        "athena"
+      ]
+    },
+    {
+      "id": "iasion",
+      "name": "אִיאַסְיוֹן",
+      "sortKey": "איאסיון",
+      "greek": "Ἰασίων",
+      "category": "underworld",
+      "summary": "בן־תמותה שאהבה אותו האלה דמטר ונפגשה עמו בשדה החרוש שלוש פעמים; זאוס קינא והיכה אותו בברק. קליפסו מזכירה אותו כדוגמה לקנאת האלים.",
+      "match": {
+        "forms": [
+          "איאסיון"
+        ]
+      },
+      "searchQuery": "איאסיון",
+      "related": [
+        "demeter",
+        "calypso",
+        "zeus"
+      ]
     },
     {
       "id": "aegisthus",
@@ -349,9 +624,20 @@
       "greek": "Αἴγισθος",
       "category": "heroes",
       "summary": "בן תיאסטס שפיתה את קליטמנסטרה בהיעדר אגממנון ורצח את המלך בשובו מטרויה, אף שהאלים שלחו את הרמס להזהירו. נהרג לבסוף בנקמת אורסטס.",
-      "match": { "forms": ["איגיסתוס", "אגיסתוס", "איגיסטוס"] },
+      "match": {
+        "forms": [
+          "איגיסתוס",
+          "אגיסתוס",
+          "איגיסטוס"
+        ]
+      },
       "searchQuery": "איגיסתוס",
-      "related": ["agamemnon", "clytemnestra", "orestes", "thyestes"]
+      "related": [
+        "agamemnon",
+        "clytemnestra",
+        "orestes",
+        "thyestes"
+      ]
     },
     {
       "id": "aegyptius",
@@ -360,9 +646,16 @@
       "greek": "Αἰγύπτιος",
       "category": "ithaca",
       "summary": "זקן מכובד מאיתקה הפותח את אספת העם בשיר השני. אחד מבניו (אנטיפוס) נטרף בידי הקיקלופ, ובן אחר שלו (אורינומוס) נמנה עם המחזרים.",
-      "match": { "forms": ["איגיפטיוס"] },
+      "match": {
+        "forms": [
+          "איגיפטיוס"
+        ]
+      },
       "searchQuery": "איגיפטיוס",
-      "related": ["antiphus", "eurynomus"]
+      "related": [
+        "antiphus",
+        "eurynomus"
+      ]
     },
     {
       "id": "idomeneus",
@@ -371,9 +664,16 @@
       "greek": "Ἰδομενεύς",
       "category": "heroes",
       "summary": "מלך כרתים ומנהיג הכרתים במלחמת טרויה, ששב הביתה בשלום עם כל אנשיו בלי לאבד נפש אחת בים.",
-      "match": { "forms": ["אידומנאוס"] },
+      "match": {
+        "forms": [
+          "אידומנאוס"
+        ]
+      },
       "searchQuery": "אידומנאוס",
-      "related": ["orsilochus", "nestor"]
+      "related": [
+        "orsilochus",
+        "nestor"
+      ]
     },
     {
       "id": "eidothea",
@@ -382,9 +682,16 @@
       "greek": "Εἰδοθέα",
       "category": "mythic",
       "summary": "נימפת ים ובתו של פרוטאוס זקן הים. ריחמה על מנלאוס התקוע באי פארוס וגילתה לו את הסוד כיצד לארוב לאביה ולאלצו לחשוף את דרך השיבה.",
-      "match": { "forms": ["אידותאה"] },
+      "match": {
+        "forms": [
+          "אידותאה"
+        ]
+      },
       "searchQuery": "אידותאה",
-      "related": ["proteus", "menelaus"]
+      "related": [
+        "proteus",
+        "menelaus"
+      ]
     },
     {
       "id": "aeolus",
@@ -393,9 +700,17 @@
       "greek": "Αἴολος",
       "category": "mythic",
       "summary": "בן היפוטס, שליט האי הצף איוליה ואדון הרוחות במינוי זאוס. אירח את אודיסאוס ונתן לו נאד עור ובו כל הרוחות הסוערות, אך משפתחו המלחים את הנאד ושבו אליו — גירש אותם כאנשים מאוסים על האלים.",
-      "match": { "forms": ["איולוס", "איוולוס"] },
+      "match": {
+        "forms": [
+          "איולוס",
+          "איוולוס"
+        ]
+      },
       "searchQuery": "איולוס",
-      "related": ["hippotas", "odysseus"]
+      "related": [
+        "hippotas",
+        "odysseus"
+      ]
     },
     {
       "id": "aeetes",
@@ -404,9 +719,17 @@
       "greek": "Αἰήτης",
       "category": "mythic",
       "summary": "בנם של הליוס אל השמש ופרסה, אחיה של המכשפה קירקה ומלך קולכיס במיתוס הארגונאוטים.",
-      "match": { "forms": ["איטס"] },
+      "match": {
+        "forms": [
+          "איטס"
+        ]
+      },
       "searchQuery": "איטס",
-      "related": ["circe", "helios", "jason"]
+      "related": [
+        "circe",
+        "helios",
+        "jason"
+      ]
     },
     {
       "id": "ilus",
@@ -415,9 +738,16 @@
       "greek": "Ἶλος",
       "category": "hosts",
       "summary": "בן מרמרוס מהעיר אפירה. אודיסאוס הפליג אליו פעם לבקש רעל לחציו, אך אילוס סירב מיראת האלים.",
-      "match": { "forms": ["אילוס"] },
+      "match": {
+        "forms": [
+          "אילוס"
+        ]
+      },
       "searchQuery": "אילוס",
-      "related": ["mermerus", "odysseus"]
+      "related": [
+        "mermerus",
+        "odysseus"
+      ]
     },
     {
       "id": "ino",
@@ -426,9 +756,21 @@
       "greek": "Ἰνὼ Λευκοθέα",
       "category": "mythic",
       "summary": "בת קדמוס שהייתה בעבר בת־תמותה והפכה לאלת ים. ריחמה על אודיסאוס בלב הסערה של פוסידון והעניקה לו את צעיפה הקסום שהצילו מטביעה עד שהגיע לחוף סכריה.",
-      "match": { "forms": ["לוקותאה", "לאוקותאה"], "pointedForms": ["אִינוֹ"] },
+      "match": {
+        "forms": [
+          "לוקותאה",
+          "לאוקותאה"
+        ],
+        "pointedForms": [
+          "אִינוֹ"
+        ]
+      },
       "searchQuery": "לוקותאה",
-      "related": ["cadmus", "odysseus", "poseidon"]
+      "related": [
+        "cadmus",
+        "odysseus",
+        "poseidon"
+      ]
     },
     {
       "id": "iphimedeia",
@@ -437,9 +779,18 @@
       "greek": "Ἰφιμέδεια",
       "category": "underworld",
       "summary": "אשת אלואאוס שילדה מפוסידון את הענקים התאומים אוטוס ואפיאלטס. אודיסאוס רואה את רוחה בתהלוכת האימהות בשאול.",
-      "match": { "forms": ["איפימדיאה"] },
+      "match": {
+        "forms": [
+          "איפימדיאה"
+        ]
+      },
       "searchQuery": "איפימדיאה",
-      "related": ["aloeus", "otos", "ephialtes", "poseidon"]
+      "related": [
+        "aloeus",
+        "otos",
+        "ephialtes",
+        "poseidon"
+      ]
     },
     {
       "id": "iphiclus",
@@ -448,9 +799,16 @@
       "greek": "Ἴφικλος",
       "category": "underworld",
       "summary": "מלך פילקה האדיר, שבעדרי בקרו התאווה נלאוס כתנאי לנישואי בתו פרו; הוא כלא את הנביא מלמפוס שנה תמימה עד ששחררו לאחר ששמע את נבואותיו.",
-      "match": { "forms": ["איפיקלוס"] },
+      "match": {
+        "forms": [
+          "איפיקלוס"
+        ]
+      },
       "searchQuery": "איפיקלוס",
-      "related": ["neleus", "chloris"]
+      "related": [
+        "neleus",
+        "chloris"
+      ]
     },
     {
       "id": "iphthime",
@@ -459,9 +817,18 @@
       "greek": "Ἰφθίμη",
       "category": "ithaca",
       "summary": "בת איקריוס ואחותה של פנלופה, אשת אומלוס. אתנה מעצבת דמות רפאים בדמותה ושולחת אותה בחלום אל פנלופה האבלה כדי להרגיעה בעניין טלמאכוס.",
-      "match": { "forms": ["איפתימה"] },
+      "match": {
+        "forms": [
+          "איפתימה"
+        ]
+      },
       "searchQuery": "איפתימה",
-      "related": ["penelope", "icarius", "eumelus", "athena"]
+      "related": [
+        "penelope",
+        "icarius",
+        "eumelus",
+        "athena"
+      ]
     },
     {
       "id": "icarius",
@@ -470,9 +837,16 @@
       "greek": "Ἰκάριος",
       "category": "ithaca",
       "summary": "אביהן של פנלופה ואיפתימה, שאליו דורשים המחזרים שתשוב פנלופה כדי שיחתן אותה בשנית.",
-      "match": { "forms": ["איקריוס"] },
+      "match": {
+        "forms": [
+          "איקריוס"
+        ]
+      },
       "searchQuery": "איקריוס",
-      "related": ["penelope", "iphthime"]
+      "related": [
+        "penelope",
+        "iphthime"
+      ]
     },
     {
       "id": "achilles",
@@ -481,9 +855,19 @@
       "greek": "Ἀχιλλεύς",
       "category": "heroes",
       "summary": "גדול לוחמי האכאים ב״איליאדה״, בנם של פלאוס ותטיס ואביו של נאופטולמוס. במפגש בשאול הוא מביע מרירות על קדרות המוות ואומר שיעדיף להיות עבד על פני האדמה מאשר למלוך על כל המתים.",
-      "match": { "forms": ["אכילס", "אכיליאוס"] },
+      "match": {
+        "forms": [
+          "אכילס",
+          "אכיליאוס"
+        ]
+      },
       "searchQuery": "אכילס",
-      "related": ["peleus", "neoptolemus", "patroclus", "ajax_greater"]
+      "related": [
+        "peleus",
+        "neoptolemus",
+        "patroclus",
+        "ajax_greater"
+      ]
     },
     {
       "id": "echeneus",
@@ -492,9 +876,16 @@
       "greek": "Ἐχένηος",
       "category": "hosts",
       "summary": "הזקן והמכובד שביועצי הפאיאקים. מעיר למלך אלקינואוס להקים את אודיסאוס המתחנן מן האפר שבאח ולכבד אותו כראוי לאורח.",
-      "match": { "forms": ["אכנאוס"] },
+      "match": {
+        "forms": [
+          "אכנאוס"
+        ]
+      },
       "searchQuery": "אכנאוס",
-      "related": ["alcinous", "arete"]
+      "related": [
+        "alcinous",
+        "arete"
+      ]
     },
     {
       "id": "echephron",
@@ -503,9 +894,15 @@
       "greek": "Ἐχέφρων",
       "category": "hosts",
       "summary": "אחד מבניו של נסטור מלך פילוס, המשתתף בטקס הזבח לאתנה בבית אביו.",
-      "match": { "forms": ["אכפרון"] },
+      "match": {
+        "forms": [
+          "אכפרון"
+        ]
+      },
       "searchQuery": "אכפרון",
-      "related": ["nestor"]
+      "related": [
+        "nestor"
+      ]
     },
     {
       "id": "aloeus",
@@ -514,9 +911,17 @@
       "greek": "Ἀλωεύς",
       "category": "underworld",
       "summary": "בעלה של איפימדיאה, שגידל את שני הענקים אוטוס ואפיאלטס.",
-      "match": { "forms": ["אלואאוס"] },
+      "match": {
+        "forms": [
+          "אלואאוס"
+        ]
+      },
       "searchQuery": "אלואאוס",
-      "related": ["iphimedeia", "otos", "ephialtes"]
+      "related": [
+        "iphimedeia",
+        "otos",
+        "ephialtes"
+      ]
     },
     {
       "id": "elatreus",
@@ -525,9 +930,15 @@
       "greek": "Ἐλατρεύς",
       "category": "hosts",
       "summary": "צעיר פאיאקי המצטיין בזריקת הדיסקוס במשחקי האתלטיקה בחצר אלקינואוס.",
-      "match": { "forms": ["אלטראוס"] },
+      "match": {
+        "forms": [
+          "אלטראוס"
+        ]
+      },
       "searchQuery": "אלטראוס",
-      "related": ["alcinous"]
+      "related": [
+        "alcinous"
+      ]
     },
     {
       "id": "alpheus",
@@ -536,9 +947,16 @@
       "greek": "Ἀλφειός",
       "category": "gods",
       "summary": "אל הנהר אלפאוס שבפלופונסוס, אביו של אורטילוכוס וסבו של דיוקלס מפראי.",
-      "match": { "forms": ["אלפאוס"] },
+      "match": {
+        "forms": [
+          "אלפאוס"
+        ]
+      },
       "searchQuery": "אלפאוס",
-      "related": ["ortilochus", "diocles"]
+      "related": [
+        "ortilochus",
+        "diocles"
+      ]
     },
     {
       "id": "elpenor",
@@ -547,9 +965,16 @@
       "greek": "Ἐλπήνωρ",
       "category": "heroes",
       "summary": "הצעיר שברעי אודיסאוס. שתה יתר על המידה באי קירקה, נפל מגג היכלה ושבר את מפרקתו. רוחו הלא־קבורה היא הראשונה שפוגש אודיסאוס בשאול ומבקשת ממנו קבורה ראויה.",
-      "match": { "forms": ["אלפנור"] },
+      "match": {
+        "forms": [
+          "אלפנור"
+        ]
+      },
       "searchQuery": "אלפנור",
-      "related": ["odysseus", "circe"]
+      "related": [
+        "odysseus",
+        "circe"
+      ]
     },
     {
       "id": "alector",
@@ -558,9 +983,16 @@
       "greek": "Ἀλέκτωρ",
       "category": "hosts",
       "summary": "אציל מספרטה שאת בתו השיא מנלאוס לבנו מגפנתס.",
-      "match": { "forms": ["אלקטור"] },
+      "match": {
+        "forms": [
+          "אלקטור"
+        ]
+      },
       "searchQuery": "אלקטור",
-      "related": ["megapenthes", "menelaus"]
+      "related": [
+        "megapenthes",
+        "menelaus"
+      ]
     },
     {
       "id": "alcinous",
@@ -569,9 +1001,20 @@
       "greek": "Ἀλκίνοος",
       "category": "hosts",
       "summary": "מלך הפאיאקים באי סכריה, בן נאוסיתואוס, בעלה של ארטה ואבי נאוסיקאה. מארח את אודיסאוס בנדיבות, מאזין לסיפור נדודיו ומעניק לו ספינה ומתנות לשיבתו לאיתקה.",
-      "match": { "forms": ["אלקינואוס", "אלקינוס", "אלקינאוס"] },
+      "match": {
+        "forms": [
+          "אלקינואוס",
+          "אלקינוס",
+          "אלקינאוס"
+        ]
+      },
       "searchQuery": "אלקינואוס",
-      "related": ["arete", "nausicaa", "nausithous", "odysseus"]
+      "related": [
+        "arete",
+        "nausicaa",
+        "nausithous",
+        "odysseus"
+      ]
     },
     {
       "id": "alcmene",
@@ -580,9 +1023,17 @@
       "greek": "Ἀλκμήνη",
       "category": "underworld",
       "summary": "אשת אמפיטריון ואמו של הרקלס מאיחודה עם זאוס. אודיסאוס רואה את רוחה בתהלוכת הנשים בשאול.",
-      "match": { "forms": ["אלקמנה"] },
+      "match": {
+        "forms": [
+          "אלקמנה"
+        ]
+      },
       "searchQuery": "אלקמנה",
-      "related": ["amphitryon", "heracles", "zeus"]
+      "related": [
+        "amphitryon",
+        "heracles",
+        "zeus"
+      ]
     },
     {
       "id": "alcandra",
@@ -591,9 +1042,16 @@
       "greek": "Ἀλκάνδρα",
       "category": "hosts",
       "summary": "אשתו של פוליבוס מתבאי שבמצרים, שהעניקה להלנה מתנות מפוארות — פלך זהב וסל כסף מוזהב.",
-      "match": { "forms": ["אלקנדרה"] },
+      "match": {
+        "forms": [
+          "אלקנדרה"
+        ]
+      },
       "searchQuery": "אלקנדרה",
-      "related": ["helen", "menelaus"]
+      "related": [
+        "helen",
+        "menelaus"
+      ]
     },
     {
       "id": "amythaon",
@@ -602,9 +1060,16 @@
       "greek": "Ἀμυθάων",
       "category": "underworld",
       "summary": "אחד מבניהם של טירו וקרתאוס (לצד איסון ופרס) במגילת היוחסין שבשיר השאול.",
-      "match": { "forms": ["אמיתאון"] },
+      "match": {
+        "forms": [
+          "אמיתאון"
+        ]
+      },
       "searchQuery": "אמיתאון",
-      "related": ["tyro", "cretheus"]
+      "related": [
+        "tyro",
+        "cretheus"
+      ]
     },
     {
       "id": "amphialus",
@@ -613,9 +1078,15 @@
       "greek": "Ἀμφίαλος",
       "category": "hosts",
       "summary": "בן פולינאוס, צעיר פאיאקי שניצח בתחרות הקפיצה במשחקי סכריה.",
-      "match": { "forms": ["אמפיאלוס"] },
+      "match": {
+        "forms": [
+          "אמפיאלוס"
+        ]
+      },
       "searchQuery": "אמפיאלוס",
-      "related": ["alcinous"]
+      "related": [
+        "alcinous"
+      ]
     },
     {
       "id": "amphion",
@@ -624,9 +1095,17 @@
       "greek": "Ἀμφίων",
       "category": "underworld",
       "summary": "שני אישים בשם זה נזכרים בשיר השאול: אמפיון בן זאוס ואנטיופה שייסד עם אחיו זתוס את תבי, ואמפיון בן יאסוס מלך אורכומנוס ואביה של כלוריס.",
-      "match": { "forms": ["אמפיון"] },
+      "match": {
+        "forms": [
+          "אמפיון"
+        ]
+      },
       "searchQuery": "אמפיון",
-      "related": ["zethus", "antiope", "chloris"]
+      "related": [
+        "zethus",
+        "antiope",
+        "chloris"
+      ]
     },
     {
       "id": "amphitryon",
@@ -635,9 +1114,16 @@
       "greek": "Ἀμφιτρύων",
       "category": "underworld",
       "summary": "בעלה של אלקמנה ואביו הארצי של הרקלס.",
-      "match": { "forms": ["אמפיטריון"] },
+      "match": {
+        "forms": [
+          "אמפיטריון"
+        ]
+      },
       "searchQuery": "אמפיטריון",
-      "related": ["alcmene", "heracles"]
+      "related": [
+        "alcmene",
+        "heracles"
+      ]
     },
     {
       "id": "amphitrite",
@@ -646,9 +1132,15 @@
       "greek": "Ἀμφιτρίτη",
       "category": "gods",
       "summary": "אלת הים ובת זוגו של פוסידון, המכונה ״כחולת־העיניים״ ו״הרועמת״; שולטת במפלצות הים ובגלים הנשברים על החופים.",
-      "match": { "forms": ["אמפיטריטה"] },
+      "match": {
+        "forms": [
+          "אמפיטריטה"
+        ]
+      },
       "searchQuery": "אמפיטריטה",
-      "related": ["poseidon"]
+      "related": [
+        "poseidon"
+      ]
     },
     {
       "id": "anabesinues",
@@ -657,9 +1149,32 @@
       "greek": "Ἀναβησίνεως",
       "category": "hosts",
       "summary": "אציל פאיאקי צעיר המשתתף בתחרויות האתלטיקה בסכריה.",
-      "match": { "forms": ["אנבסינאוס"] },
+      "match": {
+        "forms": [
+          "אנבסינאוס"
+        ]
+      },
       "searchQuery": "אנבסינאוס",
-      "related": ["alcinous"]
+      "related": [
+        "alcinous"
+      ]
+    },
+    {
+      "id": "andraemon",
+      "name": "אַנְדְּרַיְמוֹן",
+      "sortKey": "אנדרימון",
+      "greek": "Ἀνδραίμων",
+      "category": "heroes",
+      "summary": "אביו של תואס, מנהיג האיטולים במלחמת טרויה, הנזכר במשל הגלימה שמספר אודיסאוס בבקתת אומיוס.",
+      "match": {
+        "forms": [
+          "אנדרימון"
+        ]
+      },
+      "searchQuery": "אנדרימון",
+      "related": [
+        "thoas"
+      ]
     },
     {
       "id": "antiope",
@@ -668,9 +1183,17 @@
       "greek": "Ἀντιόπη",
       "category": "underworld",
       "summary": "בת אל הנהר אסופוס שילדה לזאוס את התאומים אמפיון וזתוס, מייסדי תבי שבעת־השערים.",
-      "match": { "forms": ["אנטיופה"] },
+      "match": {
+        "forms": [
+          "אנטיופה"
+        ]
+      },
       "searchQuery": "אנטיופה",
-      "related": ["asopus", "amphion", "zethus"]
+      "related": [
+        "asopus",
+        "amphion",
+        "zethus"
+      ]
     },
     {
       "id": "antilochus",
@@ -679,9 +1202,17 @@
       "greek": "Ἀντίλοχος",
       "category": "heroes",
       "summary": "בנו האהוב ומהיר־הרגליים של נסטור, שנפל במלחמת טרויה בידי ממנון בן השחר. צלו נותר בשאול לצד חבריו אכילס ופטרוקלוס.",
-      "match": { "forms": ["אנטילוכוס"] },
+      "match": {
+        "forms": [
+          "אנטילוכוס"
+        ]
+      },
       "searchQuery": "אנטילוכוס",
-      "related": ["nestor", "achilles", "memnon"]
+      "related": [
+        "nestor",
+        "achilles",
+        "memnon"
+      ]
     },
     {
       "id": "antinous",
@@ -690,20 +1221,18 @@
       "greek": "Ἀντίνοος",
       "category": "ithaca",
       "summary": "בן אופיתס והתוקפני, החצוף והאלים שבמנהיגי המחזרים באיתקה. מתעמת עם טלמאכוס באספת העם ואף מארגן מארב ימי באי אסטריס כדי לרוצחו.",
-      "match": { "forms": ["אנטינואוס", "אנטינוס"] },
+      "match": {
+        "forms": [
+          "אנטינואוס",
+          "אנטינוס"
+        ]
+      },
       "searchQuery": "אנטינואוס",
-      "related": ["eurymachus", "telemachus", "penelope"]
-    },
-    {
-      "id": "antiphates",
-      "name": "אַנְטִיפָטֵס",
-      "sortKey": "אנטיפטס",
-      "greek": "Ἀντιφάτης",
-      "category": "mythic",
-      "summary": "מלך הליסטריגונים אוכלי־האדם בעיר טלפילוס, שטרף אחד משליחי אודיסאוס והזעיק את עמו להשמיד אחת־עשרה מתוך שתים־עשרה ספינותיו.",
-      "match": { "forms": ["אנטיפטס"] },
-      "searchQuery": "אנטיפטס",
-      "related": ["odysseus"]
+      "related": [
+        "eurymachus",
+        "telemachus",
+        "penelope"
+      ]
     },
     {
       "id": "antiphus",
@@ -712,9 +1241,33 @@
       "greek": "Ἄντιφος",
       "category": "heroes",
       "summary": "בנו של איגיפטיוס הזקן מאיתקה, שיצא עם אודיסאוס למלחמת טרויה והיה האחרון שנטרף במערת הקיקלופ.",
-      "match": { "forms": ["אנטיפוס"] },
+      "match": {
+        "forms": [
+          "אנטיפוס"
+        ]
+      },
       "searchQuery": "אנטיפוס",
-      "related": ["aegyptius", "polyphemus"]
+      "related": [
+        "aegyptius",
+        "polyphemus"
+      ]
+    },
+    {
+      "id": "antiphates",
+      "name": "אַנְטִיפָטֵס",
+      "sortKey": "אנטיפטס",
+      "greek": "Ἀντιφάτης",
+      "category": "mythic",
+      "summary": "מלך הליסטריגונים אוכלי־האדם בעיר טלפילוס, שטרף אחד משליחי אודיסאוס והזעיק את עמו להשמיד אחת־עשרה מתוך שתים־עשרה ספינותיו.",
+      "match": {
+        "forms": [
+          "אנטיפטס"
+        ]
+      },
+      "searchQuery": "אנטיפטס",
+      "related": [
+        "odysseus"
+      ]
     },
     {
       "id": "anticlus",
@@ -723,9 +1276,16 @@
       "greek": "Ἄντικλος",
       "category": "heroes",
       "summary": "לוחם אכאי שהסתתר בתוך סוס העץ וכמעט הסגיר את היוונים כשביקש להשיב לקולה המתחזה של הלנה; אודיסאוס חסם את פיו בידו והציל את כולם.",
-      "match": { "forms": ["אנטיקלוס"] },
+      "match": {
+        "forms": [
+          "אנטיקלוס"
+        ]
+      },
       "searchQuery": "אנטיקלוס",
-      "related": ["odysseus", "helen"]
+      "related": [
+        "odysseus",
+        "helen"
+      ]
     },
     {
       "id": "anticlia",
@@ -734,9 +1294,16 @@
       "greek": "Ἀντίκλεια",
       "category": "ithaca",
       "summary": "בת אוטוליקוס, אשת לארטס ואמו של אודיסאוס. מתה משברון לב ומגעגועים לבנה הנעדר; במפגש מרגש בשאול מנסה אודיסאוס לחבק את צלה שלוש פעמים לשווא.",
-      "match": { "forms": ["אנטיקליאה"] },
+      "match": {
+        "forms": [
+          "אנטיקליאה"
+        ]
+      },
       "searchQuery": "אנטיקליאה",
-      "related": ["odysseus", "laertes"]
+      "related": [
+        "odysseus",
+        "laertes"
+      ]
     },
     {
       "id": "anchialus",
@@ -745,9 +1312,15 @@
       "greek": "Ἀγχίαλος",
       "category": "hosts",
       "summary": "אביו של מנטס, מושל הטפים (שהאתנה מתחפשת לדמותו בשיר הראשון); שם זה מופיע גם אצל צעיר פאיאקי בתחרויות שבשיר השמיני.",
-      "match": { "forms": ["אנכיאלוס"] },
+      "match": {
+        "forms": [
+          "אנכיאלוס"
+        ]
+      },
       "searchQuery": "אנכיאלוס",
-      "related": ["mentes"]
+      "related": [
+        "mentes"
+      ]
     },
     {
       "id": "asopus",
@@ -756,9 +1329,15 @@
       "greek": "Ἀσωπός",
       "category": "gods",
       "summary": "אל נהר בבויוטיה, אביה של אנטיופה (אם מייסדי תבי).",
-      "match": { "forms": ["אסופוס"] },
+      "match": {
+        "forms": [
+          "אסופוס"
+        ]
+      },
       "searchQuery": "אסופוס",
-      "related": ["antiope"]
+      "related": [
+        "antiope"
+      ]
     },
     {
       "id": "asphalion",
@@ -767,9 +1346,15 @@
       "greek": "Ἀσφαλίων",
       "category": "hosts",
       "summary": "משרת זריז ונאמן בחצר המלך מנלאוס בספרטה.",
-      "match": { "forms": ["אספליון"] },
+      "match": {
+        "forms": [
+          "אספליון"
+        ]
+      },
       "searchQuery": "אספליון",
-      "related": ["menelaus"]
+      "related": [
+        "menelaus"
+      ]
     },
     {
       "id": "apollo",
@@ -778,9 +1363,18 @@
       "greek": "Ἀπόλλων",
       "category": "gods",
       "summary": "בנם של זאוס ולטו, אל האור, הנבואה, המוזיקה והקשתות. באודיסאה הוא מיוחס למתן השראה לפייטנים, לנבואת פיתו (דלפי) ולמוות פתאומי ושקט הנגרם מחציו הרכים.",
-      "match": { "forms": ["אפולון", "אפולו"] },
+      "match": {
+        "forms": [
+          "אפולון",
+          "אפולו"
+        ]
+      },
       "searchQuery": "אפולון",
-      "related": ["zeus", "leto", "artemis"]
+      "related": [
+        "zeus",
+        "leto",
+        "artemis"
+      ]
     },
     {
       "id": "epeius",
@@ -789,9 +1383,16 @@
       "greek": "Ἐπειός",
       "category": "heroes",
       "summary": "הנגר האומן האכאי שבנה את סוס העץ בהנחיית האלה אתנה.",
-      "match": { "forms": ["אפיאוס"] },
+      "match": {
+        "forms": [
+          "אפיאוס"
+        ]
+      },
       "searchQuery": "אפיאוס",
-      "related": ["athena", "odysseus"]
+      "related": [
+        "athena",
+        "odysseus"
+      ]
     },
     {
       "id": "ephialtes",
@@ -800,9 +1401,17 @@
       "greek": "Ἐφιάλτης",
       "category": "underworld",
       "summary": "אחיו התאום של אוטוס, בנם הענק של איפימדיאה ופוסידון. נהרג בידי אפולון לפני שצמחה חתימת זקנו לאחר שאיים להסתער על האולימפוס.",
-      "match": { "forms": ["אפיאלטס"] },
+      "match": {
+        "forms": [
+          "אפיאלטס"
+        ]
+      },
       "searchQuery": "אפיאלטס",
-      "related": ["otos", "iphimedeia", "aloeus"]
+      "related": [
+        "otos",
+        "iphimedeia",
+        "aloeus"
+      ]
     },
     {
       "id": "epicaste",
@@ -811,9 +1420,15 @@
       "greek": "Ἐπικάστη",
       "category": "underworld",
       "summary": "אמו של אוידיפוס (המוכרת בטרגדיות בשם יוקסטה), שנישאה לו בלא יודעין לאחר שהרג את אביו. כשנחשפה האמת שלחה יד בנפשה וירדה לשאול.",
-      "match": { "forms": ["אפיקסטה"] },
+      "match": {
+        "forms": [
+          "אפיקסטה"
+        ]
+      },
       "searchQuery": "אפיקסטה",
-      "related": ["oedipus"]
+      "related": [
+        "oedipus"
+      ]
     },
     {
       "id": "aphrodite",
@@ -822,9 +1437,37 @@
       "greek": "Ἀφροδίτη",
       "category": "gods",
       "summary": "אלת האהבה והיופי (המכונה גם ״הזהובה״ ו״קיתריאה״). בשיר השמיני שר דמודוקוס על אהבתה האסורה לארס ועל הרשת הבלתי־נראית שפרש לה בעלה הפיסטוס.",
-      "match": { "forms": ["אפרודיטה", "אפרודיטי", "קיתריאה"] },
+      "match": {
+        "forms": [
+          "אפרודיטה",
+          "אפרודיטי",
+          "קיתריאה"
+        ]
+      },
       "searchQuery": "אפרודיטה",
-      "related": ["hephaestus", "ares", "graces"]
+      "related": [
+        "hephaestus",
+        "ares",
+        "graces"
+      ]
+    },
+    {
+      "id": "acastus",
+      "name": "אַקַסְטוֹס",
+      "sortKey": "אקסטוס",
+      "greek": "Ἄκαστος",
+      "category": "hosts",
+      "summary": "מלך האי דוליכיון ב״שקר הכרתי״ הגדול של אודיסאוס, שאליו ציווה המלך פידון מתספרוטיה להסיע את הנודד לפני שהמלחים בגדו בו.",
+      "match": {
+        "forms": [
+          "אקסטוס"
+        ]
+      },
+      "searchQuery": "אקסטוס",
+      "related": [
+        "pheidon",
+        "odysseus"
+      ]
     },
     {
       "id": "acroneus",
@@ -833,9 +1476,15 @@
       "greek": "Ἀκρόνεως",
       "category": "hosts",
       "summary": "אציל פאיאקי צעיר שהתחרה במשחקים בחצר אלקינואוס.",
-      "match": { "forms": ["אקרונאוס"] },
+      "match": {
+        "forms": [
+          "אקרונאוס"
+        ]
+      },
       "searchQuery": "אקרונאוס",
-      "related": ["alcinous"]
+      "related": [
+        "alcinous"
+      ]
     },
     {
       "id": "arete",
@@ -844,9 +1493,18 @@
       "greek": "Ἀρήτη",
       "category": "hosts",
       "summary": "מלכת הפאיאקים בסכריה, בת רקסנור, אשת אלקינואוס ואמה של נאוסיקאה. זוכה לכבוד יוצא דופן בעיר ופוסקת אף בריבי גברים; לברכיה מתחנן אודיסאוס בבקשת סיוע לשוב הביתה.",
-      "match": { "forms": ["ארטה", "אריטה"] },
+      "match": {
+        "forms": [
+          "ארטה",
+          "אריטה"
+        ]
+      },
       "searchQuery": "ארטה",
-      "related": ["alcinous", "nausicaa", "odysseus"]
+      "related": [
+        "alcinous",
+        "nausicaa",
+        "odysseus"
+      ]
     },
     {
       "id": "aretus",
@@ -855,9 +1513,15 @@
       "greek": "Ἄρητος",
       "category": "hosts",
       "summary": "אחד מבניו של נסטור מלך פילוס, המשתתף בטקס הזבח לאתנה.",
-      "match": { "forms": ["ארטוס"] },
+      "match": {
+        "forms": [
+          "ארטוס"
+        ]
+      },
       "searchQuery": "ארטוס",
-      "related": ["nestor"]
+      "related": [
+        "nestor"
+      ]
     },
     {
       "id": "eretmeus",
@@ -866,9 +1530,15 @@
       "greek": "Ἐρετμεύς",
       "category": "hosts",
       "summary": "אציל פאיאקי צעיר המשתתף במשחקי האתלטיקה בסכריה.",
-      "match": { "forms": ["ארטמאוס"] },
+      "match": {
+        "forms": [
+          "ארטמאוס"
+        ]
+      },
       "searchQuery": "ארטמאוס",
-      "related": ["alcinous"]
+      "related": [
+        "alcinous"
+      ]
     },
     {
       "id": "artemis",
@@ -877,9 +1547,18 @@
       "greek": "Ἄρτεμις",
       "category": "gods",
       "summary": "בת זאוס ולטו ואחות אפולון, אלת הציד הבתולה. הלנה ונאוסיקאה מדומות לה ביופיין ובהדרן, ובאודיסאה היא מביאה מוות פתאומי ועדין לנשים בחציה.",
-      "match": { "forms": ["ארטמיס", "ארטמידה"] },
+      "match": {
+        "forms": [
+          "ארטמיס",
+          "ארטמידה"
+        ]
+      },
       "searchQuery": "ארטמיס",
-      "related": ["apollo", "leto", "orion"]
+      "related": [
+        "apollo",
+        "leto",
+        "orion"
+      ]
     },
     {
       "id": "ariadne",
@@ -888,9 +1567,17 @@
       "greek": "Ἀριάδνη",
       "category": "underworld",
       "summary": "בת מינוס מלך כרתים. תסאוס ביקש להביאה מכרתים לאתונה, אך ארטמיס קטלה אותה באי דיה על פי עדות דיוניסוס.",
-      "match": { "forms": ["אריאדנה"] },
+      "match": {
+        "forms": [
+          "אריאדנה"
+        ]
+      },
       "searchQuery": "אריאדנה",
-      "related": ["minos", "theseus", "dionysus"]
+      "related": [
+        "minos",
+        "theseus",
+        "dionysus"
+      ]
     },
     {
       "id": "erinyes",
@@ -899,9 +1586,19 @@
       "greek": "Ἐρινύες",
       "category": "mythic",
       "summary": "אלות הנקמה והקללה הקדומות, הרודפות את הפוגעים בקרובי משפחה ובפרט במי שממיט קללת אם (כמו פנלופה ואפיקסטה).",
-      "match": { "forms": ["אריניות"], "phrases": ["אלות הנקמה"] },
+      "match": {
+        "forms": [
+          "אריניות"
+        ],
+        "phrases": [
+          "אלות הנקמה"
+        ]
+      },
       "searchQuery": "אריניות",
-      "related": ["epicaste", "penelope"]
+      "related": [
+        "epicaste",
+        "penelope"
+      ]
     },
     {
       "id": "eriphyle",
@@ -910,9 +1607,15 @@
       "greek": "Ἐριφύλη",
       "category": "underworld",
       "summary": "אישה שנשאה לשוחד זהב והסגירה את בעלה הנביא אמפיאראוס למוות במלחמת השבעה נגד תבי. מופיעה כדוגמה לבגידה בתהלוכת הנשים בשאול.",
-      "match": { "forms": ["אריפילה"] },
+      "match": {
+        "forms": [
+          "אריפילה"
+        ]
+      },
       "searchQuery": "אריפילה",
-      "related": ["odysseus"]
+      "related": [
+        "odysseus"
+      ]
     },
     {
       "id": "erechtheus",
@@ -921,9 +1624,15 @@
       "greek": "Ἐρεχθεύς",
       "category": "heroes",
       "summary": "מלך קדום ומיתי של אתונה, שאל ביתו המבוצר חוזרת האלה אתנה לאחר שסייעה לאודיסאוס בארץ הפאיאקים.",
-      "match": { "forms": ["ארכתאוס"] },
+      "match": {
+        "forms": [
+          "ארכתאוס"
+        ]
+      },
       "searchQuery": "ארכתאוס",
-      "related": ["athena"]
+      "related": [
+        "athena"
+      ]
     },
     {
       "id": "ares",
@@ -932,9 +1641,16 @@
       "greek": "Ἄρης",
       "category": "gods",
       "summary": "אל המלחמה האכזר והפזיז. גיבורים לוחמים מדומים אליו, ובשיר השמיני נלכד הוא ואהובתו אפרודיטה ברשת הקסומה של הפיסטוס לעיני צחוק האלים.",
-      "match": { "pointedForms": ["אָרֵס"] },
+      "match": {
+        "pointedForms": [
+          "אָרֵס"
+        ]
+      },
       "searchQuery": "ארס",
-      "related": ["aphrodite", "hephaestus"]
+      "related": [
+        "aphrodite",
+        "hephaestus"
+      ]
     },
     {
       "id": "arceisius",
@@ -943,9 +1659,35 @@
       "greek": "Ἀρκείσιος",
       "category": "ithaca",
       "summary": "אביו של לארטס וסבו של אודיסאוס, אבי שושלת המלוכה של איתקה.",
-      "match": { "forms": ["ארקיסיוס"] },
+      "match": {
+        "forms": [
+          "ארקיסיוס"
+        ]
+      },
       "searchQuery": "ארקיסיוס",
-      "related": ["laertes", "odysseus"]
+      "related": [
+        "laertes",
+        "odysseus"
+      ]
+    },
+    {
+      "id": "arcesius",
+      "name": "אַרְקֵיסִיוֹס",
+      "sortKey": "ארקיסיוס",
+      "greek": "Ἀρκείσιος",
+      "category": "ithaca",
+      "summary": "אביו של לארטס וסבו של אודיסאוס, אבי שושלת המלוכה של איתקה שאותה מבקשים המחזרים להכחיד במארב לטלמאכוס.",
+      "match": {
+        "forms": [
+          "ארקיסיוס"
+        ]
+      },
+      "searchQuery": "ארקיסיוס",
+      "related": [
+        "laertes",
+        "odysseus",
+        "telemachus"
+      ]
     },
     {
       "id": "athena",
@@ -954,9 +1696,27 @@
       "greek": "Ἀθήνη",
       "category": "gods",
       "summary": "בת זאוס, אלת החכמה, המלאכה והאסטרטגיה (״בהירת־העיניים״, ״פלאס״, ״טריטוגניה״). פטרוניתו הנאמנה של אודיסאוס ושל טלמאכוס; מתגלה בתחפושות רבות (מנטס, מנטור, רועה צעיר) ומנחה את מהלך השיבה והנקמה.",
-      "match": { "forms": ["אתנה", "אתינה", "פלאס", "פאלאס", "טריטוגניה", "אטריטונה"], "pointedForms": ["פַּלָּס"] },
+      "match": {
+        "forms": [
+          "אתנה",
+          "אתינה",
+          "פלאס",
+          "פאלאס",
+          "טריטוגניה",
+          "אטריטונה"
+        ],
+        "pointedForms": [
+          "פַּלָּס"
+        ]
+      },
       "searchQuery": "אתנה",
-      "related": ["zeus", "odysseus", "telemachus", "mentes", "mentor"]
+      "related": [
+        "zeus",
+        "odysseus",
+        "telemachus",
+        "mentes",
+        "mentor"
+      ]
     },
     {
       "id": "boethous",
@@ -965,9 +1725,16 @@
       "greek": "Βοηθόος",
       "category": "hosts",
       "summary": "אביו של אטאונאוס, משרתו הבכיר של המלך מנלאוס בספרטה.",
-      "match": { "forms": ["בואתואוס"] },
+      "match": {
+        "forms": [
+          "בואתואוס"
+        ]
+      },
       "searchQuery": "בואתואוס",
-      "related": ["eteoneus", "menelaus"]
+      "related": [
+        "eteoneus",
+        "menelaus"
+      ]
     },
     {
       "id": "boreas",
@@ -976,9 +1743,17 @@
       "greek": "Βορέας",
       "category": "gods",
       "summary": "אל רוח הצפון העזה, המכה בספינות אודיסאוס ליד כף מלאה ובסערות הים, ומוליך את ספינתו דרומה אל ארץ השאול.",
-      "match": { "forms": ["בוראס"] },
+      "match": {
+        "forms": [
+          "בוראס"
+        ]
+      },
       "searchQuery": "בוראס",
-      "related": ["zephyrus", "notus", "eurus"]
+      "related": [
+        "zephyrus",
+        "notus",
+        "eurus"
+      ]
     },
     {
       "id": "gaia",
@@ -987,9 +1762,15 @@
       "greek": "Γαῖα",
       "category": "gods",
       "summary": "אלת האדמה הקדמונית, אמו של הענק טיטיוס הנענש בשאול.",
-      "match": { "forms": ["גאיה"] },
+      "match": {
+        "forms": [
+          "גאיה"
+        ]
+      },
       "searchQuery": "גאיה",
-      "related": ["tityus"]
+      "related": [
+        "tityus"
+      ]
     },
     {
       "id": "gorgon",
@@ -998,9 +1779,16 @@
       "greek": "Γοργώ",
       "category": "mythic",
       "summary": "מפלצת אימתנית שראשה (ראש מדוזה) מאבן את המביט בו. בסוף שיר השאול נתקף אודיסאוס פחד שפרספונה תשלח אליו את ראש הגורגונה ונחפז לשוב לספינתו.",
-      "match": { "forms": ["גורגונה"] },
+      "match": {
+        "forms": [
+          "גורגונה"
+        ]
+      },
       "searchQuery": "גורגונה",
-      "related": ["persephone", "odysseus"]
+      "related": [
+        "persephone",
+        "odysseus"
+      ]
     },
     {
       "id": "dolius",
@@ -1009,9 +1797,16 @@
       "greek": "Δολίος",
       "category": "ithaca",
       "summary": "עבדה הזקן והנאמן של פנלופה, שקיבלה מאביה איקריוס ושהופקד על טיפוח מטעי הארמון והכרם.",
-      "match": { "forms": ["דוליוס"] },
+      "match": {
+        "forms": [
+          "דוליוס"
+        ]
+      },
       "searchQuery": "דוליוס",
-      "related": ["penelope", "laertes"]
+      "related": [
+        "penelope",
+        "laertes"
+      ]
     },
     {
       "id": "diomedes",
@@ -1020,9 +1815,17 @@
       "greek": "Διομήδης",
       "category": "heroes",
       "summary": "בן טידאוס ומלך ארגוס, מגדולי גיבורי ה״איליאדה״. שב מטרויה למולדתו במהירות ובשלום בזכות ציותו המהיר לאותות האלים.",
-      "match": { "forms": ["דיומדס", "טידאוס"] },
+      "match": {
+        "forms": [
+          "דיומדס",
+          "טידאוס"
+        ]
+      },
       "searchQuery": "דיומדס",
-      "related": ["nestor", "menelaus"]
+      "related": [
+        "nestor",
+        "menelaus"
+      ]
     },
     {
       "id": "dionysus",
@@ -1031,9 +1834,16 @@
       "greek": "Διόνυσος",
       "category": "gods",
       "summary": "אל היין והשכרון; על פי עדותו קטלה ארטמיס את אריאדנה באי דיה.",
-      "match": { "forms": ["דיוניסוס"] },
+      "match": {
+        "forms": [
+          "דיוניסוס"
+        ]
+      },
       "searchQuery": "דיוניסוס",
-      "related": ["ariadne", "artemis"]
+      "related": [
+        "ariadne",
+        "artemis"
+      ]
     },
     {
       "id": "diocles",
@@ -1042,9 +1852,17 @@
       "greek": "Διοκλῆς",
       "category": "hosts",
       "summary": "בן אורטילוכוס ונכד אל הנהר אלפאוס, שליט פראי. מארח בביתו את טלמאכוס ופיסיסטרטוס ללינת לילה בדרכם לספרטה.",
-      "match": { "forms": ["דיוקלס"] },
+      "match": {
+        "forms": [
+          "דיוקלס"
+        ]
+      },
       "searchQuery": "דיוקלס",
-      "related": ["ortilochus", "telemachus", "peisistratus"]
+      "related": [
+        "ortilochus",
+        "telemachus",
+        "peisistratus"
+      ]
     },
     {
       "id": "deiphobus",
@@ -1053,9 +1871,18 @@
       "greek": "Δηΐφοβος",
       "category": "heroes",
       "summary": "בן פריאמוס ואחיו של פאריס, שנשא את הלנה לאחר מות אחיו. הקיף עמה את סוס העץ, ובעת חורבן טרויה הסתערו אודיסאוס ומנלאוס על היכלו בקרב קשה.",
-      "match": { "forms": ["דייפובוס", "דיפובוס"] },
+      "match": {
+        "forms": [
+          "דייפובוס",
+          "דיפובוס"
+        ]
+      },
       "searchQuery": "דייפובוס",
-      "related": ["helen", "menelaus", "odysseus"]
+      "related": [
+        "helen",
+        "menelaus",
+        "odysseus"
+      ]
     },
     {
       "id": "demodocus",
@@ -1064,9 +1891,18 @@
       "greek": "Δημόδοκος",
       "category": "hosts",
       "summary": "פייטן החצר העיוור האהוב של הפאיאקים בסכריה, שהמוזה נטלה את מאור עיניו אך העניקה לו שירה אלוהית. שיריו על ריב אודיסאוס ואכילס ועל סוס העץ מביאים את אודיסאוס לידי דמעות ולחשיפת זהותו.",
-      "match": { "forms": ["דמודוקוס", "דימודוקוס"] },
+      "match": {
+        "forms": [
+          "דמודוקוס",
+          "דימודוקוס"
+        ]
+      },
       "searchQuery": "דמודוקוס",
-      "related": ["alcinous", "pontonous", "odysseus"]
+      "related": [
+        "alcinous",
+        "pontonous",
+        "odysseus"
+      ]
     },
     {
       "id": "demeter",
@@ -1075,9 +1911,16 @@
       "greek": "Δημήτηρ",
       "category": "gods",
       "summary": "אלת הדגן והתבואה (״יפת־התלתלים״). אהבה את איאסיון עד שזאוס קטל אותו בברק.",
-      "match": { "forms": ["דמטר"] },
+      "match": {
+        "forms": [
+          "דמטר"
+        ]
+      },
       "searchQuery": "דמטר",
-      "related": ["iasion", "zeus"]
+      "related": [
+        "iasion",
+        "zeus"
+      ]
     },
     {
       "id": "hades",
@@ -1086,9 +1929,17 @@
       "greek": "Ἅιδης",
       "category": "gods",
       "summary": "אל השאול ושליט המתים, אחיהם של זאוס ופוסידון ובעלה של פרספונה. בהיכליו שוכנות רוחות המתים, ואליו נאלץ אודיסאוס להפליג כדי לדרוש בנביא טירסיאס.",
-      "match": { "forms": ["האדס"] },
+      "match": {
+        "forms": [
+          "האדס"
+        ]
+      },
       "searchQuery": "האדס",
-      "related": ["persephone", "zeus", "poseidon"]
+      "related": [
+        "persephone",
+        "zeus",
+        "poseidon"
+      ]
     },
     {
       "id": "hebe",
@@ -1097,9 +1948,35 @@
       "greek": "Ἥβη",
       "category": "gods",
       "summary": "בת זאוס והרה, אלת הנעורים הנצחיים ובת זוגו האלוהית של הרקלס באולימפוס.",
-      "match": { "pointedForms": ["הֵבֵה", "הֵבֵּה"] },
+      "match": {
+        "pointedForms": [
+          "הֵבֵה",
+          "הֵבֵּה"
+        ]
+      },
       "searchQuery": "הבה",
-      "related": ["heracles", "zeus", "hera"]
+      "related": [
+        "heracles",
+        "zeus",
+        "hera"
+      ]
+    },
+    {
+      "id": "hylax",
+      "name": "הִילָאקְס",
+      "sortKey": "הילאקס",
+      "greek": "Ὕλαξ",
+      "category": "hosts",
+      "summary": "אביו של קסטור העשיר מכרתים ב״שקר הכרתי״ הגדול שממציא אודיסאוס באוזני אומיוס.",
+      "match": {
+        "forms": [
+          "הילאקס"
+        ]
+      },
+      "searchQuery": "הילאקס",
+      "related": [
+        "castor_hylacides"
+      ]
     },
     {
       "id": "hippotas",
@@ -1108,9 +1985,15 @@
       "greek": "Ἱππότης",
       "category": "mythic",
       "summary": "אביו של איולוס, שומר הרוחות באי איוליה.",
-      "match": { "forms": ["היפוטס"] },
+      "match": {
+        "forms": [
+          "היפוטס"
+        ]
+      },
       "searchQuery": "היפוטס",
-      "related": ["aeolus"]
+      "related": [
+        "aeolus"
+      ]
     },
     {
       "id": "hyperion",
@@ -1119,31 +2002,15 @@
       "greek": "Ὑπερίων",
       "category": "gods",
       "summary": "טיטאן קדום, אביו של הליוס (ולעיתים כינוי להליוס עצמו כ״הליוס היפריון״, השמש המהלך במרומים).",
-      "match": { "forms": ["היפריון"] },
+      "match": {
+        "forms": [
+          "היפריון"
+        ]
+      },
       "searchQuery": "היפריון",
-      "related": ["helios"]
-    },
-    {
-      "id": "halitherses",
-      "name": "הָלִיתֶרְסֵס",
-      "sortKey": "הליתרסס",
-      "greek": "Ἁλιθέρσης",
-      "category": "ithaca",
-      "summary": "בן מסטור, זקן מכובד וחוזה במעוף העופות באיתקה וידיד נאמן של אודיסאוס. מפרש באספת העם את אות שני הנשרים ומנבא את שיבתו הקרובה של אודיסאוס ואת אבדון המחזרים.",
-      "match": { "forms": ["הליתרסס"] },
-      "searchQuery": "הליתרסס",
-      "related": ["mastor", "telemachus", "eurymachus"]
-    },
-    {
-      "id": "halius",
-      "name": "הָלִיוֹס (בֶּן־אַלְקִינוֹאוֹס)",
-      "sortKey": "הליוס בן אלקינואוס",
-      "greek": "Ἅλιος",
-      "category": "hosts",
-      "summary": "אחד מבניו של אלקינואוס מלך הפאיאקים; מבצע עם אחיו לאודמס מחול כדור וירטואוזי בפני אודיסאוס.",
-      "match": { "pointedForms": ["הָלִיוֹס"] },
-      "searchQuery": "הליוס",
-      "related": ["alcinous", "laodamas"]
+      "related": [
+        "helios"
+      ]
     },
     {
       "id": "helios",
@@ -1152,9 +2019,56 @@
       "greek": "Ἥλιος",
       "category": "gods",
       "summary": "אל השמש ״הצופה בכול ומאזין לכול״, אביהן של קירקה, פאתוסה ולמפטיה. בעל שבעת עדרי הבקר והצאן המקודשים באי תרינאקיה, שאכילתם בידי מלחי אודיסאוס הובילה לחורבן ספינתם בברק זאוס.",
-      "match": { "pointedForms": ["הֵלִיוֹס", "הֵלְיוֹס"] },
+      "match": {
+        "pointedForms": [
+          "הֵלִיוֹס",
+          "הֵלְיוֹס"
+        ]
+      },
       "searchQuery": "הליוס",
-      "related": ["hyperion", "circe", "lampetia", "phaethusa"]
+      "related": [
+        "hyperion",
+        "circe",
+        "lampetia",
+        "phaethusa"
+      ]
+    },
+    {
+      "id": "halius",
+      "name": "הָלִיוֹס (בֶּן־אַלְקִינוֹאוֹס)",
+      "sortKey": "הליוס בן אלקינואוס",
+      "greek": "Ἅλιος",
+      "category": "hosts",
+      "summary": "אחד מבניו של אלקינואוס מלך הפאיאקים; מבצע עם אחיו לאודמס מחול כדור וירטואוזי בפני אודיסאוס.",
+      "match": {
+        "pointedForms": [
+          "הָלִיוֹס"
+        ]
+      },
+      "searchQuery": "הליוס",
+      "related": [
+        "alcinous",
+        "laodamas"
+      ]
+    },
+    {
+      "id": "halitherses",
+      "name": "הָלִיתֶרְסֵס",
+      "sortKey": "הליתרסס",
+      "greek": "Ἁλιθέρσης",
+      "category": "ithaca",
+      "summary": "בן מסטור, זקן מכובד וחוזה במעוף העופות באיתקה וידיד נאמן של אודיסאוס. מפרש באספת העם את אות שני הנשרים ומנבא את שיבתו הקרובה של אודיסאוס ואת אבדון המחזרים.",
+      "match": {
+        "forms": [
+          "הליתרסס"
+        ]
+      },
+      "searchQuery": "הליתרסס",
+      "related": [
+        "mastor",
+        "telemachus",
+        "eurymachus"
+      ]
     },
     {
       "id": "helen",
@@ -1163,9 +2077,18 @@
       "greek": "Ἑλένη",
       "category": "heroes",
       "summary": "בת זאוס ולדה, אשת מנלאוס היפה בנשים שבגללה פרצה מלחמת טרויה. בשיר הרביעי היא יושבת שוב כמלכה בארמון ספרטה, מזהה ראשונה את טלמאכוס ומוזגת ליין סם שכחה מרפא ממצרים.",
-      "match": { "forms": ["הלנה"] },
+      "match": {
+        "forms": [
+          "הלנה"
+        ]
+      },
       "searchQuery": "הלנה",
-      "related": ["menelaus", "hermione", "leda", "telemachus"]
+      "related": [
+        "menelaus",
+        "hermione",
+        "leda",
+        "telemachus"
+      ]
     },
     {
       "id": "hephaestus",
@@ -1174,9 +2097,19 @@
       "greek": "Ἥφαιστος",
       "category": "gods",
       "summary": "אל האש והנפחות, יוצר כלבי הזהב והכסף בארמון אלקינואוס וכלי המתכת המופלאים. בשיר השמיני לוכד את אשתו אפרודיטה ואת מאהבה ארס ברשת פלאית מעשה ידיו.",
-      "match": { "forms": ["הפיסטוס", "הפייסטוס", "הפאיסטוס"] },
+      "match": {
+        "forms": [
+          "הפיסטוס",
+          "הפייסטוס",
+          "הפאיסטוס"
+        ]
+      },
       "searchQuery": "הפיסטוס",
-      "related": ["aphrodite", "ares", "poseidon"]
+      "related": [
+        "aphrodite",
+        "ares",
+        "poseidon"
+      ]
     },
     {
       "id": "hera",
@@ -1185,9 +2118,17 @@
       "greek": "Ἥρα",
       "category": "gods",
       "summary": "מלכת האלים ואשת זאוס. מוזכרת כמי שהצילה את אגממנון בים, כמי שהגנה על יאסון במעבר הסלעים הנודדים, וכאמה של האלה הבה.",
-      "match": { "pointedForms": ["הֵרָה"] },
+      "match": {
+        "pointedForms": [
+          "הֵרָה"
+        ]
+      },
       "searchQuery": "הרה",
-      "related": ["zeus", "hebe", "jason"]
+      "related": [
+        "zeus",
+        "hebe",
+        "jason"
+      ]
     },
     {
       "id": "hermione",
@@ -1196,9 +2137,17 @@
       "greek": "Ἑρμιόνη",
       "category": "hosts",
       "summary": "בתם היחידה של מנלאוס והלנה, המדומה ביופייה לאפרודיטה הזהובה. עם בואו של טלמאכוס לספרטה היא משיאה עצמה לנאופטולמוס בן אכילס.",
-      "match": { "forms": ["הרמיונה"] },
+      "match": {
+        "forms": [
+          "הרמיונה"
+        ]
+      },
       "searchQuery": "הרמיונה",
-      "related": ["menelaus", "helen", "neoptolemus"]
+      "related": [
+        "menelaus",
+        "helen",
+        "neoptolemus"
+      ]
     },
     {
       "id": "hermes",
@@ -1207,9 +2156,40 @@
       "greek": "Ἑρμῆς",
       "category": "gods",
       "summary": "שליח האלים (״קוטל־ארגוס״, ״בעל מטה־הזהב״). נשלח לאוגיגיה למסור לקליפסו את צו זאוס לשחרור אודיסאוס, ומופיע באי קירקה כעלם המעניק לאודיסאוס את עשב המולי להגנה מפני כישוף.",
-      "match": { "forms": ["הרמס", "הרמיס"], "phrases": ["קוטל ארגוס", "קטל ארגוס"] },
+      "match": {
+        "forms": [
+          "הרמס",
+          "הרמיס"
+        ],
+        "phrases": [
+          "קוטל ארגוס",
+          "קטל ארגוס"
+        ]
+      },
       "searchQuery": "הרמס",
-      "related": ["zeus", "calypso", "circe", "odysseus"]
+      "related": [
+        "zeus",
+        "calypso",
+        "circe",
+        "odysseus"
+      ]
+    },
+    {
+      "id": "harpies",
+      "name": "הָרְפִּיוֹת",
+      "sortKey": "הרפיות",
+      "greek": "Ἅρπυιαι",
+      "category": "mythic",
+      "summary": "רוחות סערה מכונפות ו״חוטפות״ במיתולוגיה היוונית, המייצגות היעלמות מסתורית של אדם בלא קבר ובלא תהילה; אומיוס מקונן כי הן חטפו את אודיסאוס.",
+      "match": {
+        "forms": [
+          "הרפיות"
+        ]
+      },
+      "searchQuery": "הרפיות",
+      "related": [
+        "odysseus"
+      ]
     },
     {
       "id": "heracles",
@@ -1218,9 +2198,18 @@
       "greek": "Ἡρακλῆς",
       "category": "underworld",
       "summary": "בנם של זאוס ואלקמנה, גדול גיבורי קדם ובעל שנים־עשר המעללים. אודיסאוס פוגש בשאול את צל דמותו האימתנית בעוד הרקלס עצמו חוגג כאל באולימפוס לצד הבה.",
-      "match": { "forms": ["הרקלס", "הרקולס"] },
+      "match": {
+        "forms": [
+          "הרקלס",
+          "הרקולס"
+        ]
+      },
       "searchQuery": "הרקלס",
-      "related": ["alcmene", "megara", "hebe"]
+      "related": [
+        "alcmene",
+        "megara",
+        "hebe"
+      ]
     },
     {
       "id": "zeus",
@@ -1229,9 +2218,22 @@
       "greek": "Ζεύς",
       "category": "gods",
       "summary": "מלך האלים ואבי בני האדם (״בן־קרונוס״, ״אוסף־העננים״, ״שומר האורחים והמתחננים״). מנהל את מועצת האלים באולימפוס, מאשר את שיבת אודיסאוס ומשגר את הברק המשמיד את ספינת הרעים לאחר שחיטת פרות השמש.",
-      "match": { "forms": ["זאוס", "זיוס"], "phrases": ["בן קרונוס"] },
+      "match": {
+        "forms": [
+          "זאוס",
+          "זיוס"
+        ],
+        "phrases": [
+          "בן קרונוס"
+        ]
+      },
       "searchQuery": "זאוס",
-      "related": ["cronus", "athena", "poseidon", "hermes"]
+      "related": [
+        "cronus",
+        "athena",
+        "poseidon",
+        "hermes"
+      ]
     },
     {
       "id": "zephyrus",
@@ -1240,9 +2242,17 @@
       "greek": "Ζέφυρος",
       "category": "gods",
       "summary": "רוח המערב; לעיתים נושבת בנעימות בגני אלקינואוס ובשדות האליזיון ומלווה את ספינות הגיבורים, ולעיתים מתלקחת בסערות פוסידון.",
-      "match": { "forms": ["זפירוס"] },
+      "match": {
+        "forms": [
+          "זפירוס"
+        ]
+      },
       "searchQuery": "זפירוס",
-      "related": ["boreas", "notus", "eurus"]
+      "related": [
+        "boreas",
+        "notus",
+        "eurus"
+      ]
     },
     {
       "id": "zethus",
@@ -1251,9 +2261,16 @@
       "greek": "Ζῆθος",
       "category": "underworld",
       "summary": "בן זאוס ואנטיופה ואחיו התאום של אמפיון, ממייסדי תבי שבעת־השערים.",
-      "match": { "forms": ["זתוס"] },
+      "match": {
+        "forms": [
+          "זתוס"
+        ]
+      },
       "searchQuery": "זתוס",
-      "related": ["amphion", "antiope"]
+      "related": [
+        "amphion",
+        "antiope"
+      ]
     },
     {
       "id": "graces",
@@ -1262,9 +2279,16 @@
       "greek": "Χάριτες",
       "category": "gods",
       "summary": "אלות החן, היופי והעדינות, בנות לווייתה של אפרודיטה בפאפוס, הרוחצות ומושחות אותה בשמן אלמוות.",
-      "match": { "forms": ["חריטות", "כריטות"] },
+      "match": {
+        "forms": [
+          "חריטות",
+          "כריטות"
+        ]
+      },
       "searchQuery": "חריטות",
-      "related": ["aphrodite"]
+      "related": [
+        "aphrodite"
+      ]
     },
     {
       "id": "tityus",
@@ -1273,9 +2297,18 @@
       "greek": "Τιτυός",
       "category": "underworld",
       "summary": "ענק בן גאיה שפגע באלה לטו בדרכה לפיתו. נענש בשאול בשכיבה מפותלת על פני תשע חלקות אדמה בעוד שני נשרים מנקרים ללא הרף את כבדו.",
-      "match": { "forms": ["טיטיוס"] },
+      "match": {
+        "forms": [
+          "טיטיוס"
+        ]
+      },
       "searchQuery": "טיטיוס",
-      "related": ["gaia", "leto", "tantalus", "sisyphus"]
+      "related": [
+        "gaia",
+        "leto",
+        "tantalus",
+        "sisyphus"
+      ]
     },
     {
       "id": "tyndareus",
@@ -1284,9 +2317,18 @@
       "greek": "Τυνδάρεος",
       "category": "underworld",
       "summary": "מלך ספרטה הקדום, בעלה של לדה ואביהם הארצי של קסטור, פולידוקס, הלנה וקליטמנסטרה.",
-      "match": { "forms": ["טינדראוס"] },
+      "match": {
+        "forms": [
+          "טינדראוס"
+        ]
+      },
       "searchQuery": "טינדראוס",
-      "related": ["leda", "castor", "polydeuces", "helen"]
+      "related": [
+        "leda",
+        "castor",
+        "polydeuces",
+        "helen"
+      ]
     },
     {
       "id": "tyro",
@@ -1295,9 +2337,19 @@
       "greek": "Τυρώ",
       "category": "underworld",
       "summary": "בת סלמונאוס ואשת קרתאוס, האישה הראשונה שרואה אודיסאוס בתהלוכת האימהות בשאול. פוסידון התאחד עמה בדמות אל הנהר אניפאוס והיא ילדה לו את פליאס ואת נלאוס.",
-      "match": { "forms": ["טירו"] },
+      "match": {
+        "forms": [
+          "טירו"
+        ]
+      },
       "searchQuery": "טירו",
-      "related": ["salmoneus", "cretheus", "neleus", "pelias", "poseidon"]
+      "related": [
+        "salmoneus",
+        "cretheus",
+        "neleus",
+        "pelias",
+        "poseidon"
+      ]
     },
     {
       "id": "teiresias",
@@ -1306,9 +2358,18 @@
       "greek": "Τειρεσίας",
       "category": "underworld",
       "summary": "הנביא העיוור מתבי, היחיד מבין המתים בשאול שפרספונה הותירה בו תבונה צלולה. נושא שרביט זהב ומגלה לאודיסאוס את תנאי השיבה, האזהרה מפני פרות השמש ונבואת מותו השלו לעת זקנה.",
-      "match": { "forms": ["טירסיאס", "תיירסיאס"] },
+      "match": {
+        "forms": [
+          "טירסיאס",
+          "תיירסיאס"
+        ]
+      },
       "searchQuery": "טירסיאס",
-      "related": ["odysseus", "circe", "persephone"]
+      "related": [
+        "odysseus",
+        "circe",
+        "persephone"
+      ]
     },
     {
       "id": "tithonus",
@@ -1317,9 +2378,15 @@
       "greek": "Τιθωνός",
       "category": "mythic",
       "summary": "בן זוגה של אאוס אלת השחר, שממיטתו היא עולה מדי בוקר להאיר את העולם.",
-      "match": { "forms": ["טיתונוס"] },
+      "match": {
+        "forms": [
+          "טיתונוס"
+        ]
+      },
       "searchQuery": "טיתונוס",
-      "related": ["eos"]
+      "related": [
+        "eos"
+      ]
     },
     {
       "id": "telemachus",
@@ -1328,9 +2395,20 @@
       "greek": "Τηλέμαχος",
       "category": "ithaca",
       "summary": "בנם היחיד של אודיסאוס ופנלופה. בראשית האפוס הוא נער חסר אונים מול המחזרים, אך בהדרכת אתנה הוא מתבגר, מכנס את אספת איתקה ומפליג לפילוס ולספרטה לחפש ידיעות על אביו.",
-      "match": { "forms": ["טלמאכוס", "טלמכוס", "תלמאכוס"] },
+      "match": {
+        "forms": [
+          "טלמאכוס",
+          "טלמכוס",
+          "תלמאכוס"
+        ]
+      },
       "searchQuery": "טלמאכוס",
-      "related": ["odysseus", "penelope", "athena", "peisistratus"]
+      "related": [
+        "odysseus",
+        "penelope",
+        "athena",
+        "peisistratus"
+      ]
     },
     {
       "id": "telemus",
@@ -1339,9 +2417,16 @@
       "greek": "Τήλεμος",
       "category": "mythic",
       "summary": "בן אורימוס, נביא שהזדקן בקרב הקיקלופים וחזה לפוליפמוס שיאבד את מאור עינו בידי אודיסאוס.",
-      "match": { "forms": ["טלמוס"] },
+      "match": {
+        "forms": [
+          "טלמוס"
+        ]
+      },
       "searchQuery": "טלמוס",
-      "related": ["eurymus", "polyphemus"]
+      "related": [
+        "eurymus",
+        "polyphemus"
+      ]
     },
     {
       "id": "telephus",
@@ -1350,9 +2435,15 @@
       "greek": "Τήλεφος",
       "category": "heroes",
       "summary": "מלך מיסיה ואביו של אוריפילוס שנפל בטרויה בידי נאופטולמוס.",
-      "match": { "forms": ["טלפוס"] },
+      "match": {
+        "forms": [
+          "טלפוס"
+        ]
+      },
       "searchQuery": "טלפוס",
-      "related": ["eurypylus"]
+      "related": [
+        "eurypylus"
+      ]
     },
     {
       "id": "tantalus",
@@ -1361,20 +2452,16 @@
       "greek": "Τάνταλος",
       "category": "underworld",
       "summary": "חוטא מיתי הנענש בשאול בייסורי צמא ורעב נצחיים: עומד בתוך אגם מים שמתחמק מפיו, ותחת עצי פרי שהרוח מרחיקה את ענפיהם בכל פעם שהוא מושיט אליהם יד.",
-      "match": { "forms": ["טנטלוס"] },
+      "match": {
+        "forms": [
+          "טנטלוס"
+        ]
+      },
       "searchQuery": "טנטלוס",
-      "related": ["tityus", "sisyphus"]
-    },
-    {
-      "id": "iasus",
-      "name": "יָאסוֹס",
-      "sortKey": "יאסוס",
-      "greek": "Ἴασος",
-      "category": "underworld",
-      "summary": "אביו של אמפיון מלך אורכומנוס וסבה של כלוריס אשת נלאוס.",
-      "match": { "forms": ["יאסוס"] },
-      "searchQuery": "יאסוס",
-      "related": ["amphion", "chloris"]
+      "related": [
+        "tityus",
+        "sisyphus"
+      ]
     },
     {
       "id": "jason",
@@ -1383,9 +2470,34 @@
       "greek": "Ἰάσων",
       "category": "heroes",
       "summary": "מנהיג הארגונאוטים ומפקד הספינה ״ארגו״, שהצליח לעבור בשלום בין הסלעים הנודדים (הפלנקטות) בזכות חיבתה של האלה הרה אליו.",
-      "match": { "forms": ["יאסון"] },
+      "match": {
+        "forms": [
+          "יאסון"
+        ]
+      },
       "searchQuery": "יאסון",
-      "related": ["hera", "aeetes"]
+      "related": [
+        "hera",
+        "aeetes"
+      ]
+    },
+    {
+      "id": "iasus",
+      "name": "יָאסוֹס",
+      "sortKey": "יאסוס",
+      "greek": "Ἴασος",
+      "category": "underworld",
+      "summary": "אביו של אמפיון מלך אורכומנוס וסבה של כלוריס אשת נלאוס.",
+      "match": {
+        "forms": [
+          "יאסוס"
+        ]
+      },
+      "searchQuery": "יאסוס",
+      "related": [
+        "amphion",
+        "chloris"
+      ]
     },
     {
       "id": "chloris",
@@ -1394,20 +2506,18 @@
       "greek": "Χλῶρις",
       "category": "underworld",
       "summary": "בת אמפיון מלך אורכומנוס ואשת נלאוס מלך פילוס. אמו של נסטור, כרומיוס, פריקלימנוס ובתם הנאווה פרו.",
-      "match": { "forms": ["כלוריס"] },
+      "match": {
+        "forms": [
+          "כלוריס"
+        ]
+      },
       "searchQuery": "כלוריס",
-      "related": ["neleus", "nestor", "chromius", "periclymenus"]
-    },
-    {
-      "id": "charybdis",
-      "name": "כָרִיבְּדִיס",
-      "sortKey": "כריבדיס",
-      "greek": "Χάρυβδις",
-      "category": "mythic",
-      "summary": "מפלצת ים אימתנית החיה תחת סלע ועץ תאנה במצר הצר מול סקילה. שואבת ופולטת את מי הים האפלים שלוש פעמים ביום; אודיסאוס ניצל ממנה בפעם השנייה כשהיתלה על עץ התאנה עד שנפלטו שרידי ספינתו.",
-      "match": { "forms": ["כריבדיס", "חריבדיס"] },
-      "searchQuery": "כריבדיס",
-      "related": ["scylla", "odysseus"]
+      "related": [
+        "neleus",
+        "nestor",
+        "chromius",
+        "periclymenus"
+      ]
     },
     {
       "id": "chromius",
@@ -1416,31 +2526,36 @@
       "greek": "Χρόμιος",
       "category": "underworld",
       "summary": "אחד מבניהם של נלאוס וכלוריס ואחיו של נסטור.",
-      "match": { "forms": ["כרומיוס"] },
+      "match": {
+        "forms": [
+          "כרומיוס"
+        ]
+      },
       "searchQuery": "כרומיוס",
-      "related": ["neleus", "chloris", "nestor"]
+      "related": [
+        "neleus",
+        "chloris",
+        "nestor"
+      ]
     },
     {
-      "id": "laertes",
-      "name": "לָאֶרְטֵס",
-      "sortKey": "לארטס",
-      "greek": "Λαέρτης",
-      "category": "ithaca",
-      "summary": "מלך איתקה לשעבר, בן ארקיסיוס, בעלה של אנטיקליאה ואביו הזקן של אודיסאוס. פרש לחווה וכרם מרוחקים מתוך יגון על היעדר בנו, ולכבודו אורגת פנלופה את תכריך הקבורה.",
-      "match": { "forms": ["לארטס", "לארטיס", "לאארתס"] },
-      "searchQuery": "לארטס",
-      "related": ["odysseus", "anticlia", "arceisius", "penelope"]
-    },
-    {
-      "id": "laerces",
-      "name": "לָאֶרְקֵס",
-      "sortKey": "לארקס",
-      "greek": "Λαέρκης",
-      "category": "hosts",
-      "summary": "הצורף המיומן בפילוס שמזמין נסטור כדי לצפות בזהב את קרני הפרה המוקרבת לאתנה.",
-      "match": { "forms": ["לארקס"] },
-      "searchQuery": "לארקס",
-      "related": ["nestor"]
+      "id": "charybdis",
+      "name": "כָרִיבְּדִיס",
+      "sortKey": "כריבדיס",
+      "greek": "Χάρυβδις",
+      "category": "mythic",
+      "summary": "מפלצת ים אימתנית החיה תחת סלע ועץ תאנה במצר הצר מול סקילה. שואבת ופולטת את מי הים האפלים שלוש פעמים ביום; אודיסאוס ניצל ממנה בפעם השנייה כשהיתלה על עץ התאנה עד שנפלטו שרידי ספינתו.",
+      "match": {
+        "forms": [
+          "כריבדיס",
+          "חריבדיס"
+        ]
+      },
+      "searchQuery": "כריבדיס",
+      "related": [
+        "scylla",
+        "odysseus"
+      ]
     },
     {
       "id": "laodamas",
@@ -1449,9 +2564,57 @@
       "greek": "Λαοδάμας",
       "category": "hosts",
       "summary": "בנו האהוב של אלקינואוס מלך הפאיאקים ואלוף האגרוף. מפנה לאודיסאוס את כיסאו ליד המלך ומזמין אותו להשתתף במשחקים.",
-      "match": { "forms": ["לאודמס", "לאודאמאס"] },
+      "match": {
+        "forms": [
+          "לאודמס",
+          "לאודאמאס"
+        ]
+      },
       "searchQuery": "לאודמס",
-      "related": ["alcinous", "halius", "euryalus"]
+      "related": [
+        "alcinous",
+        "halius",
+        "euryalus"
+      ]
+    },
+    {
+      "id": "laertes",
+      "name": "לָאֶרְטֵס",
+      "sortKey": "לארטס",
+      "greek": "Λαέρτης",
+      "category": "ithaca",
+      "summary": "מלך איתקה לשעבר, בן ארקיסיוס, בעלה של אנטיקליאה ואביו הזקן של אודיסאוס. פרש לחווה וכרם מרוחקים מתוך יגון על היעדר בנו, ולכבודו אורגת פנלופה את תכריך הקבורה.",
+      "match": {
+        "forms": [
+          "לארטס",
+          "לארטיס",
+          "לאארתס"
+        ]
+      },
+      "searchQuery": "לארטס",
+      "related": [
+        "odysseus",
+        "anticlia",
+        "arceisius",
+        "penelope"
+      ]
+    },
+    {
+      "id": "laerces",
+      "name": "לָאֶרְקֵס",
+      "sortKey": "לארקס",
+      "greek": "Λαέρκης",
+      "category": "hosts",
+      "summary": "הצורף המיומן בפילוס שמזמין נסטור כדי לצפות בזהב את קרני הפרה המוקרבת לאתנה.",
+      "match": {
+        "forms": [
+          "לארקס"
+        ]
+      },
+      "searchQuery": "לארקס",
+      "related": [
+        "nestor"
+      ]
     },
     {
       "id": "leda",
@@ -1460,9 +2623,18 @@
       "greek": "Λήδα",
       "category": "underworld",
       "summary": "אשת טינדראוס ואמם של התאומים קסטור ופולידוקס (וכן של הלנה). אודיסאוס רואה אותה בשאול ומספר על זכותם המיוחדת של בניה לחיות ולמות לסירוגין.",
-      "match": { "pointedForms": ["לֵדָה"] },
+      "match": {
+        "pointedForms": [
+          "לֵדָה"
+        ]
+      },
       "searchQuery": "לדה",
-      "related": ["tyndareus", "castor", "polydeuces", "helen"]
+      "related": [
+        "tyndareus",
+        "castor",
+        "polydeuces",
+        "helen"
+      ]
     },
     {
       "id": "leto",
@@ -1471,9 +2643,17 @@
       "greek": "Λητώ",
       "category": "gods",
       "summary": "טיטאנית ואמם של התאומים האלוהיים אפולון וארטמיס מזרע זאוס. הענק טיטיוס נענש בשאול על שפגע בכבודה.",
-      "match": { "pointedForms": ["לֵטוֹ"] },
+      "match": {
+        "pointedForms": [
+          "לֵטוֹ"
+        ]
+      },
       "searchQuery": "לטו",
-      "related": ["apollo", "artemis", "tityus"]
+      "related": [
+        "apollo",
+        "artemis",
+        "tityus"
+      ]
     },
     {
       "id": "leiocritus",
@@ -1482,9 +2662,16 @@
       "greek": "Λειώκριτος",
       "category": "ithaca",
       "summary": "בן אונור, אחד המחזרים החצופים הסותם בלעג את דברי מנטור ומפזר את אספת איתקה בשיר השני.",
-      "match": { "forms": ["ליאוקריטוס"] },
+      "match": {
+        "forms": [
+          "ליאוקריטוס"
+        ]
+      },
       "searchQuery": "ליאוקריטוס",
-      "related": ["mentor", "telemachus"]
+      "related": [
+        "mentor",
+        "telemachus"
+      ]
     },
     {
       "id": "lamus",
@@ -1493,9 +2680,15 @@
       "greek": "Λάμος",
       "category": "mythic",
       "summary": "המייסד המיתי של טלפילוס, עיר הליסטריגונים בעלת השערים הרחוקים.",
-      "match": { "pointedForms": ["לָמוֹס"] },
+      "match": {
+        "pointedForms": [
+          "לָמוֹס"
+        ]
+      },
       "searchQuery": "למוס",
-      "related": ["antiphates"]
+      "related": [
+        "antiphates"
+      ]
     },
     {
       "id": "lampetia",
@@ -1504,9 +2697,34 @@
       "greek": "Λαμπετίη",
       "category": "mythic",
       "summary": "נימפה בת הליוס וניאירה, הרועה יחד עם אחותה פאתוסה את עדרי השמש באי תרינאקיה. היא הממהרת לבשר לאביה כי מלחי אודיסאוס שחטו את פרותיו.",
-      "match": { "forms": ["למפטיה"] },
+      "match": {
+        "forms": [
+          "למפטיה"
+        ]
+      },
       "searchQuery": "למפטיה",
-      "related": ["phaethusa", "helios"]
+      "related": [
+        "phaethusa",
+        "helios"
+      ]
+    },
+    {
+      "id": "maia",
+      "name": "מָאיָה",
+      "sortKey": "מאיה",
+      "greek": "Μαῖα",
+      "category": "gods",
+      "summary": "נימפה בת הטיטאן אטלס ואמו של האל הרמס מזאוס; נזכרת בשיר הארבעה־עשר כשאומיוס מפריש מנת קודש לנימפות ולהרמס בן מאיה.",
+      "match": {
+        "pointedForms": [
+          "מָאיָה"
+        ]
+      },
+      "searchQuery": "מאיה",
+      "related": [
+        "hermes",
+        "atlas"
+      ]
     },
     {
       "id": "maera",
@@ -1515,9 +2733,16 @@
       "greek": "Μαῖρα",
       "category": "underworld",
       "summary": "אחת מנשות הקדם המופיעות בתהלוכת הנשים בשאול בשיר האחד־עשר.",
-      "match": { "pointedForms": ["מַאירָה"] },
+      "match": {
+        "pointedForms": [
+          "מַאירָה"
+        ]
+      },
       "searchQuery": "מאירה",
-      "related": ["clymene", "eriphyle"]
+      "related": [
+        "clymene",
+        "eriphyle"
+      ]
     },
     {
       "id": "megapenthes",
@@ -1526,9 +2751,17 @@
       "greek": "Μεγαπένθης",
       "category": "hosts",
       "summary": "בנו של מנלאוס משפחה (משמעות שמו: ״גדול־הצער״). עם הגעת טלמאכוס לספרטה נחגגת חתונתו עם בת אלקטור.",
-      "match": { "forms": ["מגפנתס"] },
+      "match": {
+        "forms": [
+          "מגפנתס"
+        ]
+      },
       "searchQuery": "מגפנתס",
-      "related": ["menelaus", "alector", "hermione"]
+      "related": [
+        "menelaus",
+        "alector",
+        "hermione"
+      ]
     },
     {
       "id": "megara",
@@ -1537,9 +2770,17 @@
       "greek": "Μεγάρα",
       "category": "underworld",
       "summary": "בת קראון מלך תבי ואשתו הראשונה של הרקלס, שאודיסאוס רואה בשאול.",
-      "match": { "forms": ["מגרה"] },
+      "match": {
+        "forms": [
+          "מגרה"
+        ]
+      },
       "searchQuery": "מגרה",
-      "related": ["creon", "heracles", "alcmene"]
+      "related": [
+        "creon",
+        "heracles",
+        "alcmene"
+      ]
     },
     {
       "id": "medon",
@@ -1548,9 +2789,17 @@
       "greek": "Μέδων",
       "category": "ithaca",
       "summary": "הכרוז הנאמן בארמון אודיסאוס. אף שהוא מקובל על המחזרים, הוא מאזין בסתר למזימתם לרצוח את טלמאכוס וממהר להזהיר את פנלופה.",
-      "match": { "pointedForms": ["מֵדוֹן"] },
+      "match": {
+        "pointedForms": [
+          "מֵדוֹן"
+        ]
+      },
       "searchQuery": "מדון",
-      "related": ["penelope", "telemachus", "antinous"]
+      "related": [
+        "penelope",
+        "telemachus",
+        "antinous"
+      ]
     },
     {
       "id": "muse",
@@ -1559,9 +2808,15 @@
       "greek": "Μοῦσα",
       "category": "gods",
       "summary": "אלת השירה וההשראה האפית, שאליה פונה הומרוס בשורה הראשונה של האודיסאה (״ספרי לי, מוזה, על האיש רב־התחבולות״) ואשר מעניקה לפייטן דמודוקוס את מתנת השירה.",
-      "match": { "forms": ["מוזה"] },
+      "match": {
+        "forms": [
+          "מוזה"
+        ]
+      },
       "searchQuery": "מוזה",
-      "related": ["demodocus"]
+      "related": [
+        "demodocus"
+      ]
     },
     {
       "id": "minos",
@@ -1570,9 +2825,17 @@
       "greek": "Μίνως",
       "category": "underworld",
       "summary": "בנו המהולל של זאוס, מלך כרתים הקדום ואביה של אריאדנה. בשאול הוא יושב אוחז שרביט זהב ושופט בין רוחות המתים.",
-      "match": { "forms": ["מינוס"] },
+      "match": {
+        "forms": [
+          "מינוס"
+        ]
+      },
       "searchQuery": "מינוס",
-      "related": ["zeus", "ariadne", "rhadamanthus"]
+      "related": [
+        "zeus",
+        "ariadne",
+        "rhadamanthus"
+      ]
     },
     {
       "id": "memnon",
@@ -1581,9 +2844,16 @@
       "greek": "Μέμνων",
       "category": "heroes",
       "summary": "בן אאוס אלת השחר ומלך האתיופים, שהיה היפה שבלוחמי טרויה והרג בקרב את אנטילוכוס בן נסטור.",
-      "match": { "forms": ["ממנון"] },
+      "match": {
+        "forms": [
+          "ממנון"
+        ]
+      },
       "searchQuery": "ממנון",
-      "related": ["eos", "antilochus"]
+      "related": [
+        "eos",
+        "antilochus"
+      ]
     },
     {
       "id": "mentor",
@@ -1592,9 +2862,18 @@
       "greek": "Μέντωρ",
       "category": "ithaca",
       "summary": "רעו הוותיק של אודיסאוס באיתקה, שאודיסאוס הפקיד בידיו את הבית בצאתו לטרויה. נוזף בעם באספה, ואתנה לובשת את דמותו כדי ללוות ולהדריך את טלמאכוס במסעו.",
-      "match": { "forms": ["מנטור", "מינטור"] },
+      "match": {
+        "forms": [
+          "מנטור",
+          "מינטור"
+        ]
+      },
       "searchQuery": "מנטור",
-      "related": ["athena", "telemachus", "odysseus"]
+      "related": [
+        "athena",
+        "telemachus",
+        "odysseus"
+      ]
     },
     {
       "id": "mentes",
@@ -1603,9 +2882,18 @@
       "greek": "Μέντης",
       "category": "hosts",
       "summary": "בן אנכיאלוס ומושל שבט הטפים אוהבי־המשוטים, ידיד אביו של טלמאכוס. אתנה לובשת את דמותו בביקורה הראשון באיתקה כדי לעודד את טלמאכוס.",
-      "match": { "forms": ["מנטס", "מינטס"] },
+      "match": {
+        "forms": [
+          "מנטס",
+          "מינטס"
+        ]
+      },
       "searchQuery": "מנטס",
-      "related": ["athena", "anchialus", "telemachus"]
+      "related": [
+        "athena",
+        "anchialus",
+        "telemachus"
+      ]
     },
     {
       "id": "menelaus",
@@ -1614,9 +2902,37 @@
       "greek": "Μενέλαος",
       "category": "heroes",
       "summary": "בן אטראוס, אחי אגממנון, מלך ספרטה ובעלה של הלנה. לאחר נדודים ארוכים במצרים ובמזרח שב לביתו, מארח את טלמאכוס בשיר הרביעי ומספר לו על מפגשו עם פרוטאוס ועל היות אודיסאוס חי אצל קליפסו.",
-      "match": { "forms": ["מנלאוס", "מנילאוס"] },
+      "match": {
+        "forms": [
+          "מנלאוס",
+          "מנילאוס"
+        ]
+      },
       "searchQuery": "מנלאוס",
-      "related": ["helen", "agamemnon", "telemachus", "proteus"]
+      "related": [
+        "helen",
+        "agamemnon",
+        "telemachus",
+        "proteus"
+      ]
+    },
+    {
+      "id": "mesaulius",
+      "name": "מֶסַאוּלְיוֹס",
+      "sortKey": "מסאוליוס",
+      "greek": "Μεσαύλιος",
+      "category": "ithaca",
+      "summary": "עבד שרכש אומיוס מכספו שלו מידי הטפיים בהעדר אודיסאוס; מחלק את הלחם ומסייע במשק המכלאות בשיר הארבעה־עשר.",
+      "match": {
+        "forms": [
+          "מסאוליוס"
+        ]
+      },
+      "searchQuery": "מסאוליוס",
+      "related": [
+        "eumaeus",
+        "odysseus"
+      ]
     },
     {
       "id": "mastor",
@@ -1625,9 +2941,15 @@
       "greek": "Μάστωρ",
       "category": "ithaca",
       "summary": "אביו של הנביא והזקן המכובד הליתרסס מאיתקה.",
-      "match": { "forms": ["מסטור"] },
+      "match": {
+        "forms": [
+          "מסטור"
+        ]
+      },
       "searchQuery": "מסטור",
-      "related": ["halitherses"]
+      "related": [
+        "halitherses"
+      ]
     },
     {
       "id": "maron",
@@ -1636,9 +2958,17 @@
       "greek": "Μάρων",
       "category": "hosts",
       "summary": "בן אואנתס, כוהן אפולון באיסמרוס שבקיקונים. משחס אודיסאוס על חייו וחיי משפחתו, העניק לו מרון מתנות יקרות ושנים־עשר כדי יין מתוק ועז — שבו השתמש אודיסאוס להשתכרות פוליפמוס.",
-      "match": { "pointedForms": ["מָרוֹן"] },
+      "match": {
+        "pointedForms": [
+          "מָרוֹן"
+        ]
+      },
       "searchQuery": "מרון",
-      "related": ["odysseus", "polyphemus", "apollo"]
+      "related": [
+        "odysseus",
+        "polyphemus",
+        "apollo"
+      ]
     },
     {
       "id": "mermerus",
@@ -1647,9 +2977,15 @@
       "greek": "Μέρμερος",
       "category": "hosts",
       "summary": "אביו של אילוס מהעיר אפירה, המוזכר בזיכרונות מנטס על נעורי אודיסאוס.",
-      "match": { "forms": ["מרמרוס"] },
+      "match": {
+        "forms": [
+          "מרמרוס"
+        ]
+      },
       "searchQuery": "מרמרוס",
-      "related": ["ilus"]
+      "related": [
+        "ilus"
+      ]
     },
     {
       "id": "naubolus",
@@ -1658,9 +2994,15 @@
       "greek": "Ναύβολος",
       "category": "hosts",
       "summary": "אביו של האלוף הפאיאקי אוריאלוס.",
-      "match": { "forms": ["נאובולוס"] },
+      "match": {
+        "forms": [
+          "נאובולוס"
+        ]
+      },
       "searchQuery": "נאובולוס",
-      "related": ["euryalus"]
+      "related": [
+        "euryalus"
+      ]
     },
     {
       "id": "nauteus",
@@ -1669,9 +3011,15 @@
       "greek": "Ναυτεύς",
       "category": "hosts",
       "summary": "צעיר פאיאקי המתחרה במשחקי האתלטיקה בחצר אלקינואוס.",
-      "match": { "forms": ["נאוטאוס"] },
+      "match": {
+        "forms": [
+          "נאוטאוס"
+        ]
+      },
       "searchQuery": "נאוטאוס",
-      "related": ["alcinous"]
+      "related": [
+        "alcinous"
+      ]
     },
     {
       "id": "nausicaa",
@@ -1680,9 +3028,20 @@
       "greek": "Ναυσικάα",
       "category": "hosts",
       "summary": "נסיכת הפאיאקים, בתם התמה והנבונה של אלקינואוס וארטה. בהשראת חלום מאתנה יוצאת לכבס בנהר, מוצאת את אודיסאוס הניצול מן הים, מעניקה לו בגדים ומכוונת אותו אל ארמון הוריה.",
-      "match": { "forms": ["נאוסיקאה", "נאוסיקא", "נאוסיקה"] },
+      "match": {
+        "forms": [
+          "נאוסיקאה",
+          "נאוסיקא",
+          "נאוסיקה"
+        ]
+      },
       "searchQuery": "נאוסיקאה",
-      "related": ["alcinous", "arete", "odysseus", "eurymedusa"]
+      "related": [
+        "alcinous",
+        "arete",
+        "odysseus",
+        "eurymedusa"
+      ]
     },
     {
       "id": "nausithous",
@@ -1691,9 +3050,17 @@
       "greek": "Ναυσίθοος",
       "category": "hosts",
       "summary": "בנם של פוסידון ופריבויה ואביו של המלך אלקינואוס. הוביל את הפאיאקים מהיפריה אל האי סכריה הרחק מן הקיקלופים, והוריש לבנו נבואה עתיקה על זעמו של פוסידון.",
-      "match": { "forms": ["נאוסיתואוס"] },
+      "match": {
+        "forms": [
+          "נאוסיתואוס"
+        ]
+      },
       "searchQuery": "נאוסיתואוס",
-      "related": ["alcinous", "poseidon", "periboea"]
+      "related": [
+        "alcinous",
+        "poseidon",
+        "periboea"
+      ]
     },
     {
       "id": "neoptolemus",
@@ -1702,9 +3069,17 @@
       "greek": "Νεοπτόλεμος",
       "category": "heroes",
       "summary": "בנו הצעיר והאמיץ של אכילס, שאודיסאוס העלה מן האי סקירוס לטרויה לאחר מות אביו. הצטיין במועצה ובקרב, יצא מסוס העץ בלא פגע ונישא להרמיונה בת מנלאוס.",
-      "match": { "forms": ["נאופטולמוס"] },
+      "match": {
+        "forms": [
+          "נאופטולמוס"
+        ]
+      },
       "searchQuery": "נאופטולמוס",
-      "related": ["achilles", "hermione", "eurypylus"]
+      "related": [
+        "achilles",
+        "hermione",
+        "eurypylus"
+      ]
     },
     {
       "id": "noemon",
@@ -1713,9 +3088,17 @@
       "greek": "Νοήμων",
       "category": "ithaca",
       "summary": "בן פרוניוס, אזרח נדיב מאיתקה שהשאיל לטלמאכוס (ולאתנה בדמותו) את ספינתו המהירה. בשיר הרביעי חושף בתמימותו את הפלגת טלמאכוס בפני אנטינואוס.",
-      "match": { "forms": ["נואמון"] },
+      "match": {
+        "forms": [
+          "נואמון"
+        ]
+      },
       "searchQuery": "נואמון",
-      "related": ["phronius", "telemachus", "antinous"]
+      "related": [
+        "phronius",
+        "telemachus",
+        "antinous"
+      ]
     },
     {
       "id": "notus",
@@ -1724,9 +3107,17 @@
       "greek": "Νότος",
       "category": "gods",
       "summary": "רוח הדרום הסוערת, הנושבת במצוקת אודיסאוס מול פוסידון ומחזירה אותו לאחר טביעת ספינתו היישר אל כריבדיס.",
-      "match": { "forms": ["נוטוס"] },
+      "match": {
+        "forms": [
+          "נוטוס"
+        ]
+      },
       "searchQuery": "נוטוס",
-      "related": ["eurus", "boreas", "zephyrus"]
+      "related": [
+        "eurus",
+        "boreas",
+        "zephyrus"
+      ]
     },
     {
       "id": "neleus",
@@ -1735,9 +3126,18 @@
       "greek": "Νηλεύς",
       "category": "underworld",
       "summary": "בנם של פוסידון וטירו, מייסד ומלך פילוס הקדום, בעלה של כלוריס ואביו של נסטור.",
-      "match": { "pointedForms": ["נֵלֵאוּס"] },
+      "match": {
+        "pointedForms": [
+          "נֵלֵאוּס"
+        ]
+      },
       "searchQuery": "נלאוס",
-      "related": ["tyro", "chloris", "nestor", "pelias"]
+      "related": [
+        "tyro",
+        "chloris",
+        "nestor",
+        "pelias"
+      ]
     },
     {
       "id": "nestor",
@@ -1746,9 +3146,20 @@
       "greek": "Νέστωρ",
       "category": "heroes",
       "summary": "בן נלאוס, מלך פילוס החכם והזקן (״מאלף־הסוסים מגרניה״) שמלך שלושה דורות. מארח את טלמאכוס בשיר השלישי, מספר על חורבן טרויה ושיבת האכאים ושולח עמו את בנו פיסיסטרטוס לספרטה.",
-      "match": { "forms": ["נסטור", "ניסטור"] },
+      "match": {
+        "forms": [
+          "נסטור",
+          "ניסטור"
+        ]
+      },
       "searchQuery": "נסטור",
-      "related": ["peisistratus", "antilochus", "polycaste", "neleus", "telemachus"]
+      "related": [
+        "peisistratus",
+        "antilochus",
+        "polycaste",
+        "neleus",
+        "telemachus"
+      ]
     },
     {
       "id": "stratios",
@@ -1757,9 +3168,15 @@
       "greek": "Στρατίος",
       "category": "hosts",
       "summary": "אחד מבניו של נסטור מלך פילוס, המשתתף בטקס הזבח לאתנה.",
-      "match": { "forms": ["סטרטיוס"] },
+      "match": {
+        "forms": [
+          "סטרטיוס"
+        ]
+      },
       "searchQuery": "סטרטיוס",
-      "related": ["nestor"]
+      "related": [
+        "nestor"
+      ]
     },
     {
       "id": "sisyphus",
@@ -1768,9 +3185,16 @@
       "greek": "Σίσυφος",
       "category": "underworld",
       "summary": "מלך קורינתוס הערמומי הנידון בשאול לעונש אינסופי: לגלגל סלע כבד במעלה הר, וברגע שהוא כמעט מגיע לפסגה מתגלגל הסלע בחזרה לתחתית.",
-      "match": { "forms": ["סיזיפוס"] },
+      "match": {
+        "forms": [
+          "סיזיפוס"
+        ]
+      },
       "searchQuery": "סיזיפוס",
-      "related": ["tantalus", "tityus"]
+      "related": [
+        "tantalus",
+        "tityus"
+      ]
     },
     {
       "id": "sirens",
@@ -1779,9 +3203,17 @@
       "greek": "Σειρῆνες",
       "category": "mythic",
       "summary": "ישויות מיתיות ששירתן המכשפת והיודעת־כול מושכת מלחים אל מותם על חוף עצמות. אודיסאוס אוטם בשעווה את אוזני רעיו ומצווה לקושרו לתורן כדי להאזין לשירתן ולשרוד.",
-      "match": { "forms": ["סירנות", "סירנה"] },
+      "match": {
+        "forms": [
+          "סירנות",
+          "סירנה"
+        ]
+      },
       "searchQuery": "סירנות",
-      "related": ["circe", "odysseus"]
+      "related": [
+        "circe",
+        "odysseus"
+      ]
     },
     {
       "id": "salmoneus",
@@ -1790,9 +3222,15 @@
       "greek": "Σαλμωνεύς",
       "category": "underworld",
       "summary": "אביה של טירו, אשת קרתאוס ואמו של נלאוס.",
-      "match": { "forms": ["סלמונאוס"] },
+      "match": {
+        "forms": [
+          "סלמונאוס"
+        ]
+      },
       "searchQuery": "סלמונאוס",
-      "related": ["tyro"]
+      "related": [
+        "tyro"
+      ]
     },
     {
       "id": "scylla",
@@ -1801,20 +3239,17 @@
       "greek": "Σκύλλα",
       "category": "mythic",
       "summary": "מפלצת אלמותית בת קרטאיס, בעלת שישה ראשים ושתים־עשרה רגליים השוכנת במערה גבוהה מול כריבדיס. ברגע מעבר הספינה חוטפת וטורפת שישה מטובי רעיו של אודיסאוס.",
-      "match": { "forms": ["סקילה"] },
+      "match": {
+        "forms": [
+          "סקילה"
+        ]
+      },
       "searchQuery": "סקילה",
-      "related": ["charybdis", "crataeis", "odysseus"]
-    },
-    {
-      "id": "phaethusa",
-      "name": "פָאתוּסָה",
-      "sortKey": "פאתוסה",
-      "greek": "Φαέθουσα",
-      "category": "mythic",
-      "summary": "נימפה בת הליוס וניאירה (משמעות שמה: ״הזוהרת״), השומרת עם אחותה למפטיה על עדרי השמש באי תרינאקיה.",
-      "match": { "forms": ["פאתוסה"] },
-      "searchQuery": "פאתוסה",
-      "related": ["lampetia", "helios"]
+      "related": [
+        "charybdis",
+        "crataeis",
+        "odysseus"
+      ]
     },
     {
       "id": "paeeon",
@@ -1823,9 +3258,33 @@
       "greek": "Παιήων",
       "category": "gods",
       "summary": "רופא האלים באולימפוס, שעל זרעו מיוחסים רופאי מצרים המופלאים.",
-      "match": { "forms": ["פאייאון"] },
+      "match": {
+        "forms": [
+          "פאייאון"
+        ]
+      },
       "searchQuery": "פאייאון",
-      "related": ["polydamna"]
+      "related": [
+        "polydamna"
+      ]
+    },
+    {
+      "id": "phaethusa",
+      "name": "פָאתוּסָה",
+      "sortKey": "פאתוסה",
+      "greek": "Φαέθουσα",
+      "category": "mythic",
+      "summary": "נימפה בת הליוס וניאירה (משמעות שמה: ״הזוהרת״), השומרת עם אחותה למפטיה על עדרי השמש באי תרינאקיה.",
+      "match": {
+        "forms": [
+          "פאתוסה"
+        ]
+      },
+      "searchQuery": "פאתוסה",
+      "related": [
+        "lampetia",
+        "helios"
+      ]
     },
     {
       "id": "phaedra",
@@ -1834,9 +3293,17 @@
       "greek": "Φαίδρα",
       "category": "underworld",
       "summary": "בת מינוס מלך כרתים ואשת תסאוס, הנזכרת בין רוחות הנשים בשיר האחד־עשר.",
-      "match": { "forms": ["פדרה"] },
+      "match": {
+        "forms": [
+          "פדרה"
+        ]
+      },
       "searchQuery": "פדרה",
-      "related": ["ariadne", "theseus", "procris"]
+      "related": [
+        "ariadne",
+        "theseus",
+        "procris"
+      ]
     },
     {
       "id": "poeas",
@@ -1845,9 +3312,15 @@
       "greek": "Ποίας",
       "category": "heroes",
       "summary": "אביו של הקשת האכאי המהולל פילוקטטס.",
-      "match": { "forms": ["פויאס"] },
+      "match": {
+        "forms": [
+          "פויאס"
+        ]
+      },
       "searchQuery": "פויאס",
-      "related": ["philoctetes"]
+      "related": [
+        "philoctetes"
+      ]
     },
     {
       "id": "polybus",
@@ -1856,20 +3329,16 @@
       "greek": "Πόλυβος",
       "category": "ithaca",
       "summary": "שם המופיע אצל שתי דמויות: אביו של המחזר הבכיר אורימאכוס באיתקה, וכן עשיר מתבאי שבמצרים (בעלה של אלקנדרה) שאירח את מנלאוס והלנה; גם פאיאקי המכין כדור מחול נקרא בשם זה.",
-      "match": { "forms": ["פוליבוס"] },
+      "match": {
+        "forms": [
+          "פוליבוס"
+        ]
+      },
       "searchQuery": "פוליבוס",
-      "related": ["eurymachus", "alcandra"]
-    },
-    {
-      "id": "polydamna",
-      "name": "פּוֹלִידַמְנָה",
-      "sortKey": "פולידמנה",
-      "greek": "Πολύδαμνα",
-      "category": "hosts",
-      "summary": "אשת תון המצרי, שנתנה להלנה סמים ועשבי מרפא מופלאים ממצרים ובהם סם השכחה מן הצער.",
-      "match": { "forms": ["פולידמנה"] },
-      "searchQuery": "פולידמנה",
-      "related": ["thon", "helen"]
+      "related": [
+        "eurymachus",
+        "alcandra"
+      ]
     },
     {
       "id": "polydeuces",
@@ -1878,9 +3347,35 @@
       "greek": "Πολυδεύκης",
       "category": "underworld",
       "summary": "בנם של לדה וטינדראוס (אחד התאומים הדיוסקורים, לצד קסטור), אגרופן מהולל שקיבל מזאוס חיים ומוות לסירוגין עם אחיו.",
-      "match": { "forms": ["פולידוקס"] },
+      "match": {
+        "forms": [
+          "פולידוקס"
+        ]
+      },
       "searchQuery": "פולידוקס",
-      "related": ["castor", "leda", "tyndareus"]
+      "related": [
+        "castor",
+        "leda",
+        "tyndareus"
+      ]
+    },
+    {
+      "id": "polydamna",
+      "name": "פּוֹלִידַמְנָה",
+      "sortKey": "פולידמנה",
+      "greek": "Πολύδαμνα",
+      "category": "hosts",
+      "summary": "אשת תון המצרי, שנתנה להלנה סמים ועשבי מרפא מופלאים ממצרים ובהם סם השכחה מן הצער.",
+      "match": {
+        "forms": [
+          "פולידמנה"
+        ]
+      },
+      "searchQuery": "פולידמנה",
+      "related": [
+        "thon",
+        "helen"
+      ]
     },
     {
       "id": "polites",
@@ -1889,9 +3384,17 @@
       "greek": "Πολίτης",
       "category": "heroes",
       "summary": "היקר והאהוב ברעי אודיסאוס. באי קירקה הוא קורא אל האלה השרה על הנול ומוביל את חבריו פנימה אל מלכודת הכישוף.",
-      "match": { "forms": ["פוליטס"] },
+      "match": {
+        "forms": [
+          "פוליטס"
+        ]
+      },
       "searchQuery": "פוליטס",
-      "related": ["odysseus", "circe", "eurylochus"]
+      "related": [
+        "odysseus",
+        "circe",
+        "eurylochus"
+      ]
     },
     {
       "id": "polyneus",
@@ -1900,9 +3403,15 @@
       "greek": "Πολύνηος",
       "category": "hosts",
       "summary": "אביו של אמפיאלוס, אלוף הקפיצה בקרב הפאיאקים.",
-      "match": { "forms": ["פולינאוס"] },
+      "match": {
+        "forms": [
+          "פולינאוס"
+        ]
+      },
       "searchQuery": "פולינאוס",
-      "related": ["amphialus"]
+      "related": [
+        "amphialus"
+      ]
     },
     {
       "id": "polyphemus",
@@ -1911,9 +3420,19 @@
       "greek": "Πολύφημος",
       "category": "mythic",
       "summary": "הקיקלופ הענק חד־העין, בנם של פוסידון ותואוסה. כלא את אודיסאוס ורעיו במערתו וטרף שישה מהם; לאחר שעוור בידי ״שום־איש״, הטיל קללה אל אביו פוסידון שרדפה את אודיסאוס שנים ארוכות.",
-      "match": { "forms": ["פוליפמוס", "פוליפימוס"] },
+      "match": {
+        "forms": [
+          "פוליפמוס",
+          "פוליפימוס"
+        ]
+      },
       "searchQuery": "פוליפמוס",
-      "related": ["poseidon", "thoosa", "odysseus", "telemus"]
+      "related": [
+        "poseidon",
+        "thoosa",
+        "odysseus",
+        "telemus"
+      ]
     },
     {
       "id": "polycaste",
@@ -1922,9 +3441,16 @@
       "greek": "Πολυκάστη",
       "category": "hosts",
       "summary": "בתו הצעירה והיפה של נסטור מלך פילוס, הרוחצת ומושחת בשמן את טלמאכוס כמיטב נימוסי האירוח ההומריים.",
-      "match": { "forms": ["פוליקסטה"] },
+      "match": {
+        "forms": [
+          "פוליקסטה"
+        ]
+      },
       "searchQuery": "פוליקסטה",
-      "related": ["nestor", "telemachus"]
+      "related": [
+        "nestor",
+        "telemachus"
+      ]
     },
     {
       "id": "ponteus",
@@ -1933,9 +3459,15 @@
       "greek": "Ποντεύς",
       "category": "hosts",
       "summary": "אציל פאיאקי צעיר שהתחרה במשחקי האתלטיקה בסכריה.",
-      "match": { "forms": ["פונטאוס"] },
+      "match": {
+        "forms": [
+          "פונטאוס"
+        ]
+      },
       "searchQuery": "פונטאוס",
-      "related": ["alcinous"]
+      "related": [
+        "alcinous"
+      ]
     },
     {
       "id": "pontonous",
@@ -1944,9 +3476,16 @@
       "greek": "Ποντόνοος",
       "category": "hosts",
       "summary": "הכרוז הנאמן של חצר המלך אלקינואוס בסכריה, המוזג יין לנסכים ומוליך בעדינות את הפייטן העיוור דמודוקוס.",
-      "match": { "forms": ["פונטונואוס"] },
+      "match": {
+        "forms": [
+          "פונטונואוס"
+        ]
+      },
       "searchQuery": "פונטונואוס",
-      "related": ["alcinous", "demodocus"]
+      "related": [
+        "alcinous",
+        "demodocus"
+      ]
     },
     {
       "id": "poseidon",
@@ -1955,9 +3494,23 @@
       "greek": "Ποσειδῶν",
       "category": "gods",
       "summary": "אל הים ו״מרעיד־הארץ״, אחיו של זאוס ואבי הקיקלופ פוליפמוס. רודף את אודיסאוס בזעם על עיוור בנו, מנפץ את רפסודתו בסערה והופך לאבן את ספינת הפאיאקים שהשיבוהו לאיתקה.",
-      "match": { "forms": ["פוסידון", "פוסיידון"], "phrases": ["מרעיד הארץ", "מרעיש הארץ"] },
+      "match": {
+        "forms": [
+          "פוסידון",
+          "פוסיידון"
+        ],
+        "phrases": [
+          "מרעיד הארץ",
+          "מרעיש הארץ"
+        ]
+      },
       "searchQuery": "פוסידון",
-      "related": ["polyphemus", "zeus", "amphitrite", "odysseus"]
+      "related": [
+        "polyphemus",
+        "zeus",
+        "amphitrite",
+        "odysseus"
+      ]
     },
     {
       "id": "phorcys",
@@ -1966,9 +3519,16 @@
       "greek": "Φόρκυς",
       "category": "gods",
       "summary": "אל ים קדום (״זקן הים״), אביה של תואוסה וסבו של פוליפמוס. על שמו קרוי נמל פורקיס באיתקה, שבו מנחיתים הפאיאקים את אודיסאוס הישן.",
-      "match": { "forms": ["פורקיס"] },
+      "match": {
+        "forms": [
+          "פורקיס"
+        ]
+      },
       "searchQuery": "פורקיס",
-      "related": ["thoosa", "polyphemus"]
+      "related": [
+        "thoosa",
+        "polyphemus"
+      ]
     },
     {
       "id": "patroclus",
@@ -1977,9 +3537,34 @@
       "greek": "Πάτροκλος",
       "category": "heroes",
       "summary": "רעו האהוב של אכילס שנפל בשדה טרויה. צלו מלווה את אכילס גם בשאול.",
-      "match": { "forms": ["פטרוקלוס"] },
+      "match": {
+        "forms": [
+          "פטרוקלוס"
+        ]
+      },
       "searchQuery": "פטרוקלוס",
-      "related": ["achilles", "antilochus"]
+      "related": [
+        "achilles",
+        "antilochus"
+      ]
+    },
+    {
+      "id": "pheidon",
+      "name": "פֵידוֹן",
+      "sortKey": "פידון",
+      "greek": "Φείδων",
+      "category": "hosts",
+      "summary": "מלך התספרוטים הנדיב ב״שקר הכרתי״ הגדול של אודיסאוס, שלפי הבדיה אירח הן את הנודד והן את אודיסאוס עצמו בדרכו אל אורקל דודונה.",
+      "match": {
+        "forms": [
+          "פידון"
+        ]
+      },
+      "searchQuery": "פידון",
+      "related": [
+        "odysseus",
+        "acastus"
+      ]
     },
     {
       "id": "pheydimus",
@@ -1988,9 +3573,16 @@
       "greek": "Φαίδιμος",
       "category": "hosts",
       "summary": "מלך הצידונים שאירח את מנלאוס בנדודיו והעניק לו אגן ערבוב מכסף עם שפת זהב, מעשה ידי הפיסטוס.",
-      "match": { "forms": ["פידימוס"] },
+      "match": {
+        "forms": [
+          "פידימוס"
+        ]
+      },
       "searchQuery": "פידימוס",
-      "related": ["menelaus", "hephaestus"]
+      "related": [
+        "menelaus",
+        "hephaestus"
+      ]
     },
     {
       "id": "philoctetes",
@@ -1999,9 +3591,16 @@
       "greek": "Φιλοκτήτης",
       "category": "heroes",
       "summary": "בן פויאס והקשת המהולל ביותר מבין האכאים בטרויה (שאפילו אודיסאוס מכיר בעליונותו בקשת). שב לביתו בשלום לאחר המלחמה.",
-      "match": { "forms": ["פילוקטטס"] },
+      "match": {
+        "forms": [
+          "פילוקטטס"
+        ]
+      },
       "searchQuery": "פילוקטטס",
-      "related": ["poeas", "odysseus"]
+      "related": [
+        "poeas",
+        "odysseus"
+      ]
     },
     {
       "id": "peisistratus",
@@ -2010,9 +3609,18 @@
       "greek": "Πεισίστρατος",
       "category": "hosts",
       "summary": "בנו הצעיר והנבון של נסטור מלך פילוס. מקבל את פני טלמאכוס בחמימות ונוהג עמו במרכבה כל הדרך אל ארמון מנלאוס בספרטה.",
-      "match": { "forms": ["פיסיסטרטוס", "פייסיסטרטוס"] },
+      "match": {
+        "forms": [
+          "פיסיסטרטוס",
+          "פייסיסטרטוס"
+        ]
+      },
       "searchQuery": "פיסיסטרטוס",
-      "related": ["nestor", "telemachus", "menelaus"]
+      "related": [
+        "nestor",
+        "telemachus",
+        "menelaus"
+      ]
     },
     {
       "id": "peirithous",
@@ -2021,9 +3629,16 @@
       "greek": "Πειρίθοος",
       "category": "underworld",
       "summary": "מלך הלפיתים ורעו הקרוב של תסאוס, שנכלא עמו בשאול לאחר שניסו לחטוף את פרספונה.",
-      "match": { "forms": ["פיריתואוס"] },
+      "match": {
+        "forms": [
+          "פיריתואוס"
+        ]
+      },
       "searchQuery": "פיריתואוס",
-      "related": ["theseus", "persephone"]
+      "related": [
+        "theseus",
+        "persephone"
+      ]
     },
     {
       "id": "peleus",
@@ -2032,9 +3647,16 @@
       "greek": "Πηλεύς",
       "category": "heroes",
       "summary": "מלך המירמידונים ואביו הזקן של אכילס. בשאול שואל אכילס בדאגה על גורלו ומצב כבודו בזקנתו.",
-      "match": { "forms": ["פלאוס"] },
+      "match": {
+        "forms": [
+          "פלאוס"
+        ]
+      },
       "searchQuery": "פלאוס",
-      "related": ["achilles", "neoptolemus"]
+      "related": [
+        "achilles",
+        "neoptolemus"
+      ]
     },
     {
       "id": "pelias",
@@ -2043,9 +3665,17 @@
       "greek": "Πελίας",
       "category": "underworld",
       "summary": "בנם של פוסידון וטירו ואחיו התאום של נלאוס, שמלך ביולקוס רחבת־המחולות.",
-      "match": { "forms": ["פליאס"] },
+      "match": {
+        "forms": [
+          "פליאס"
+        ]
+      },
       "searchQuery": "פליאס",
-      "related": ["tyro", "neleus", "poseidon"]
+      "related": [
+        "tyro",
+        "neleus",
+        "poseidon"
+      ]
     },
     {
       "id": "phemius",
@@ -2054,9 +3684,17 @@
       "greek": "Φήμιος",
       "category": "ithaca",
       "summary": "פייטן הארמון באיתקה, בן טרפיוס, הנאלץ לשיר בפני המחזרים בכפייה. שירתו על שיבתם המרה של האכאים מביאה את פנלופה לידי דמעות.",
-      "match": { "forms": ["פמיוס", "פימיוס"] },
+      "match": {
+        "forms": [
+          "פמיוס",
+          "פימיוס"
+        ]
+      },
       "searchQuery": "פמיוס",
-      "related": ["penelope", "telemachus"]
+      "related": [
+        "penelope",
+        "telemachus"
+      ]
     },
     {
       "id": "penelope",
@@ -2065,75 +3703,20 @@
       "greek": "Πηνελόπεια",
       "category": "ithaca",
       "summary": "בת איקריוס, אשת אודיסאוס ואמו של טלמאכוס. שומרת על נאמנותה לבעלה עשרים שנה ודוחה את המחזרים באמצעות תחבולת אריגת התכריך ללארטס ופרימתו בכל לילה.",
-      "match": { "forms": ["פנלופה", "פנלופי", "פינלופה"] },
+      "match": {
+        "forms": [
+          "פנלופה",
+          "פנלופי",
+          "פינלופה"
+        ]
+      },
       "searchQuery": "פנלופה",
-      "related": ["odysseus", "telemachus", "icarius", "laertes"]
-    },
-    {
-      "id": "periboea",
-      "name": "פֶּרִיבּוֹיָה",
-      "sortKey": "פריבויה",
-      "greek": "Περίβοια",
-      "category": "mythic",
-      "summary": "בתו הצעירה והיפה של אורימדון מלך הגיגנטים. התאחדה עם פוסידון וילדה את נאוסיתואוס, אביו של אלקינואוס.",
-      "match": { "forms": ["פריבויה"] },
-      "searchQuery": "פריבויה",
-      "related": ["eurymedon", "poseidon", "nausithous"]
-    },
-    {
-      "id": "priam",
-      "name": "פְּרִיאָמוֹס",
-      "sortKey": "פריאמוס",
-      "greek": "Πρίαμος",
-      "category": "heroes",
-      "summary": "מלך טרויה הזקן בעת המלחמה ואביה של הנביאה קסנדרה (ושל הקטור, פאריס ודייפובוס).",
-      "match": { "forms": ["פריאמוס"] },
-      "searchQuery": "פריאמוס",
-      "related": ["cassandra", "deiphobus"]
-    },
-    {
-      "id": "perimedes",
-      "name": "פֶּרִימֵדֵס",
-      "sortKey": "פרימדס",
-      "greek": "Περιμήδης",
-      "category": "heroes",
-      "summary": "אחד מרעיו הבולטים של אודיסאוס, המסייע לאורילוכוס להחזיק את הקורבנות בטקס הנקיה ולקשור את אודיסאוס לתורן מול הסירנות.",
-      "match": { "forms": ["פרימדס"] },
-      "searchQuery": "פרימדס",
-      "related": ["eurylochus", "odysseus"]
-    },
-    {
-      "id": "prymneus",
-      "name": "פְּרִימְנֵאוּס",
-      "sortKey": "פרימנאוס",
-      "greek": "Πρυμνεύς",
-      "category": "hosts",
-      "summary": "אציל פאיאקי צעיר שהתחרה במשחקי האתלטיקה בחצר אלקינואוס.",
-      "match": { "forms": ["פרימנאוס"] },
-      "searchQuery": "פרימנאוס",
-      "related": ["alcinous"]
-    },
-    {
-      "id": "periclymenus",
-      "name": "פֶּרִיקְלִימֶנוֹס",
-      "sortKey": "פריקלימנוס",
-      "greek": "Περικλύμενος",
-      "category": "underworld",
-      "summary": "אחד מבניהם של נלאוס וכלוריס ואחיו הגאה של נסטור.",
-      "match": { "forms": ["פריקלימנוס"] },
-      "searchQuery": "פריקלימנוס",
-      "related": ["neleus", "chloris", "nestor"]
-    },
-    {
-      "id": "proreus",
-      "name": "פְּרוֹרֵאוּס",
-      "sortKey": "פרוראוס",
-      "greek": "Πρωρεύς",
-      "category": "hosts",
-      "summary": "אציל פאיאקי צעיר שהשתתף במשחקי האתלטיקה בסכריה.",
-      "match": { "forms": ["פרוראוס"] },
-      "searchQuery": "פרוראוס",
-      "related": ["alcinous"]
+      "related": [
+        "odysseus",
+        "telemachus",
+        "icarius",
+        "laertes"
+      ]
     },
     {
       "id": "proteus",
@@ -2142,9 +3725,18 @@
       "greek": "Πρωτεύς",
       "category": "mythic",
       "summary": "״זקן הים״ האמיתי ומשרת פוסידון, אביה של אידותאה, היכול לשנות את צורתו לאריה, לנחש, למים ולאש. לאחר שמנלאוס לוכד אותו בעזרת בתו, הוא מגלה לו את גורל איאס, אגממנון ואודיסאוס.",
-      "match": { "forms": ["פרוטאוס", "פרוטיאוס"] },
+      "match": {
+        "forms": [
+          "פרוטאוס",
+          "פרוטיאוס"
+        ]
+      },
       "searchQuery": "פרוטאוס",
-      "related": ["eidothea", "menelaus", "poseidon"]
+      "related": [
+        "eidothea",
+        "menelaus",
+        "poseidon"
+      ]
     },
     {
       "id": "phronius",
@@ -2153,9 +3745,15 @@
       "greek": "Φρόνιος",
       "category": "ithaca",
       "summary": "אביו של נואמון, שהשאיל לטלמאכוס את ספינתו המהירה.",
-      "match": { "forms": ["פרוניוס"] },
+      "match": {
+        "forms": [
+          "פרוניוס"
+        ]
+      },
       "searchQuery": "פרוניוס",
-      "related": ["noemon"]
+      "related": [
+        "noemon"
+      ]
     },
     {
       "id": "procris",
@@ -2164,9 +3762,124 @@
       "greek": "Πρόκρις",
       "category": "underworld",
       "summary": "אחת מנשות הקדם האצילות שרואה אודיסאוס בשאול לצד פדרה ואריאדנה.",
-      "match": { "forms": ["פרוקריס"] },
+      "match": {
+        "forms": [
+          "פרוקריס"
+        ]
+      },
       "searchQuery": "פרוקריס",
-      "related": ["phaedra", "ariadne"]
+      "related": [
+        "phaedra",
+        "ariadne"
+      ]
+    },
+    {
+      "id": "proreus",
+      "name": "פְּרוֹרֵאוּס",
+      "sortKey": "פרוראוס",
+      "greek": "Πρωρεύς",
+      "category": "hosts",
+      "summary": "אציל פאיאקי צעיר שהשתתף במשחקי האתלטיקה בסכריה.",
+      "match": {
+        "forms": [
+          "פרוראוס"
+        ]
+      },
+      "searchQuery": "פרוראוס",
+      "related": [
+        "alcinous"
+      ]
+    },
+    {
+      "id": "priam",
+      "name": "פְּרִיאָמוֹס",
+      "sortKey": "פריאמוס",
+      "greek": "Πρίαμος",
+      "category": "heroes",
+      "summary": "מלך טרויה הזקן בעת המלחמה ואביה של הנביאה קסנדרה (ושל הקטור, פאריס ודייפובוס).",
+      "match": {
+        "forms": [
+          "פריאמוס"
+        ]
+      },
+      "searchQuery": "פריאמוס",
+      "related": [
+        "cassandra",
+        "deiphobus"
+      ]
+    },
+    {
+      "id": "periboea",
+      "name": "פֶּרִיבּוֹיָה",
+      "sortKey": "פריבויה",
+      "greek": "Περίβοια",
+      "category": "mythic",
+      "summary": "בתו הצעירה והיפה של אורימדון מלך הגיגנטים. התאחדה עם פוסידון וילדה את נאוסיתואוס, אביו של אלקינואוס.",
+      "match": {
+        "forms": [
+          "פריבויה"
+        ]
+      },
+      "searchQuery": "פריבויה",
+      "related": [
+        "eurymedon",
+        "poseidon",
+        "nausithous"
+      ]
+    },
+    {
+      "id": "perimedes",
+      "name": "פֶּרִימֵדֵס",
+      "sortKey": "פרימדס",
+      "greek": "Περιμήδης",
+      "category": "heroes",
+      "summary": "אחד מרעיו הבולטים של אודיסאוס, המסייע לאורילוכוס להחזיק את הקורבנות בטקס הנקיה ולקשור את אודיסאוס לתורן מול הסירנות.",
+      "match": {
+        "forms": [
+          "פרימדס"
+        ]
+      },
+      "searchQuery": "פרימדס",
+      "related": [
+        "eurylochus",
+        "odysseus"
+      ]
+    },
+    {
+      "id": "prymneus",
+      "name": "פְּרִימְנֵאוּס",
+      "sortKey": "פרימנאוס",
+      "greek": "Πρυμνεύς",
+      "category": "hosts",
+      "summary": "אציל פאיאקי צעיר שהתחרה במשחקי האתלטיקה בחצר אלקינואוס.",
+      "match": {
+        "forms": [
+          "פרימנאוס"
+        ]
+      },
+      "searchQuery": "פרימנאוס",
+      "related": [
+        "alcinous"
+      ]
+    },
+    {
+      "id": "periclymenus",
+      "name": "פֶּרִיקְלִימֶנוֹס",
+      "sortKey": "פריקלימנוס",
+      "greek": "Περικλύμενος",
+      "category": "underworld",
+      "summary": "אחד מבניהם של נלאוס וכלוריס ואחיו הגאה של נסטור.",
+      "match": {
+        "forms": [
+          "פריקלימנוס"
+        ]
+      },
+      "searchQuery": "פריקלימנוס",
+      "related": [
+        "neleus",
+        "chloris",
+        "nestor"
+      ]
     },
     {
       "id": "perseus",
@@ -2175,9 +3888,15 @@
       "greek": "Περσεύς",
       "category": "hosts",
       "summary": "אחד מבניו של נסטור מלך פילוס, האוחז בקערת דם הזבח בטקס לכבוד אתנה.",
-      "match": { "forms": ["פרסאוס"] },
+      "match": {
+        "forms": [
+          "פרסאוס"
+        ]
+      },
       "searchQuery": "פרסאוס",
-      "related": ["nestor"]
+      "related": [
+        "nestor"
+      ]
     },
     {
       "id": "persephone",
@@ -2186,9 +3905,17 @@
       "greek": "Περσεφόνεια",
       "category": "gods",
       "summary": "מלכת השאול האיומה ורעייתו של האדס. מעוררת את רוחות הנשים בפני אודיסאוס בשיר האחד־עשר ושומרת על תבונתו הצלולה של טירסיאס.",
-      "match": { "forms": ["פרספונה"] },
+      "match": {
+        "forms": [
+          "פרספונה"
+        ]
+      },
       "searchQuery": "פרספונה",
-      "related": ["hades", "teiresias", "gorgon"]
+      "related": [
+        "hades",
+        "teiresias",
+        "gorgon"
+      ]
     },
     {
       "id": "cadmus",
@@ -2197,9 +3924,15 @@
       "greek": "Κάδμος",
       "category": "underworld",
       "summary": "מלך קדום ואביה של אינו־לוקותאה (שעל שמו נקראים גם אנשי תבי ״קדמאים״).",
-      "match": { "forms": ["קדמוס"] },
+      "match": {
+        "forms": [
+          "קדמוס"
+        ]
+      },
       "searchQuery": "קדמוס",
-      "related": ["ino"]
+      "related": [
+        "ino"
+      ]
     },
     {
       "id": "cyclopes",
@@ -2208,9 +3941,17 @@
       "greek": "Κύκλωπες",
       "category": "mythic",
       "summary": "ענקים פראיים חסרי חוק ואספות החיים במערות בודדות, ובראשם פוליפמוס. בעבר התנכלו לשכניהם הפאיאקים עד שאלה נמלטו לסכריה.",
-      "match": { "forms": ["קיקלופ", "קיקלופים"] },
+      "match": {
+        "forms": [
+          "קיקלופ",
+          "קיקלופים"
+        ]
+      },
       "searchQuery": "קיקלופ",
-      "related": ["polyphemus", "nausithous"]
+      "related": [
+        "polyphemus",
+        "nausithous"
+      ]
     },
     {
       "id": "circe",
@@ -2219,9 +3960,19 @@
       "greek": "Κίρκη",
       "category": "mythic",
       "summary": "אלה־מכשפה אדירה באי איאיה, בת הליוס ואחות איטס. הפכה מחצית מרעי אודיסאוס לחזירים, אך משהכניע אותה אודיסאוס בעזרת עשב המולי התירה את הכישוף, אירחה אותו שנה שלמה והדריכה אותו במסעו לשאול ומול הסירנות וסקילה.",
-      "match": { "forms": ["קירקה", "קירקי"] },
+      "match": {
+        "forms": [
+          "קירקה",
+          "קירקי"
+        ]
+      },
       "searchQuery": "קירקה",
-      "related": ["helios", "aeetes", "odysseus", "hermes"]
+      "related": [
+        "helios",
+        "aeetes",
+        "odysseus",
+        "hermes"
+      ]
     },
     {
       "id": "clytoneus",
@@ -2230,9 +3981,16 @@
       "greek": "Κλυτόνηος",
       "category": "hosts",
       "summary": "בנו של המלך אלקינואוס ואלוף הריצה בקרב הפאיאקים.",
-      "match": { "forms": ["קליטונאוס"] },
+      "match": {
+        "forms": [
+          "קליטונאוס"
+        ]
+      },
       "searchQuery": "קליטונאוס",
-      "related": ["alcinous", "laodamas"]
+      "related": [
+        "alcinous",
+        "laodamas"
+      ]
     },
     {
       "id": "clytemnestra",
@@ -2241,9 +3999,19 @@
       "greek": "Κλυταιμνήστρα",
       "category": "heroes",
       "summary": "אשת אגממנון, שנפלה בפיתויי איגיסתוס והייתה שותפה לרצח בעלה וקסנדרה בשובו מטרויה. אגממנון בשאול מציב את בגידתה בניגוד לנאמנותה של פנלופה.",
-      "match": { "forms": ["קליטמנסטרה", "קליטמניסטרה"] },
+      "match": {
+        "forms": [
+          "קליטמנסטרה",
+          "קליטמניסטרה"
+        ]
+      },
       "searchQuery": "קליטמנסטרה",
-      "related": ["agamemnon", "aegisthus", "orestes", "cassandra"]
+      "related": [
+        "agamemnon",
+        "aegisthus",
+        "orestes",
+        "cassandra"
+      ]
     },
     {
       "id": "clymene",
@@ -2252,9 +4020,16 @@
       "greek": "Κλυμένη",
       "category": "underworld",
       "summary": "אחת מנשות הקדם האצילות הנזכרות בתהלוכת הנשים בשיר השאול.",
-      "match": { "forms": ["קלימנה"] },
+      "match": {
+        "forms": [
+          "קלימנה"
+        ]
+      },
       "searchQuery": "קלימנה",
-      "related": ["maera", "eriphyle"]
+      "related": [
+        "maera",
+        "eriphyle"
+      ]
     },
     {
       "id": "clymenus",
@@ -2263,9 +4038,15 @@
       "greek": "Κλύμενος",
       "category": "hosts",
       "summary": "אביה של אורידיקה, אשתו של נסטור מלך פילוס.",
-      "match": { "forms": ["קלימנוס"] },
+      "match": {
+        "forms": [
+          "קלימנוס"
+        ]
+      },
       "searchQuery": "קלימנוס",
-      "related": ["nestor"]
+      "related": [
+        "nestor"
+      ]
     },
     {
       "id": "calypso",
@@ -2274,20 +4055,18 @@
       "greek": "Καλυψώ",
       "category": "mythic",
       "summary": "נימפה אלוהית בת אטלס, השוכנת באי המרוחק אוגיגיה. אספה אליה את אודיסאוס הניצול והחזיקה אותו אצלה שבע שנים בהבטחה לאלמוות, עד שצייתה לצו זאוס שהביא הרמס ועזרה לו לבנות רפסודה.",
-      "match": { "forms": ["קליפסו", "קאליפסו"] },
+      "match": {
+        "forms": [
+          "קליפסו",
+          "קאליפסו"
+        ]
+      },
       "searchQuery": "קליפסו",
-      "related": ["atlas", "odysseus", "hermes"]
-    },
-    {
-      "id": "cassandra",
-      "name": "קָסַנְדְּרָה",
-      "sortKey": "קסנדרה",
-      "greek": "Κασσάνδρα",
-      "category": "heroes",
-      "summary": "בתו היפה של פריאמוס מלך טרויה שנלקחה כשבויה בידי אגממנון ונרצחה לצדו במיקנה בידי קליטמנסטרה.",
-      "match": { "forms": ["קסנדרה"] },
-      "searchQuery": "קסנדרה",
-      "related": ["priam", "agamemnon", "clytemnestra"]
+      "related": [
+        "atlas",
+        "odysseus",
+        "hermes"
+      ]
     },
     {
       "id": "castor",
@@ -2296,9 +4075,58 @@
       "greek": "Κάστωρ",
       "category": "underworld",
       "summary": "מאלף הסוסים, בנם של לדה וטינדראוס ואחיו התאום של פולידוקס; השניים חולקים חיים ואלמוות לסירוגין תחת האדמה.",
-      "match": { "forms": ["קסטור"] },
+      "match": {
+        "forms": [
+          "קסטור"
+        ],
+        "excludePhrases": [
+          "קסטור בן הילאקס"
+        ]
+      },
       "searchQuery": "קסטור",
-      "related": ["polydeuces", "leda", "tyndareus"]
+      "related": [
+        "polydeuces",
+        "leda",
+        "tyndareus"
+      ]
+    },
+    {
+      "id": "castor_hylacides",
+      "name": "קַסְטוֹר בֶּן הִילָאקְס",
+      "sortKey": "קסטור בן הילאקס",
+      "greek": "Κάστωρ Ὑλακίδης",
+      "category": "hosts",
+      "summary": "אציל עשיר ומכובד בכרתים ב״שקר הכרתי״ הגדול שממציא אודיסאוס; כביכול אביו של הנודד מפילגש קנויה, אשר כיבד אותו כבניו החוקיים.",
+      "match": {
+        "phrases": [
+          "קסטור בן הילאקס"
+        ]
+      },
+      "searchQuery": "קסטור",
+      "related": [
+        "hylax",
+        "odysseus",
+        "idomeneus"
+      ]
+    },
+    {
+      "id": "cassandra",
+      "name": "קָסַנְדְּרָה",
+      "sortKey": "קסנדרה",
+      "greek": "Κασσάνδρα",
+      "category": "heroes",
+      "summary": "בתו היפה של פריאמוס מלך טרויה שנלקחה כשבויה בידי אגממנון ונרצחה לצדו במיקנה בידי קליטמנסטרה.",
+      "match": {
+        "forms": [
+          "קסנדרה"
+        ]
+      },
+      "searchQuery": "קסנדרה",
+      "related": [
+        "priam",
+        "agamemnon",
+        "clytemnestra"
+      ]
     },
     {
       "id": "creon",
@@ -2307,9 +4135,16 @@
       "greek": "Κρέων",
       "category": "underworld",
       "summary": "מלך תבי רם־הרוח ואביה של מגרה, אשת הרקלס.",
-      "match": { "forms": ["קראון"] },
+      "match": {
+        "forms": [
+          "קראון"
+        ]
+      },
       "searchQuery": "קראון",
-      "related": ["megara", "heracles"]
+      "related": [
+        "megara",
+        "heracles"
+      ]
     },
     {
       "id": "cronus",
@@ -2318,9 +4153,17 @@
       "greek": "Κρόνος",
       "category": "gods",
       "summary": "מנהיג הטיטאנים הקדום ואביהם של זאוס, פוסידון והאדס. זאוס מכונה תכופות בשירה ״בן־קרונוס״.",
-      "match": { "forms": ["קרונוס"] },
+      "match": {
+        "forms": [
+          "קרונוס"
+        ]
+      },
       "searchQuery": "קרונוס",
-      "related": ["zeus", "poseidon", "hades"]
+      "related": [
+        "zeus",
+        "poseidon",
+        "hades"
+      ]
     },
     {
       "id": "crataeis",
@@ -2329,9 +4172,16 @@
       "greek": "Κράταιϊς",
       "category": "mythic",
       "summary": "״האדירה״, אמה של המפלצת סקילה; קירקה מייעצת לאודיסאוס להזעיק אותה אם תנסה סקילה לתקוף שוב.",
-      "match": { "forms": ["קרטאיס"] },
+      "match": {
+        "forms": [
+          "קרטאיס"
+        ]
+      },
       "searchQuery": "קרטאיס",
-      "related": ["scylla", "circe"]
+      "related": [
+        "scylla",
+        "circe"
+      ]
     },
     {
       "id": "cretheus",
@@ -2340,9 +4190,16 @@
       "greek": "Κρηθεύς",
       "category": "underworld",
       "summary": "בן איולוס ובעלה של טירו, אבי איסון, פרס ואמיתאון.",
-      "match": { "forms": ["קרתאוס"] },
+      "match": {
+        "forms": [
+          "קרתאוס"
+        ]
+      },
       "searchQuery": "קרתאוס",
-      "related": ["tyro", "amythaon"]
+      "related": [
+        "tyro",
+        "amythaon"
+      ]
     },
     {
       "id": "rhadamanthus",
@@ -2351,20 +4208,17 @@
       "greek": "Ῥαδάμανθυς",
       "category": "underworld",
       "summary": "בן זאוס ואירופה ואחי מינוס, ה״זהוב־השיער״ המושל בשדות האליזיון שבקצה הארץ. הפאיאקים הסיעו אותו בספינתם עד אובויה כדי לצפות בענק טיטיוס.",
-      "match": { "forms": ["רדמנתוס"] },
+      "match": {
+        "forms": [
+          "רדמנתוס"
+        ]
+      },
       "searchQuery": "רדמנתוס",
-      "related": ["minos", "tityus", "zeus"]
-    },
-    {
-      "id": "thoosa",
-      "name": "תּוֹאוֹסָה",
-      "sortKey": "תואוסה",
-      "greek": "Θόωσα",
-      "category": "mythic",
-      "summary": "נימפת ים ובתו של פורקיס, שהתאחדה עם פוסידון במערות חלולות וילדה את הקיקלופ פוליפמוס.",
-      "match": { "forms": ["תואוסה"] },
-      "searchQuery": "תואוסה",
-      "related": ["phorcys", "poseidon", "polyphemus"]
+      "related": [
+        "minos",
+        "tityus",
+        "zeus"
+      ]
     },
     {
       "id": "thoon",
@@ -2373,9 +4227,53 @@
       "greek": "Θόων",
       "category": "hosts",
       "summary": "אציל פאיאקי צעיר שהתחרה במשחקים בחצר אלקינואוס.",
-      "match": { "pointedForms": ["תּוֹאוֹן"] },
+      "match": {
+        "pointedForms": [
+          "תּוֹאוֹן"
+        ]
+      },
       "searchQuery": "תואון",
-      "related": ["alcinous"]
+      "related": [
+        "alcinous"
+      ]
+    },
+    {
+      "id": "thoosa",
+      "name": "תּוֹאוֹסָה",
+      "sortKey": "תואוסה",
+      "greek": "Θόωσα",
+      "category": "mythic",
+      "summary": "נימפת ים ובתו של פורקיס, שהתאחדה עם פוסידון במערות חלולות וילדה את הקיקלופ פוליפמוס.",
+      "match": {
+        "forms": [
+          "תואוסה"
+        ]
+      },
+      "searchQuery": "תואוסה",
+      "related": [
+        "phorcys",
+        "poseidon",
+        "polyphemus"
+      ]
+    },
+    {
+      "id": "thoas",
+      "name": "תּוֹאַס",
+      "sortKey": "תואס",
+      "greek": "Θόας",
+      "category": "heroes",
+      "summary": "בן אנדרימון ומנהיג האיטולים במלחמת טרויה. במשל הגלימה של אודיסאוס הוא מזנק בשליחות אל הספינות ומשאיר מאחור את גלימת הארגמן שלו.",
+      "match": {
+        "pointedForms": [
+          "תּוֹאַס"
+        ]
+      },
+      "searchQuery": "תואס",
+      "related": [
+        "andraemon",
+        "odysseus",
+        "menelaus"
+      ]
     },
     {
       "id": "thon",
@@ -2384,9 +4282,16 @@
       "greek": "Θῶν",
       "category": "hosts",
       "summary": "מושל ואציל מצרי, בעלה של פולידמנה שהעניקה להלנה סמי מרפא ממצרים.",
-      "match": { "pointedForms": ["תּוֹן"] },
+      "match": {
+        "pointedForms": [
+          "תּוֹן"
+        ]
+      },
       "searchQuery": "תון",
-      "related": ["polydamna", "helen"]
+      "related": [
+        "polydamna",
+        "helen"
+      ]
     },
     {
       "id": "thyestes",
@@ -2395,9 +4300,16 @@
       "greek": "Θυέστης",
       "category": "heroes",
       "summary": "אחיו היריב של אטראוס ואביו של איגיסתוס, שבארצו ארב איגיסתוס לאגממנון.",
-      "match": { "forms": ["תיאסטס"] },
+      "match": {
+        "forms": [
+          "תיאסטס"
+        ]
+      },
       "searchQuery": "תיאסטס",
-      "related": ["aegisthus", "atreus"]
+      "related": [
+        "aegisthus",
+        "atreus"
+      ]
     },
     {
       "id": "themis",
@@ -2406,9 +4318,16 @@
       "greek": "Θέμις",
       "category": "gods",
       "summary": "אלת הצדק, הסדר הטבעי ואספות העם, המכנסת ומפזרת את מושבי בני האדם; בשמה פונה טלמאכוס אל תושבי איתקה.",
-      "match": { "forms": ["תמיס"] },
+      "match": {
+        "forms": [
+          "תמיס"
+        ]
+      },
       "searchQuery": "תמיס",
-      "related": ["zeus", "telemachus"]
+      "related": [
+        "zeus",
+        "telemachus"
+      ]
     },
     {
       "id": "theseus",
@@ -2417,9 +4336,16 @@
       "greek": "Θησεύς",
       "category": "underworld",
       "summary": "גיבור אתונה המהולל, שניסה להביא את אריאדנה מכרתים וירד לשאול עם רעו פיריתואוס. אודיסאוס מייחל לראותו בשאול אך נסוג מאימת הגורגונה.",
-      "match": { "forms": ["תסאוס"] },
+      "match": {
+        "forms": [
+          "תסאוס"
+        ]
+      },
       "searchQuery": "תסאוס",
-      "related": ["ariadne", "peirithous"]
+      "related": [
+        "ariadne",
+        "peirithous"
+      ]
     }
   ]
 }
