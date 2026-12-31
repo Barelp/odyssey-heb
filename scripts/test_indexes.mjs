@@ -73,7 +73,7 @@ for (const [label, db, htmlFile, jsonFile] of [
     const html = fs.readFileSync(path.join(ROOT, htmlFile), 'utf8');
     assert.match(html, /<html dir="rtl" lang="he">/);
     assert.ok(!/\bfetch\s*\(/.test(html), `${htmlFile} must not call fetch()`);
-    assert.ok(html.includes('site-nav.js?v=15'), `${htmlFile} must load site-nav.js?v=15`);
+    assert.ok(html.includes('site-nav.js?v=16'), `${htmlFile} must load site-nav.js?v=16`);
   });
 
   test(`${label}: שמות מנוקדים וביאורים ללא ניקוד`, () => {
@@ -145,7 +145,7 @@ test('בדיקות רגרסיה: אין התנגשויות שווא בשמות �
 
   // ארס לא מתנגש עם "ארס" (רעל)
   const ares = byId(namesDb, 'ares');
-  assert.ok(ares.refs.every(([b]) => b === 8 || b === 11 || b === 14), `Unexpected ares refs: ${JSON.stringify(ares.refs)}`);
+  assert.ok(ares.refs.every(([b]) => b === 8 || b === 11 || b === 14 || b === 15), `Unexpected ares refs: ${JSON.stringify(ares.refs)}`);
 
   // כף מלאה לא מתנגש עם "מלאה" (full)
   const malea = byId(placesDb, 'malea');
@@ -172,12 +172,37 @@ test('בדיקות רגרסיה: אין התנגשויות שווא בשמות �
   // אומיוס, דודונה, תספרוטיה והרפיות בשיר 14
   const eumaeus = byId(namesDb, 'eumaeus');
   assert.ok(eumaeus.refs.some(([b]) => b === 14), 'eumaeus must appear in Book 14');
+  assert.ok(eumaeus.refs.some(([b]) => b === 15), 'eumaeus must appear in Book 15');
   const harpies = byId(namesDb, 'harpies');
   assert.deepEqual(harpies.refs.map(([b, p]) => `${b}:${p}`), ['14:6']);
   const dodona = byId(placesDb, 'dodona');
   assert.deepEqual(dodona.refs.map(([b, p]) => `${b}:${p}`), ['14:5']);
   const thesprotia = byId(placesDb, 'thesprotia');
   assert.deepEqual(thesprotia.refs.map(([b, p]) => `${b}:${p}`), ['14:5']);
+
+  // אנטיפטס מלך הליסטריגונים (שיר 10) לא מתנגש עם אנטיפטס בן מלמפוס (שיר 15)
+  const antiphates = byId(namesDb, 'antiphates');
+  assert.ok(antiphates.refs.every(([b]) => b === 10), `Unexpected antiphates refs: ${JSON.stringify(antiphates.refs)}`);
+  const antiphatesMel = byId(namesDb, 'antiphates_melampodides');
+  assert.deepEqual(antiphatesMel.refs.map(([b, p]) => `${b}:${p}`), ['15:4']);
+
+  // דמויות ומקומות מרכזיים בשיר 15
+  const theoclymenus = byId(namesDb, 'theoclymenus');
+  assert.deepEqual(theoclymenus.refs.map(([b, p]) => `${b}:${p}`), ['15:4', '15:8']);
+  const melampus = byId(namesDb, 'melampus');
+  assert.deepEqual(melampus.refs.map(([b, p]) => `${b}:${p}`), ['15:4']);
+  const ctimene = byId(namesDb, 'ctimene');
+  assert.deepEqual(ctimene.refs.map(([b, p]) => `${b}:${p}`), ['15:5']);
+  const ctesius = byId(namesDb, 'ctesius');
+  assert.deepEqual(ctesius.refs.map(([b, p]) => `${b}:${p}`), ['15:6']);
+  const piraeus = byId(namesDb, 'piraeus');
+  assert.deepEqual(piraeus.refs.map(([b, p]) => `${b}:${p}`), ['15:8']);
+  const syrie = byId(placesDb, 'syrie');
+  assert.deepEqual(syrie.refs.map(([b, p]) => `${b}:${p}`), ['15:6']);
+  const pheae = byId(placesDb, 'pheae');
+  assert.deepEqual(pheae.refs.map(([b, p]) => `${b}:${p}`), ['15:4']);
+  const thoae = byId(placesDb, 'thoae');
+  assert.deepEqual(thoae.refs.map(([b, p]) => `${b}:${p}`), ['15:4']);
 });
 
 test('סנכרון ניווט: קישורים בתפריט בלבד ולא בבאנר השער', () => {

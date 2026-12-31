@@ -146,7 +146,9 @@
         "odysseus",
         "telemachus",
         "laertes",
-        "mesaulius"
+        "mesaulius",
+        "ctesius",
+        "ctimene"
       ]
     },
     {
@@ -1262,6 +1264,9 @@
       "match": {
         "forms": [
           "אנטיפטס"
+        ],
+        "excludePages": [
+          "book-15/page-04.html"
         ]
       },
       "searchQuery": "אנטיפטס",
@@ -1588,7 +1593,8 @@
       "summary": "אלות הנקמה והקללה הקדומות, הרודפות את הפוגעים בקרובי משפחה ובפרט במי שממיט קללת אם (כמו פנלופה ואפיקסטה).",
       "match": {
         "forms": [
-          "אריניות"
+          "אריניות",
+          "אריניה"
         ],
         "phrases": [
           "אלות הנקמה"
@@ -4345,6 +4351,333 @@
       "related": [
         "ariadne",
         "peirithous"
+      ]
+    },
+    {
+      "id": "melampus",
+      "name": "מֶלַמְפּוּס",
+      "sortKey": "מלמפוס",
+      "greek": "Μελάμπους",
+      "category": "heroes",
+      "summary": "חוזה מפורסם מפילוס ואבי שושלת הנביאים בארגוס; נכלא שנה בידי פילקוס בנסותו להביא את פרותיו עבור אחיו, נקם בנלאוס וייסד את השושלת שממנה יצא תאוקלימנוס.",
+      "match": {
+        "forms": [
+          "מלמפוס"
+        ]
+      },
+      "searchQuery": "מלמפוס",
+      "related": [
+        "neleus",
+        "phylacus",
+        "theoclymenus",
+        "amphiaraus"
+      ]
+    },
+    {
+      "id": "phylacus",
+      "name": "פִילָקוֹס",
+      "sortKey": "פילקוס",
+      "greek": "Φύλακος",
+      "category": "heroes",
+      "summary": "מלך פילקה שבתסליה ובעל עדר הפרות שאסר את החוזה מלמפוס בכבלים קשים בהיכלו שנה תמימה.",
+      "match": {
+        "forms": [
+          "פילקוס"
+        ]
+      },
+      "searchQuery": "פילקוס",
+      "related": [
+        "melampus",
+        "neleus",
+        "iphiclus"
+      ]
+    },
+    {
+      "id": "antiphates_melampodides",
+      "name": "אַנְטִיפָטֵס (בֶּן מֶלַמְפּוּס)",
+      "sortKey": "אנטיפטס בן מלמפוס",
+      "greek": "Ἀντιφάτης",
+      "category": "heroes",
+      "summary": "בנו של החוזה מלמפוס בארגוס, אחיו של מנטיוס, אבי אואיקלס וסבו של הנביא אמפיאראוס.",
+      "match": {
+        "phrases": [
+          "אנטיפטס ואת מנטיוס",
+          "אנטיפטס הוליד"
+        ]
+      },
+      "searchQuery": "אנטיפטס",
+      "related": [
+        "melampus",
+        "mantius",
+        "oicles",
+        "amphiaraus"
+      ]
+    },
+    {
+      "id": "mantius",
+      "name": "מַנְטִיוֹס",
+      "sortKey": "מנטיוס",
+      "greek": "Μάντιος",
+      "category": "heroes",
+      "summary": "בנו של החוזה מלמפוס בארגוס, אביהם של פוליפידס ושל קליטוס וסבו של החוזה תאוקלימנוס.",
+      "match": {
+        "forms": [
+          "מנטיוס"
+        ]
+      },
+      "searchQuery": "מנטיוס",
+      "related": [
+        "melampus",
+        "polyphides",
+        "clitus",
+        "theoclymenus"
+      ]
+    },
+    {
+      "id": "oicles",
+      "name": "אוֹאִיקְלֵס",
+      "sortKey": "אואיקלס",
+      "greek": "Ὀϊκλῆς",
+      "category": "heroes",
+      "summary": "בנו של אנטיפטס, נכדו של החוזה מלמפוס ואביו של הנביא המהולל אמפיאראוס.",
+      "match": {
+        "forms": [
+          "אואיקלס"
+        ]
+      },
+      "searchQuery": "אואיקלס",
+      "related": [
+        "antiphates_melampodides",
+        "amphiaraus",
+        "melampus"
+      ]
+    },
+    {
+      "id": "amphiaraus",
+      "name": "אַמְפִיאָרָאוֹס",
+      "sortKey": "אמפיאראוס",
+      "greek": "Ἀμφιάραος",
+      "category": "heroes",
+      "summary": "נביא וגיבור גדול מזרע מלמפוס, אהובם של זאוס ואפולון, שנספה בתבי טרם זקנה בגלל שוחד שקיבלה אשתו אריפילה.",
+      "match": {
+        "forms": [
+          "אמפיאראוס"
+        ]
+      },
+      "searchQuery": "אמפיאראוס",
+      "related": [
+        "oicles",
+        "eriphyle",
+        "alcmaeon",
+        "amphilochus",
+        "apollo"
+      ]
+    },
+    {
+      "id": "alcmaeon",
+      "name": "אַלְקְמָאוֹן",
+      "sortKey": "אלקמאון",
+      "greek": "Ἀλκμάων",
+      "category": "heroes",
+      "summary": "בנו של הנביא אמפיאראוס מזרע מלמפוס ואחיו של אמפילוכוס.",
+      "match": {
+        "forms": [
+          "אלקמאון"
+        ]
+      },
+      "searchQuery": "אלקמאון",
+      "related": [
+        "amphiaraus",
+        "amphilochus"
+      ]
+    },
+    {
+      "id": "amphilochus",
+      "name": "אַמְפִילוֹכוֹס",
+      "sortKey": "אמפילוכוס",
+      "greek": "Ἀμφίλοχος",
+      "category": "heroes",
+      "summary": "בנו של הנביא אמפיאראוס מזרע מלמפוס ואחיו של אלקמאון.",
+      "match": {
+        "forms": [
+          "אמפילוכוס"
+        ]
+      },
+      "searchQuery": "אמפילוכוס",
+      "related": [
+        "amphiaraus",
+        "alcmaeon"
+      ]
+    },
+    {
+      "id": "polyphides",
+      "name": "פּוֹלִיפֵידֵס",
+      "sortKey": "פוליפידס",
+      "greek": "Πολυφείδης",
+      "category": "heroes",
+      "summary": "בנו של מנטיוס ואביו של תאוקלימנוס; אפולון הפך אותו לטוב שבנביאי האדם אחרי מות אמפיאראוס, והוא עקר להיפרסיה ושם התנבא.",
+      "match": {
+        "forms": [
+          "פוליפידס"
+        ]
+      },
+      "searchQuery": "פוליפידס",
+      "related": [
+        "mantius",
+        "theoclymenus",
+        "amphiaraus",
+        "apollo"
+      ]
+    },
+    {
+      "id": "clitus",
+      "name": "קְלֵיטוֹס",
+      "sortKey": "קליטוס",
+      "greek": "Κλεῖτος",
+      "category": "mythic",
+      "summary": "בנו יפה התואר של מנטיוס משושלת מלמפוס, שאאוס אלת השחר חטפה אותו מפני יופיו כדי שיחיה בקרב בני האלמוות.",
+      "match": {
+        "forms": [
+          "קליטוס"
+        ]
+      },
+      "searchQuery": "קליטוס",
+      "related": [
+        "mantius",
+        "eos",
+        "polyphides"
+      ]
+    },
+    {
+      "id": "theoclymenus",
+      "name": "תֵאוֹקְלִימֶנוֹס",
+      "sortKey": "תאוקלימנוס",
+      "greek": "Θεοκλύμενος",
+      "category": "hosts",
+      "summary": "חוזה נמלט מארגוס, בנו של פוליפידס וצאצא מלמפוס, המבקש חסות מטלמאכוס בחוף פילוס ומנבא מלכות נצחית לבית אודיסאוס באיתקה.",
+      "match": {
+        "forms": [
+          "תאוקלימנוס"
+        ]
+      },
+      "searchQuery": "תאוקלימנוס",
+      "related": [
+        "telemachus",
+        "polyphides",
+        "melampus",
+        "piraeus"
+      ]
+    },
+    {
+      "id": "ctimene",
+      "name": "קְטִימֶנֵה",
+      "sortKey": "קטימנה",
+      "greek": "Κτιμένη",
+      "category": "ithaca",
+      "summary": "אחותו הצעירה של אודיסאוס ובתם של לארטס ואנטיקליאה; גודלה יחד עם אומיוס ונישאה לאיש באי סאמה.",
+      "match": {
+        "forms": [
+          "קטימנה"
+        ]
+      },
+      "searchQuery": "קטימנה",
+      "related": [
+        "odysseus",
+        "laertes",
+        "anticlia",
+        "eumaeus"
+      ]
+    },
+    {
+      "id": "ctesius",
+      "name": "קְטֵסִיוֹס (בֶּן אוֹרְמֶנוֹס)",
+      "sortKey": "קטסיוס",
+      "greek": "Κτήσιος Ὀρμενίδης",
+      "category": "hosts",
+      "summary": "מלך שתי הערים באי סיריה ואביו המלכותי של אומיוס רועה החזירים.",
+      "match": {
+        "forms": [
+          "קטסיוס"
+        ]
+      },
+      "searchQuery": "קטסיוס",
+      "related": [
+        "ormenus",
+        "eumaeus"
+      ]
+    },
+    {
+      "id": "ormenus",
+      "name": "אוֹרְמֶנוֹס",
+      "sortKey": "אורמנוס",
+      "greek": "Ὄρμενος",
+      "category": "hosts",
+      "summary": "אביו של המלך קטסיוס וסבו של אומיוס באי סיריה.",
+      "match": {
+        "forms": [
+          "אורמנוס"
+        ]
+      },
+      "searchQuery": "אורמנוס",
+      "related": [
+        "ctesius",
+        "eumaeus"
+      ]
+    },
+    {
+      "id": "arybas",
+      "name": "אַרִיבַּס",
+      "sortKey": "אריבס",
+      "greek": "Ἀρύβας",
+      "category": "hosts",
+      "summary": "איש עשיר מצידון ואביה של האומנת הפיניקית בבית קטסיוס שחטפה את אומיוס בילדותו.",
+      "match": {
+        "forms": [
+          "אריבס"
+        ]
+      },
+      "searchQuery": "אריבס",
+      "related": [
+        "eumaeus",
+        "ctesius"
+      ]
+    },
+    {
+      "id": "piraeus",
+      "name": "פֵּירַיאוֹס (בֶּן קְלִיטִיוֹס)",
+      "sortKey": "פיראיוס",
+      "greek": "Πείραιος Κλυτίδης",
+      "category": "ithaca",
+      "summary": "הנאמן ברעיו של טלמאכוס שהפליגו עמו לפילוס; עם הנחיתה באיתקה מפקיד טלמאכוס בידיו את אירוח החוזה תאוקלימנוס.",
+      "match": {
+        "forms": [
+          "פיראיוס",
+          "פיריאוס"
+        ]
+      },
+      "searchQuery": "פיראיוס",
+      "related": [
+        "clytius",
+        "telemachus",
+        "theoclymenus"
+      ]
+    },
+    {
+      "id": "clytius",
+      "name": "קְלִיטִיוֹס",
+      "sortKey": "קליטיוס",
+      "greek": "Κλύτιος",
+      "category": "ithaca",
+      "summary": "איש איתקה ואביו של פיראיוס, רעו הנאמן של טלמאכוס.",
+      "match": {
+        "forms": [
+          "קליטיוס"
+        ]
+      },
+      "searchQuery": "קליטיוס",
+      "related": [
+        "piraeus",
+        "telemachus"
       ]
     }
   ]

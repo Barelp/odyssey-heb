@@ -718,6 +718,54 @@
           "path": "book-14/page-08.html"
         }
       ]
+    },
+    {
+      "num": 15,
+      "slug": "book-15",
+      "title": "שִׁיר חֲמִשָּׁה־עָשָׂר (ο – אוֹמִיקְרוֹן)",
+      "intro": "book-15/index.html",
+      "pages": [
+        {
+          "num": 1,
+          "title": "הִתְגַּלּוּת אַתֵנָה בִּסְפַּרְטָה, אַזְהָרַת הַמַּאֲרָב וּבַקָּשַׁת הַפְּרֵדָה",
+          "path": "book-15/page-01.html"
+        },
+        {
+          "num": 2,
+          "title": "חָכְמַת הַקְּסֶנְיָה שֶׁל מֶנֶלָאוֹס, גְּבִיעַ הַזָּהָב וּגְלִימַת הֶלֶנָה",
+          "path": "book-15/page-02.html"
+        },
+        {
+          "num": 3,
+          "title": "סְעֻדַּת הַפְּרֵדָה, אוֹת הַנֶּשֶׁר וּנְבוּאַת הֶלֶנָה וְהַמַּסָּע לְפִּילוֹס",
+          "path": "book-15/page-03.html"
+        },
+        {
+          "num": 4,
+          "title": "הַחוֹזֶה תֵאוֹקְלִימֶנוֹס, שׁוֹשֶׁלֶת מֶלַמְפּוּס וְהַהַפְלָגָה הַלֵּילִית",
+          "path": "book-15/page-04.html"
+        },
+        {
+          "num": 5,
+          "title": "מִבְחַן אוֹדִיסֵאוּס בַּבִּקְתָּה, יְגוֹן לָאֶרְטֵס וְנַעֲרוּת אֶוּמָיוֹס עִם קְטִימֶנֵה",
+          "path": "book-15/page-05.html"
+        },
+        {
+          "num": 6,
+          "title": "סִפּוּר אֶוּמָיוֹס (א׳): הָאִי סִירְיָה, הַמֶּלֶךְ קְטֵסִיוֹס וְהָאוֹמֶנֶת הַפִינִיקִית",
+          "path": "book-15/page-06.html"
+        },
+        {
+          "num": 7,
+          "title": "סִפּוּר אֶוּמָיוֹס (ב׳): מַחֲרֹזֶת הָעִנְבָּר, הַחֲטִיפָה וְהַמְּכִירָה לְלָאֶרְטֵס",
+          "path": "book-15/page-07.html"
+        },
+        {
+          "num": 8,
+          "title": "הַנְּחִיתָה בְּאִיתָקָה, אוֹת הַנֵּץ שֶׁל אַפּוֹלוֹן וְהַדֶּרֶךְ אֶל בִּקְתַּת אֶוּמָיוֹס",
+          "path": "book-15/page-08.html"
+        }
+      ]
     }
   ]
 };
@@ -1198,7 +1246,7 @@
     const pMorph = window.OdyMorph ? Promise.resolve() : loadScript('assets/js/hebrew-morph.js?v=2');
     searchBundlePromise = pMorph
       .then(() => window.OdySearch ? Promise.resolve() : loadScript('assets/js/search-engine.js?v=2'))
-      .then(() => window.__ODY_SEARCH_DB__ ? Promise.resolve() : loadScript('assets/js/search-index.js?v=7'));
+      .then(() => window.__ODY_SEARCH_DB__ ? Promise.resolve() : loadScript('assets/js/search-index.js?v=8'));
     return searchBundlePromise;
   };
 
