@@ -75,22 +75,26 @@
       ]
     },
     {
-      "slug": "names",
-      "title": "מַפְתֵּחַ הַשֵּׁמוֹת וְהַדְּמֻיּוֹת",
+      "slug": "indexes",
+      "title": "מַפְתְּחוֹת",
       "path": "names.html",
-      "sections": []
-    },
-    {
-      "slug": "places",
-      "title": "מַפְתֵּחַ הַמְּקוֹמוֹת וְהָאֲתָרִים",
-      "path": "places.html",
-      "sections": []
-    },
-    {
-      "slug": "terms",
-      "title": "מַפְתֵּחַ הַמֻּנָּחִים הַמִּיתוֹלוֹגִיִּים",
-      "path": "terms.html",
-      "sections": []
+      "sections": [
+        {
+          "label": "",
+          "title": "מַפְתֵּחַ הַשֵּׁמוֹת וְהַדְּמֻיּוֹת",
+          "path": "names.html"
+        },
+        {
+          "label": "",
+          "title": "מַפְתֵּחַ הַמְּקוֹמוֹת וְהָאֲתָרִים",
+          "path": "places.html"
+        },
+        {
+          "label": "",
+          "title": "מַפְתֵּחַ הַמֻּנָּחִים הַמִּיתוֹלוֹגִיִּים",
+          "path": "terms.html"
+        }
+      ]
     }
   ],
   "books": [

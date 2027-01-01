@@ -79,22 +79,26 @@
       ]
     },
     {
-      "slug": "names",
-      "title": "מַפְתֵּחַ הַשֵּׁמוֹת וְהַדְּמֻיּוֹת",
+      "slug": "indexes",
+      "title": "מַפְתְּחוֹת",
       "path": "names.html",
-      "sections": []
-    },
-    {
-      "slug": "places",
-      "title": "מַפְתֵּחַ הַמְּקוֹמוֹת וְהָאֲתָרִים",
-      "path": "places.html",
-      "sections": []
-    },
-    {
-      "slug": "terms",
-      "title": "מַפְתֵּחַ הַמֻּנָּחִים הַמִּיתוֹלוֹגִיִּים",
-      "path": "terms.html",
-      "sections": []
+      "sections": [
+        {
+          "label": "",
+          "title": "מַפְתֵּחַ הַשֵּׁמוֹת וְהַדְּמֻיּוֹת",
+          "path": "names.html"
+        },
+        {
+          "label": "",
+          "title": "מַפְתֵּחַ הַמְּקוֹמוֹת וְהָאֲתָרִים",
+          "path": "places.html"
+        },
+        {
+          "label": "",
+          "title": "מַפְתֵּחַ הַמֻּנָּחִים הַמִּיתוֹלוֹגִיִּים",
+          "path": "terms.html"
+        }
+      ]
     }
   ],
   "books": [
@@ -1141,8 +1145,6 @@
     gLink.className = 'ody-drawer-book-link';
     gLink.href = root + guide.path;
     gLink.textContent = guide.title;
-    const isGuideActive = markActive(gLink, guide.path);
-    if (isGuideActive) row.classList.add('is-active');
     row.appendChild(gLink);
 
     if (hasSections) {
@@ -1151,15 +1153,20 @@
       sWrap.className = 'ody-drawer-pages';
       sWrap.id = sectionsId;
 
+      let hasActiveSection = false;
       guide.sections.forEach(sec => {
         const sl = document.createElement('a');
         sl.href = root + sec.path;
         if (sec.label === '•') sl.className = 'ody-drawer-subitem';
-        const lbl = document.createElement('span');
-        lbl.className = 'ody-drawer-sec-label';
-        lbl.textContent = sec.label === '•' ? '•' : `${sec.label}:`;
-        sl.appendChild(lbl);
-        sl.appendChild(document.createTextNode(' ' + sec.title));
+        if (sec.label) {
+          const lbl = document.createElement('span');
+          lbl.className = 'ody-drawer-sec-label';
+          lbl.textContent = sec.label === '•' ? '•' : `${sec.label}:`;
+          sl.appendChild(lbl);
+          sl.appendChild(document.createTextNode(' ' + sec.title));
+        } else {
+          sl.textContent = sec.title;
+        }
 
         const hashIdx = sec.path.indexOf('#');
         const basePath = hashIdx >= 0 ? sec.path.slice(0, hashIdx) : sec.path;
@@ -1169,9 +1176,18 @@
           sl.addEventListener('click', () => {
             if (isCurrentRel(basePath)) close();
           });
+        } else if (markActive(sl, sec.path)) {
+          hasActiveSection = true;
         }
         sWrap.appendChild(sl);
       });
+
+      const isDirectActive = isCurrentRel(guide.path);
+      const isGuideActive = isDirectActive || hasActiveSection;
+      if (isDirectActive && !hasActiveSection) {
+        markActive(gLink, guide.path);
+      }
+      if (isGuideActive) row.classList.add('is-active');
 
       const tBtn = document.createElement('button');
       tBtn.className = 'ody-drawer-book-toggle';
@@ -1194,6 +1210,8 @@
       guidesBox.appendChild(row);
       guidesBox.appendChild(sWrap);
     } else {
+      const isGuideActive = markActive(gLink, guide.path);
+      if (isGuideActive) row.classList.add('is-active');
       guidesBox.appendChild(row);
     }
   });

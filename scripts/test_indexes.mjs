@@ -83,7 +83,7 @@ for (const [label, db, htmlFile, jsonFile, isTerms] of [
     const html = fs.readFileSync(path.join(ROOT, htmlFile), 'utf8');
     assert.match(html, /<html dir="rtl" lang="he">/);
     assert.ok(!/\bfetch\s*\(/.test(html), `${htmlFile} must not call fetch()`);
-    assert.ok(html.includes('site-nav.js?v=18'), `${htmlFile} must load site-nav.js?v=18`);
+    assert.ok(html.includes('site-nav.js?v=19'), `${htmlFile} must load site-nav.js?v=19`);
     assert.ok(html.includes('href="names.html"'), `${htmlFile} must link to names.html`);
     assert.ok(html.includes('href="places.html"'), `${htmlFile} must link to places.html`);
     assert.ok(html.includes('href="terms.html"'), `${htmlFile} must link to terms.html`);
@@ -313,7 +313,7 @@ test('בדיקות רגרסיה: מפתח המונחים המיתולוגיים 
   assert.ok(refKeys(byId('kredemnon')).has('16:7'), 'kredemnon must include B16P07');
 });
 
-test('סנכרון ניווט: קישורים בתפריט בלבד ולא בבאנר השער', () => {
+test('סנכרון ניווט: פריט "מפתחות" אחד בתפריט הצד (ולא בבאנר השער)', () => {
   const indexHtml = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
   const heroMatch = indexHtml.match(/<header class="cover-hero">[\s\S]*?<\/header>/);
   assert.ok(heroMatch, 'cover-hero not found');
@@ -323,14 +323,25 @@ test('סנכרון ניווט: קישורים בתפריט בלבד ולא בב�
   assert.ok(indexHtml.includes('href="terms.html"'), 'index.html TOC must link to terms.html');
 
   const navJs = fs.readFileSync(path.join(ROOT, 'assets/js/site-nav.js'), 'utf8');
+  assert.ok(navJs.includes('"slug": "indexes"'), 'site-nav.js must include single indexes group');
+  assert.ok(navJs.includes('"title": "מַפְתְּחוֹת"'), 'site-nav.js must label the group מַפְתְּחוֹת');
+  assert.ok(!navJs.includes('"slug": "names"'), 'site-nav.js must NOT have separate top-level names item');
+  assert.ok(!navJs.includes('"slug": "places"'), 'site-nav.js must NOT have separate top-level places item');
+  assert.ok(!navJs.includes('"slug": "terms"'), 'site-nav.js must NOT have separate top-level terms item');
   assert.ok(navJs.includes('"path": "names.html"'), 'site-nav.js must include names.html');
   assert.ok(navJs.includes('"path": "places.html"'), 'site-nav.js must include places.html');
   assert.ok(navJs.includes('"path": "terms.html"'), 'site-nav.js must include terms.html');
 
-  const guidePaths = toc.guides.map((g) => g.path);
-  assert.ok(guidePaths.includes('names.html'), 'data/toc.json must include names.html');
-  assert.ok(guidePaths.includes('places.html'), 'data/toc.json must include places.html');
-  assert.ok(guidePaths.includes('terms.html'), 'data/toc.json must include terms.html');
+  const indexesGuide = toc.guides.find((g) => g.slug === 'indexes');
+  assert.ok(indexesGuide, 'data/toc.json must include single indexes guide');
+  assert.equal(indexesGuide.title, 'מַפְתְּחוֹת');
+  assert.equal(
+    toc.guides.filter((g) => ['indexes', 'names', 'places', 'terms'].includes(g.slug)).length,
+    1,
+    'data/toc.json must have exactly one top-level indexes guide'
+  );
+  const indexSectionPaths = (indexesGuide.sections || []).map((s) => s.path);
+  assert.deepEqual(indexSectionPaths, ['names.html', 'places.html', 'terms.html']);
 });
 
 console.log(
