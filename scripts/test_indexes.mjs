@@ -83,7 +83,7 @@ for (const [label, db, htmlFile, jsonFile, isTerms] of [
     const html = fs.readFileSync(path.join(ROOT, htmlFile), 'utf8');
     assert.match(html, /<html dir="rtl" lang="he">/);
     assert.ok(!/\bfetch\s*\(/.test(html), `${htmlFile} must not call fetch()`);
-    assert.ok(html.includes('site-nav.js?v=17'), `${htmlFile} must load site-nav.js?v=17`);
+    assert.ok(html.includes('site-nav.js?v=18'), `${htmlFile} must load site-nav.js?v=18`);
     assert.ok(html.includes('href="names.html"'), `${htmlFile} must link to names.html`);
     assert.ok(html.includes('href="places.html"'), `${htmlFile} must link to places.html`);
     assert.ok(html.includes('href="terms.html"'), `${htmlFile} must link to terms.html`);
@@ -176,7 +176,13 @@ test('בדיקות רגרסיה: אין התנגשויות שווא בשמות �
 
   // ארס לא מתנגש עם "ארס" (רעל)
   const ares = byId(namesDb, 'ares');
-  assert.ok(ares.refs.every(([b]) => b === 8 || b === 11 || b === 14 || b === 15), `Unexpected ares refs: ${JSON.stringify(ares.refs)}`);
+  assert.ok(ares.refs.every(([b]) => b === 8 || b === 11 || b === 14 || b === 15 || b === 16), `Unexpected ares refs: ${JSON.stringify(ares.refs)}`);
+
+  // הרה לא מתנגש עם "מהרה" / "ומהרה"
+  const hera = byId(namesDb, 'hera');
+  const heraKeys = new Set(hera.refs.map(([b, p]) => `${b}:${p}`));
+  assert.ok(!heraKeys.has('15:1'), 'hera must not match מהרה in B15P01');
+  assert.ok(!heraKeys.has('16:7'), 'hera must not match מהרה in B16P07');
 
   // כף מלאה לא מתנגש עם "מלאה" (full)
   const malea = byId(placesDb, 'malea');
@@ -200,16 +206,17 @@ test('בדיקות רגרסיה: אין התנגשויות שווא בשמות �
   const castorHyl = byId(namesDb, 'castor_hylacides');
   assert.deepEqual(castorHyl.refs.map(([b, p]) => `${b}:${p}`), ['14:4']);
 
-  // אומיוס, דודונה, תספרוטיה והרפיות בשיר 14
+  // אומיוס, דודונה, תספרוטיה והרפיות בשיר 14–16
   const eumaeus = byId(namesDb, 'eumaeus');
   assert.ok(eumaeus.refs.some(([b]) => b === 14), 'eumaeus must appear in Book 14');
   assert.ok(eumaeus.refs.some(([b]) => b === 15), 'eumaeus must appear in Book 15');
+  assert.ok(eumaeus.refs.some(([b]) => b === 16), 'eumaeus must appear in Book 16');
   const harpies = byId(namesDb, 'harpies');
   assert.deepEqual(harpies.refs.map(([b, p]) => `${b}:${p}`), ['14:6']);
   const dodona = byId(placesDb, 'dodona');
   assert.deepEqual(dodona.refs.map(([b, p]) => `${b}:${p}`), ['14:5']);
   const thesprotia = byId(placesDb, 'thesprotia');
-  assert.deepEqual(thesprotia.refs.map(([b, p]) => `${b}:${p}`), ['14:5']);
+  assert.deepEqual(thesprotia.refs.map(([b, p]) => `${b}:${p}`), ['14:5', '16:1', '16:7']);
 
   // אנטיפטס מלך הליסטריגונים (שיר 10) לא מתנגש עם אנטיפטס בן מלמפוס (שיר 15)
   const antiphates = byId(namesDb, 'antiphates');
@@ -234,6 +241,18 @@ test('בדיקות רגרסיה: אין התנגשויות שווא בשמות �
   assert.deepEqual(pheae.refs.map(([b, p]) => `${b}:${p}`), ['15:4']);
   const thoae = byId(placesDb, 'thoae');
   assert.deepEqual(thoae.refs.map(([b, p]) => `${b}:${p}`), ['15:4']);
+
+  // דמויות ומקומות מרכזיים בשיר 16
+  const amphinomus = byId(namesDb, 'amphinomus');
+  assert.deepEqual(amphinomus.refs.map(([b, p]) => `${b}:${p}`), ['16:6']);
+  const eupeithes = byId(namesDb, 'eupeithes');
+  assert.deepEqual(eupeithes.refs.map(([b, p]) => `${b}:${p}`), ['1:7', '4:8', '16:6']);
+  const nisus = byId(namesDb, 'nisus');
+  assert.deepEqual(nisus.refs.map(([b, p]) => `${b}:${p}`), ['16:6']);
+  const aretias = byId(namesDb, 'aretias');
+  assert.deepEqual(aretias.refs.map(([b, p]) => `${b}:${p}`), ['16:6']);
+  const hermaeanHill = byId(placesDb, 'hermaean_hill');
+  assert.deepEqual(hermaeanHill.refs.map(([b, p]) => `${b}:${p}`), ['16:7']);
 });
 
 test('בדיקות רגרסיה: מפתח המונחים המיתולוגיים (קסניה, נקיה, קלאוס, היבריס ועוד)', () => {
@@ -244,12 +263,13 @@ test('בדיקות רגרסיה: מפתח המונחים המיתולוגיים 
   };
   const refKeys = (e) => new Set(e.refs.map(([b, p]) => `${b}:${p}`));
 
-  // קסניה — ערך הליבה עם הופעות נרחבות משיר א׳ ועד שיר ט״ו
+  // קסניה — ערך הליבה עם הופעות נרחבות משיר א׳ ועד שיר ט״ז
   const xenia = byId('xenia');
   assert.ok(xenia.refs.length >= 20, `xenia should have >=20 refs, got ${xenia.refs.length}`);
   assert.ok(refKeys(xenia).has('1:3'), 'xenia must include B01P03');
   assert.ok(refKeys(xenia).has('9:4'), 'xenia must include B09P04');
   assert.ok(refKeys(xenia).has('15:2'), 'xenia must include B15P02');
+  assert.ok(refKeys(xenia).has('16:1'), 'xenia must include B16P01');
 
   // נקיה — שירים י׳–י״א כולל עמוד 1 של שיר י״א
   const nekyia = byId('nekyia');
@@ -263,26 +283,34 @@ test('בדיקות רגרסיה: מפתח המונחים המיתולוגיים 
   assert.ok(refKeys(kleos).has('3:2'), 'kleos must include B03P02');
   assert.ok(refKeys(kleos).has('7:5'), 'kleos must include B07P05');
   assert.ok(refKeys(kleos).has('8:2'), 'kleos must include B08P02');
+  assert.ok(refKeys(kleos).has('16:4'), 'kleos must include B16P04');
 
-  // היבריס — כולל שיר ג׳ עמ׳ 5 ושיר ט׳
+  // היבריס — כולל שיר ג׳ עמ׳ 5, שיר ט׳ ושיר ט״ז
   const hubris = byId('hubris');
   assert.ok(hubris.refs.length >= 6, `hubris should have >=6 refs, got ${hubris.refs.length}`);
   assert.ok(refKeys(hubris).has('3:5'), 'hubris must include B03P05');
   assert.ok(refKeys(hubris).has('9:4'), 'hubris must include B09P04');
   assert.ok(refKeys(hubris).has('9:8'), 'hubris must include B09P08');
+  assert.ok(refKeys(hubris).has('16:2'), 'hubris must include B16P02');
+  assert.ok(refKeys(hubris).has('16:6'), 'hubris must include B16P06');
 
   // אוטיס ("שום-איש") — שיר ח׳ עמ׳ 8 (הכנה אירונית) ושיר ט׳ בלבד ללא התאמות שווא ל"שום איש" סתמי
   const outis = byId('outis');
   assert.deepEqual(outis.refs.map(([b, p]) => `${b}:${p}`), ['8:8', '9:6', '9:7', '9:8']);
 
-  // מונחים מרכזיים נוספים
+  // מונחים מרכזיים נוספים (כולל שיר ט״ז)
   assert.ok(refKeys(byId('nostos')).has('9:1'), 'nostos must include B09P01');
   assert.ok(refKeys(byId('metis')).has('9:6'), 'metis must include B09P06');
   assert.ok(refKeys(byId('hiketeia')).has('7:3'), 'hiketeia must include B07P03');
+  assert.ok(refKeys(byId('hiketeia')).has('16:7'), 'hiketeia must include B16P07');
   assert.ok(refKeys(byId('ambrosia')).has('5:2'), 'ambrosia must include B05P02');
   assert.ok(refKeys(byId('skeptron')).has('2:1'), 'skeptron must include B02P01');
   assert.ok(refKeys(byId('ananke')).has('10:4'), 'ananke must include B10P04');
   assert.ok(refKeys(byId('tlemosyne')).has('10:1'), 'tlemosyne must include B10P01');
+  assert.ok(refKeys(byId('tlemosyne')).has('16:5'), 'tlemosyne must include B16P05');
+  assert.ok(refKeys(byId('anagnorisis')).has('16:3'), 'anagnorisis must include B16P03');
+  assert.ok(refKeys(byId('themistes')).has('16:6'), 'themistes must include B16P06');
+  assert.ok(refKeys(byId('kredemnon')).has('16:7'), 'kredemnon must include B16P07');
 });
 
 test('סנכרון ניווט: קישורים בתפריט בלבד ולא בבאנר השער', () => {
