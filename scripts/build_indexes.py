@@ -1,17 +1,19 @@
 #!/usr/bin/env python3
 """
-build_indexes.py — בונה ומעדכן אוטומטית את מפתח השמות (names.html) ומפתח המקומות (places.html)
-עבור אתר האודיסאה להומרוס (odyssey-heb).
+build_indexes.py — בונה ומעדכן אוטומטית את מפתח השמות (names.html), מפתח המקומות (places.html)
+ומפתח המונחים המיתולוגיים (terms.html) עבור אתר האודיסאה להומרוס (odyssey-heb).
 
 שימוש:
     python3 scripts/build_indexes.py
     python3 scripts/build_indexes.py --discover   # מדפיס גם דוח מועמדים חדשים משירים שנוספו
 
-הסקריפט סורק את טקסט השירה בלבד (.verse-line) בכל עמודי הקריאה הקיימים (book-XX/page-YY.html),
-מאמת וממפה את ההפניות (שיר, עמוד ומספר שורה ראשון) לכל ערך ב־data/characters.json וב־data/places.json,
+הסקריפט סורק את עמודי הקריאה הקיימים (book-XX/page-YY.html):
+  - עבור מפתח השמות ומפתח המקומות: טקסט השירה בלבד (.verse-line).
+  - עבור מפתח המונחים המיתולוגיים: ביאורי העמוד (.note-card) וטקסט השירה (.verse-line).
 ממיין אלפביתית לפי הא״ב העברי, ומייצר:
     - names.html  + assets/js/names-data.js
     - places.html + assets/js/places-data.js
+    - terms.html  + assets/js/terms-data.js
 
 ללא תלויות חיצוניות (Python 3 סטנדרטי בלבד).
 """
@@ -23,6 +25,7 @@ import html
 import json
 import re
 import sys
+import unicodedata
 from collections import defaultdict
 from html.parser import HTMLParser
 from pathlib import Path
@@ -32,13 +35,15 @@ ROOT = Path(__file__).resolve().parent.parent
 TOC_PATH = ROOT / "data" / "toc.json"
 CHARS_PATH = ROOT / "data" / "characters.json"
 PLACES_PATH = ROOT / "data" / "places.json"
-SITE_NAV_VERSION = "16"
+TERMS_PATH = ROOT / "data" / "terms.json"
+SITE_NAV_VERSION = "17"
 
 NIKKUD_RE = re.compile(r"[\u0591-\u05BD\u05BF\u05C1-\u05C2\u05C4-\u05C5\u05C7]")
 DAGESH_RE = re.compile(r"[\u05BC\u05BF]")
 TOKEN_RE = re.compile(
     r"[\u05D0-\u05EA][\u0591-\u05BD\u05BF\u05C1-\u05C2\u05C4-\u05C5\u05C7\u05D0-\u05EA]*"
 )
+GREEK_TOKEN_RE = re.compile(r"[\u0370-\u03FF\u1F00-\u1FFF]+")
 FINAL_TRANS = str.maketrans({"ך": "כ", "ם": "מ", "ן": "נ", "ף": "פ", "ץ": "צ"})
 
 HEBREW_LETTERS = list("אבגדהוזחטיכלמנסעפצקרשת")
@@ -155,8 +160,31 @@ def first_hebrew_letter(sort_key: str) -> str:
     return "א"
 
 
+def normalize_greek(text: str) -> str:
+    """מנרמל טקסט יווני פוליטוני לאותיות קטנות ללא סימני הטעמה ונשימה."""
+    nfd = unicodedata.normalize("NFD", text.lower())
+    stripped = "".join(ch for ch in nfd if unicodedata.category(ch) != "Mn")
+    return stripped.replace("ς", "σ")
+
+
+def extract_greek_tokens(text: str) -> List[str]:
+    return [normalize_greek(tok) for tok in GREEK_TOKEN_RE.findall(text)]
+
+
+def _tokenize_hebrew_block(text: str) -> dict:
+    tokens = TOKEN_RE.findall(text.replace("־", " "))
+    return {
+        "text": text,
+        "tokens": tokens,
+        "plain": [normalize_plain(t) for t in tokens],
+        "stems": [plain_stems(t) for t in tokens],
+        "pointed": [pointed_stem_sigs(t) for t in tokens],
+        "greek": extract_greek_tokens(text),
+    }
+
+
 class PoetryOnlyParser(HTMLParser):
-    """מחלץ אך ורק שורות שירה (.verse-line) מתוך עמוד קריאה (ללא ביאורים ומבואות)."""
+    """מחלץ שורות שירה (.verse-line) וכרטיסיות ביאור (.note-card) מתוך עמוד קריאה."""
 
     def __init__(self) -> None:
         super().__init__(convert_charrefs=True)
@@ -175,10 +203,13 @@ class PoetryOnlyParser(HTMLParser):
         self._in_term = False
         self._term_buf: List[str] = []
         self.note_titles: List[Tuple[str, str]] = []
+        self.note_cards: List[dict] = []
+        self._cur_note_id: str = ""
         self._in_note_tag = False
         self._in_note_title = False
         self._cur_tag: List[str] = []
         self._cur_ntitle: List[str] = []
+        self._cur_nbody: List[str] = []
 
     def handle_starttag(self, tag: str, attrs: List[Tuple[str, Optional[str]]]) -> None:
         attr_dict = dict(attrs)
@@ -214,8 +245,10 @@ class PoetryOnlyParser(HTMLParser):
         elif "note-card" in cls:
             self._in_note_card = True
             self._note_depth = 1
+            self._cur_note_id = (attr_dict.get("id") or "").strip()
             self._cur_tag = []
             self._cur_ntitle = []
+            self._cur_nbody = []
 
     def handle_endtag(self, tag: str) -> None:
         if self._in_verse:
@@ -249,8 +282,16 @@ class PoetryOnlyParser(HTMLParser):
             if self._note_depth <= 0:
                 ntag = "".join(self._cur_tag).strip()
                 ntitle = re.sub(r"\s+", " ", "".join(self._cur_ntitle)).strip()
+                nbody = re.sub(r"\s+", " ", "".join(self._cur_nbody)).strip()
                 if ntag or ntitle:
                     self.note_titles.append((ntag, ntitle))
+                if self._cur_note_id or ntitle or nbody:
+                    self.note_cards.append({
+                        "id": self._cur_note_id,
+                        "tag": ntag,
+                        "title": ntitle,
+                        "body": nbody,
+                    })
                 self._in_note_card = False
 
     def handle_data(self, data: str) -> None:
@@ -260,14 +301,17 @@ class PoetryOnlyParser(HTMLParser):
             self._cur_text.append(data)
         if self._in_term:
             self._term_buf.append(data)
-        if self._in_note_tag:
-            self._cur_tag.append(data)
-        if self._in_note_title:
-            self._cur_ntitle.append(data)
+        if self._in_note_card:
+            if self._in_note_tag:
+                self._cur_tag.append(data)
+            elif self._in_note_title:
+                self._cur_ntitle.append(data)
+            else:
+                self._cur_nbody.append(data)
 
 
 def load_poetry_pages(toc: dict) -> List[dict]:
-    """טוען את כל עמודי הקריאה מ־data/toc.json (שירה בלבד)."""
+    """טוען את כל עמודי הקריאה מ־data/toc.json (שירה וביאורים)."""
     pages = []
     for book in toc.get("books", []):
         bnum = book["num"]
@@ -281,17 +325,18 @@ def load_poetry_pages(toc: dict) -> List[dict]:
             parsed_lines = []
             for line_num, line_text in parser.lines:
                 # מפריד מקף עברי לרווח כדי לזהות צירופים כמו בֶּן־קְרוֹנוֹס או בֵּית־הָאדֵס
-                tokens = TOKEN_RE.findall(line_text.replace("־", " "))
-                plain_toks = [normalize_plain(t) for t in tokens]
-                stem_sets = [plain_stems(t) for t in tokens]
-                pointed_sets = [pointed_stem_sigs(t) for t in tokens]
-                parsed_lines.append({
-                    "num": line_num,
-                    "text": line_text,
-                    "tokens": tokens,
-                    "plain": plain_toks,
-                    "stems": stem_sets,
-                    "pointed": pointed_sets,
+                blk = _tokenize_hebrew_block(line_text)
+                blk["num"] = line_num
+                parsed_lines.append(blk)
+            parsed_notes = []
+            for nc in parser.note_cards:
+                parsed_notes.append({
+                    "id": nc["id"],
+                    "tag": nc["tag"],
+                    "title": nc["title"],
+                    "body": nc["body"],
+                    "title_tok": _tokenize_hebrew_block(nc["title"]),
+                    "body_tok": _tokenize_hebrew_block(nc["body"]),
                 })
             pages.append({
                 "book": bnum,
@@ -301,6 +346,7 @@ def load_poetry_pages(toc: dict) -> List[dict]:
                 "lines": parsed_lines,
                 "terms": parser.term_spans,
                 "notes": parser.note_titles,
+                "note_cards": parsed_notes,
             })
     return pages
 
@@ -389,7 +435,147 @@ def match_entry_on_page(entry: dict, page: dict) -> Tuple[int, Optional[str]]:
     return hit_count, first_line
 
 
-def build_dataset(raw_data: dict, pages: List[dict], toc: dict) -> dict:
+def _greek_phrase_match(tokens: List[str], phrase: List[str]) -> bool:
+    plen = len(phrase)
+    if plen == 0 or plen > len(tokens):
+        return False
+    for i in range(len(tokens) - plen + 1):
+        if tokens[i : i + plen] == phrase:
+            return True
+    return False
+
+
+def _match_block(
+    blk: dict,
+    forms: Set[str],
+    pointed_sigs: Set[str],
+    phrases: List[List[str]],
+    greek_phrases: List[List[str]],
+    exclude_tokens: Set[str],
+    exclude_phrases: List[List[str]],
+) -> bool:
+    if greek_phrases and blk["greek"]:
+        for gph in greek_phrases:
+            if _greek_phrase_match(blk["greek"], gph):
+                return True
+
+    excluded_idx: Set[int] = set()
+    for eph in exclude_phrases:
+        excluded_idx |= _phrase_positions(blk, eph)
+
+    if forms or pointed_sigs:
+        for idx, (ptok, sset, pset) in enumerate(zip(blk["plain"], blk["stems"], blk["pointed"])):
+            if idx in excluded_idx or ptok in exclude_tokens:
+                continue
+            if (forms and (sset & forms)) or (pointed_sigs and (pset & pointed_sigs)):
+                return True
+
+    if phrases:
+        for ph in phrases:
+            pos = _phrase_positions(blk, ph)
+            if pos and not (pos <= excluded_idx):
+                return True
+
+    return False
+
+
+def match_term_on_page(entry: dict, page: dict) -> Tuple[int, Optional[str], Optional[str], str, str]:
+    """
+    מתאים ערך מונח מיתולוגי מול כרטיסיות הביאור (.note-card) ושורות השירה (.verse-line) בעמוד קריאה.
+    מחזיר: (סך פגיעות, מספר שורה ראשון בשירה, מזהה ביאור מועדף, כותרת ביאור מועדף, מקור ['note'|'poetry'|'both'|'']).
+    """
+    m = entry.get("match", {})
+    exclude_pages = set(m.get("excludePages", []))
+    if page["path"] in exclude_pages:
+        return 0, None, None, "", ""
+
+    exclude_notes = set(m.get("excludeNotes", []))
+    include_notes: Dict[str, str] = m.get("includeNotes", {})
+
+    note_forms = {normalize_plain(f) for f in (list(m.get("forms", [])) + list(m.get("noteForms", []))) if f}
+    note_pointed = {pointed_sig(pf) for pf in m.get("pointedForms", []) if pf}
+    note_phrases = [
+        [normalize_plain(w) for w in ph.replace("־", " ").split() if w]
+        for ph in (list(m.get("phrases", [])) + list(m.get("notePhrases", [])))
+        if ph.strip()
+    ]
+    greek_phrases = [
+        extract_greek_tokens(gf)
+        for gf in m.get("greekForms", [])
+        if gf.strip()
+    ]
+    greek_phrases = [gp for gp in greek_phrases if gp]
+
+    exclude_tokens = {normalize_plain(t) for t in m.get("excludeTokens", []) if t}
+    exclude_phrases = [
+        [normalize_plain(w) for w in ph.replace("־", " ").split() if w]
+        for ph in m.get("excludePhrases", [])
+        if ph.strip()
+    ]
+
+    # 1. סריקת כרטיסיות ביאור (.note-card) — עדיפות לביאור שכותרתו מתאימה
+    title_hits: List[dict] = []
+    body_hits: List[dict] = []
+    for nc in page.get("note_cards", []):
+        nid = nc["id"]
+        if nid in exclude_notes or f"{page['path']}#{nid}" in exclude_notes:
+            continue
+        t_ok = _match_block(
+            nc["title_tok"], note_forms, note_pointed, note_phrases, greek_phrases, exclude_tokens, exclude_phrases
+        )
+        if t_ok:
+            title_hits.append(nc)
+            continue
+        b_ok = _match_block(
+            nc["body_tok"], note_forms, note_pointed, note_phrases, greek_phrases, exclude_tokens, exclude_phrases
+        )
+        if b_ok:
+            body_hits.append(nc)
+
+    if page["path"] in include_notes and not (title_hits or body_hits):
+        target_nid = include_notes[page["path"]]
+        for nc in page.get("note_cards", []):
+            if nc["id"] == target_nid:
+                title_hits.append(nc)
+                break
+
+    note_count = len(title_hits) + len(body_hits)
+    best_note = title_hits[0] if title_hits else (body_hits[0] if body_hits else None)
+    best_note_id = best_note["id"] if best_note and best_note["id"] else None
+    best_note_title = best_note["title"] if best_note else ""
+
+    # 2. סריקת שורות שירה (.verse-line) לפי שדות poetry* המפורשים בלבד
+    p_forms = {normalize_plain(f) for f in m.get("poetryForms", []) if f}
+    p_pointed = {pointed_sig(pf) for pf in m.get("poetryPointedForms", []) if pf}
+    p_phrases = [
+        [normalize_plain(w) for w in ph.replace("־", " ").split() if w]
+        for ph in m.get("poetryPhrases", [])
+        if ph.strip()
+    ]
+    verse_count = 0
+    first_line: Optional[str] = None
+    if p_forms or p_pointed or p_phrases:
+        for ln in page["lines"]:
+            if _match_block(ln, p_forms, p_pointed, p_phrases, [], exclude_tokens, exclude_phrases):
+                verse_count += 1
+                if first_line is None and ln["num"]:
+                    first_line = ln["num"]
+
+    total = note_count + verse_count
+    if total == 0:
+        return 0, None, None, "", ""
+
+    if note_count > 0 and verse_count > 0:
+        source = "both"
+    elif note_count > 0:
+        source = "note"
+    else:
+        source = "poetry"
+
+    return total, first_line, best_note_id, best_note_title, source
+
+
+def build_dataset(raw_data: dict, pages: List[dict], toc: dict, kind: str = "poetry") -> dict:
     books_meta = [
         {
             "num": b["num"],
@@ -402,23 +588,41 @@ def build_dataset(raw_data: dict, pages: List[dict], toc: dict) -> dict:
 
     entries_out = []
     zero_hits = []
+    is_terms = kind == "terms"
     for entry in raw_data["entries"]:
         refs = []
         total_mentions = 0
         books_set = set()
         for pg in pages:
-            cnt, first_line = match_entry_on_page(entry, pg)
-            if cnt > 0:
-                refs.append({
-                    "book": pg["book"],
-                    "page": pg["page"],
-                    "path": pg["path"],
-                    "title": pg["title"],
-                    "line": first_line or "",
-                    "count": cnt,
-                })
-                total_mentions += cnt
-                books_set.add(pg["book"])
+            if is_terms:
+                cnt, first_line, note_id, note_title, source = match_term_on_page(entry, pg)
+                if cnt > 0:
+                    refs.append({
+                        "book": pg["book"],
+                        "page": pg["page"],
+                        "path": pg["path"],
+                        "title": pg["title"],
+                        "line": first_line or "",
+                        "note": note_id or "",
+                        "noteTitle": note_title,
+                        "source": source,
+                        "count": cnt,
+                    })
+                    total_mentions += cnt
+                    books_set.add(pg["book"])
+            else:
+                cnt, first_line = match_entry_on_page(entry, pg)
+                if cnt > 0:
+                    refs.append({
+                        "book": pg["book"],
+                        "page": pg["page"],
+                        "path": pg["path"],
+                        "title": pg["title"],
+                        "line": first_line or "",
+                        "count": cnt,
+                    })
+                    total_mentions += cnt
+                    books_set.add(pg["book"])
 
         if not refs:
             zero_hits.append(entry["id"])
@@ -426,17 +630,25 @@ def build_dataset(raw_data: dict, pages: List[dict], toc: dict) -> dict:
         sort_key = entry.get("sortKey") or strip_nikkud(entry["name"])
         letter = first_hebrew_letter(sort_key)
 
+        match_cfg = entry.get("match", {})
+        aliases = (
+            list(match_cfg.get("forms", []))
+            + list(match_cfg.get("noteForms", []))
+            + [strip_nikkud(x) for x in match_cfg.get("pointedForms", [])]
+            + list(match_cfg.get("greekForms", []))
+        )
+
         entries_out.append({
             "id": entry["id"],
             "name": entry["name"],
             "sortKey": sort_key,
             "letter": letter,
             "greek": entry.get("greek", ""),
+            "gloss": entry.get("gloss", ""),
             "category": entry["category"],
             "summary": entry["summary"],
             "searchQuery": entry.get("searchQuery") or strip_nikkud(entry["name"]),
-            "aliases": list(entry.get("match", {}).get("forms", []))
-            + [strip_nikkud(x) for x in entry.get("match", {}).get("pointedForms", [])],
+            "aliases": aliases,
             "related": entry.get("related", []),
             "refs": refs,
             "books": sorted(books_set),
@@ -462,16 +674,57 @@ def build_dataset(raw_data: dict, pages: List[dict], toc: dict) -> dict:
 
 
 def render_html(dataset: dict, kind: str) -> str:
-    """מרנדר את עמוד ה־HTML הסטטי המלא (names.html או places.html)."""
-    is_places = kind == "places"
-    page_file = "places.html" if is_places else "names.html"
-    other_file = "names.html" if is_places else "places.html"
-    other_label = "מפתח השמות והדמויות" if is_places else "מפתח המקומות והאתרים"
-    current_label = "מפתח המקומות" if is_places else "מפתח השמות"
-    data_js = "assets/js/places-data.js" if is_places else "assets/js/names-data.js"
-    global_var = "__ODY_PLACES_DB__" if is_places else "__ODY_NAMES_DB__"
-    item_noun = "מקומות" if is_places else "דמויות"
-    item_noun_singular = "מקום" if is_places else "דמות"
+    """מרנדר את עמוד ה־HTML הסטטי המלא (names.html, places.html או terms.html)."""
+    cfg_map = {
+        "names": {
+            "page_file": "names.html",
+            "current_label": "מפתח השמות",
+            "data_js": "assets/js/names-data.js",
+            "item_noun": "דמויות",
+            "item_noun_singular": "דמות",
+            "refs_stat_label": "הפניות לשירה",
+            "refs_hint": "ההפניות מובילות ישירות לשורות השירה ומדגישות את הערך בעמוד.",
+            "count_tip": "מספר עמודי שירה בהם הערך מופיע",
+            "other_links": [
+                ("places.html", "מפתח המקומות והאתרים"),
+                ("terms.html", "מפתח המונחים המיתולוגיים"),
+            ],
+        },
+        "places": {
+            "page_file": "places.html",
+            "current_label": "מפתח המקומות",
+            "data_js": "assets/js/places-data.js",
+            "item_noun": "מקומות",
+            "item_noun_singular": "מקום",
+            "refs_stat_label": "הפניות לשירה",
+            "refs_hint": "ההפניות מובילות ישירות לשורות השירה ומדגישות את הערך בעמוד.",
+            "count_tip": "מספר עמודי שירה בהם הערך מופיע",
+            "other_links": [
+                ("names.html", "מפתח השמות והדמויות"),
+                ("terms.html", "מפתח המונחים המיתולוגיים"),
+            ],
+        },
+        "terms": {
+            "page_file": "terms.html",
+            "current_label": "מפתח המונחים",
+            "data_js": "assets/js/terms-data.js",
+            "item_noun": "מונחים",
+            "item_noun_singular": "מונח",
+            "refs_stat_label": "הפניות לביאורים ולשירה",
+            "refs_hint": "ההפניות מובילות ישירות לביאורים ולשורות השירה ומדגישות את המונח בעמוד.",
+            "count_tip": "מספר עמודי קריאה בהם המונח מופיע או מבואר",
+            "other_links": [
+                ("names.html", "מפתח השמות והדמויות"),
+                ("places.html", "מפתח המקומות והאתרים"),
+            ],
+        },
+    }
+    cfg = cfg_map[kind]
+    page_file = cfg["page_file"]
+    current_label = cfg["current_label"]
+    data_js = cfg["data_js"]
+    item_noun = cfg["item_noun"]
+    item_noun_singular = cfg["item_noun_singular"]
 
     meta = dataset["meta"]
     categories = {c["id"]: c["label"] for c in meta["categories"]}
@@ -532,6 +785,11 @@ def render_html(dataset: dict, kind: str) -> str:
                 if e["greek"]
                 else ""
             )
+            gloss_html = (
+                f'  <p class="entry-gloss">{html.escape(e["gloss"])}</p>\n'
+                if e.get("gloss")
+                else ""
+            )
 
             # קיבוץ הפניות לפי שיר
             refs_by_book: Dict[int, List[dict]] = defaultdict(list)
@@ -548,9 +806,15 @@ def render_html(dataset: dict, kind: str) -> str:
                 page_links = []
                 for r in refs_by_book[bnum]:
                     q_enc = html.escape(e["searchQuery"])
-                    line_q = f"&amp;line={html.escape(r['line'])}" if r["line"] else ""
-                    href = f'{html.escape(r["path"])}?q={q_enc}{line_q}'
-                    tip = f'שיר {bmeta["ordinal"]}, עמוד {r["page"]}: {strip_nikkud(r["title"])}'
+                    if r.get("note"):
+                        note_q = f"&amp;note={html.escape(r['note'])}"
+                        href = f'{html.escape(r["path"])}?q={q_enc}{note_q}'
+                        note_lbl = strip_nikkud(r.get("noteTitle") or r["title"])
+                        tip = f'שיר {bmeta["ordinal"]}, עמוד {r["page"]} — ביאור: {note_lbl}'
+                    else:
+                        line_q = f"&amp;line={html.escape(r['line'])}" if r["line"] else ""
+                        href = f'{html.escape(r["path"])}?q={q_enc}{line_q}'
+                        tip = f'שיר {bmeta["ordinal"]}, עמוד {r["page"]}: {strip_nikkud(r["title"])}'
                     page_links.append(
                         f'<a class="ref-page" href="{href}" title="{html.escape(tip)}">עמ׳ {r["page"]}</a>'
                     )
@@ -593,6 +857,8 @@ def render_html(dataset: dict, kind: str) -> str:
                     strip_nikkud(e["name"]),
                     e["sortKey"],
                     e["greek"],
+                    normalize_greek(e["greek"]),
+                    e.get("gloss", ""),
                     e["summary"],
                     " ".join(e["aliases"]),
                 ]
@@ -611,9 +877,10 @@ def render_html(dataset: dict, kind: str) -> str:
                 f'    </div>\n'
                 f'    <div class="entry-badges">\n'
                 f'      <span class="cat-badge cat-{html.escape(e["category"])}">{html.escape(cat_label)}</span>\n'
-                f'      <span class="count-badge" title="מספר עמודי שירה בהם הערך מופיע">{e["pageCount"]} {pages_word}</span>\n'
+                f'      <span class="count-badge" title="{html.escape(cfg["count_tip"])}">{e["pageCount"]} {pages_word}</span>\n'
                 f'    </div>\n'
                 f'  </div>\n'
+                f'{gloss_html}'
                 f'  <p class="entry-summary">{html.escape(e["summary"])}</p>\n'
                 f'  <div class="entry-refs" aria-label="הפניות לשירים ולעמודים">\n'
                 f'    <div class="refs-list">{"".join(book_rows)}</div>\n'
@@ -637,6 +904,10 @@ def render_html(dataset: dict, kind: str) -> str:
             + "\n  </div>\n</section>"
         )
 
+    other_footer_links_html = " · ".join(
+        f'<a class="footer-nav-link" href="{href}">{html.escape(lbl)} ←</a>'
+        for href, lbl in cfg["other_links"]
+    )
     plain_title = strip_nikkud(meta["title"])
     return f'''<!DOCTYPE html>
 <html dir="rtl" lang="he">
@@ -1029,21 +1300,29 @@ def render_html(dataset: dict, kind: str) -> str:
       white-space: nowrap;
     }}
     .cat-badge.cat-gods,
-    .cat-badge.cat-cosmos {{
+    .cat-badge.cat-cosmos,
+    .cat-badge.cat-divine {{
       background: #f9efd9;
       color: #7c5617;
       border-color: rgba(176, 131, 56, 0.35);
     }}
     .cat-badge.cat-mythic,
-    .cat-badge.cat-mythic_journey {{
+    .cat-badge.cat-mythic_journey,
+    .cat-badge.cat-values {{
       background: #f5e6e2;
       color: var(--accent-terracotta);
       border-color: rgba(139, 58, 43, 0.25);
     }}
-    .cat-badge.cat-underworld {{
+    .cat-badge.cat-underworld,
+    .cat-badge.cat-ritual {{
       background: #ebe7e3;
       color: #4b3f37;
       border-color: rgba(75, 63, 55, 0.25);
+    }}
+    .cat-badge.cat-poetics {{
+      background: #efeaf4;
+      color: #523b6b;
+      border-color: rgba(82, 59, 107, 0.24);
     }}
     .count-badge {{
       font-size: 0.72rem;
@@ -1053,6 +1332,13 @@ def render_html(dataset: dict, kind: str) -> str:
       padding: 0.14rem 0.5rem;
       border-radius: 999px;
       white-space: nowrap;
+    }}
+    .entry-gloss {{
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--accent-olive);
+      margin-top: -0.35rem;
+      line-height: 1.4;
     }}
     .entry-summary {{
       font-size: 0.93rem;
@@ -1202,6 +1488,13 @@ def render_html(dataset: dict, kind: str) -> str:
       gap: 0.75rem;
       font-size: 0.9rem;
     }}
+    .footer-other-indexes {{
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      color: var(--ink-secondary);
+    }}
     .footer-nav-link {{
       color: var(--accent-terracotta);
       text-decoration: none;
@@ -1234,8 +1527,9 @@ def render_html(dataset: dict, kind: str) -> str:
       <div class="banner-top-row">
         <span class="banner-eyebrow">הָאוֹדִיסֵאָה לְהוֹמֵרוֹס • {html.escape(current_label)}</span>
         <nav class="index-switcher" aria-label="מעבר בין מפתחות">
-          <a href="names.html" class="{'' if is_places else 'is-current'}">מפתח השמות</a>
-          <a href="places.html" class="{'is-current' if is_places else ''}">מפתח המקומות</a>
+          <a href="names.html" class="{'is-current' if kind == 'names' else ''}">מפתח השמות</a>
+          <a href="places.html" class="{'is-current' if kind == 'places' else ''}">מפתח המקומות</a>
+          <a href="terms.html" class="{'is-current' if kind == 'terms' else ''}">מפתח המונחים</a>
         </nav>
       </div>
       <h1>{html.escape(meta['title'])}</h1>
@@ -1245,7 +1539,7 @@ def render_html(dataset: dict, kind: str) -> str:
         <span>•</span>
         <span>{dataset['stats']['entries']} {item_noun} במפתח</span>
         <span>•</span>
-        <span>{dataset['stats']['totalRefs']} הפניות לשירה</span>
+        <span>{dataset['stats']['totalRefs']} {html.escape(cfg['refs_stat_label'])}</span>
       </div>
     </div>
   </header>
@@ -1273,7 +1567,7 @@ def render_html(dataset: dict, kind: str) -> str:
       </div>
       <div class="filter-status">
         <span id="filterStatusText">מציג את כל {len(entries)} הערכים לפי סדר הא״ב.</span>
-        <span>ההפניות מובילות ישירות לשורות השירה ומדגישות את הערך בעמוד.</span>
+        <span>{html.escape(cfg['refs_hint'])}</span>
       </div>
     </section>
 
@@ -1288,7 +1582,7 @@ def render_html(dataset: dict, kind: str) -> str:
 
     <div class="page-footer-links">
       <a class="footer-nav-link" href="index.html">→ חזרה לשער הספר (דף הבית)</a>
-      <a class="footer-nav-link" href="{other_file}">למעבר אל {other_label} ←</a>
+      <div class="footer-other-indexes">{other_footer_links_html}</div>
     </div>
   </main>
 
@@ -1411,7 +1705,30 @@ def render_html(dataset: dict, kind: str) -> str:
 '''
 
 
-def write_data_js(dataset: dict, out_path: Path, global_name: str) -> None:
+def write_data_js(dataset: dict, out_path: Path, global_name: str, kind: str = "poetry") -> None:
+    is_terms = kind == "terms"
+    entries_payload = []
+    for e in dataset["entries"]:
+        item = {
+            "id": e["id"],
+            "name": e["name"],
+            "sortKey": e["sortKey"],
+            "letter": e["letter"],
+            "greek": e["greek"],
+            "category": e["category"],
+            "summary": e["summary"],
+            "searchQuery": e["searchQuery"],
+            "books": e["books"],
+            "refs": (
+                [[r["book"], r["page"], r["line"], r.get("note", "")] for r in e["refs"]]
+                if is_terms
+                else [[r["book"], r["page"], r["line"]] for r in e["refs"]]
+            ),
+        }
+        if is_terms and e.get("gloss"):
+            item["gloss"] = e["gloss"]
+        entries_payload.append(item)
+
     payload = {
         "meta": dataset["meta"],
         "books": dataset["books"],
@@ -1420,21 +1737,7 @@ def write_data_js(dataset: dict, out_path: Path, global_name: str) -> None:
             "totalRefs": dataset["stats"]["totalRefs"],
             "booksCovered": dataset["stats"]["booksCovered"],
         },
-        "entries": [
-            {
-                "id": e["id"],
-                "name": e["name"],
-                "sortKey": e["sortKey"],
-                "letter": e["letter"],
-                "greek": e["greek"],
-                "category": e["category"],
-                "summary": e["summary"],
-                "searchQuery": e["searchQuery"],
-                "books": e["books"],
-                "refs": [[r["book"], r["page"], r["line"]] for r in e["refs"]],
-            }
-            for e in dataset["entries"]
-        ],
+        "entries": entries_payload,
     }
     js = (
         f"// Auto-generated by scripts/build_indexes.py — do not edit manually.\n"
@@ -1443,8 +1746,8 @@ def write_data_js(dataset: dict, out_path: Path, global_name: str) -> None:
     out_path.write_text(js, encoding="utf-8")
 
 
-def run_discover(pages: List[dict], char_ds: dict, place_ds: dict) -> None:
-    """מזהה מועמדים בביאורים ובתגיות .term משירים חדשים שטרם נכנסו למפתח השמות או המקומות."""
+def run_discover(pages: List[dict], char_ds: dict, place_ds: dict, term_ds: Optional[dict] = None) -> None:
+    """מזהה מועמדים בביאורים משירים חדשים שטרם נכנסו למפתחות השמות, המקומות או המונחים."""
     known_tokens: Set[str] = set()
     for ds in (char_ds, place_ds):
         for e in ds["entries"]:
@@ -1453,11 +1756,20 @@ def run_discover(pages: List[dict], char_ds: dict, place_ds: dict) -> None:
             for a in e["aliases"]:
                 known_tokens.add(normalize_plain(a))
 
+    matched_term_notes: Set[Tuple[int, int, str]] = set()
+    if term_ds:
+        for e in term_ds["entries"]:
+            for r in e["refs"]:
+                if r.get("note"):
+                    matched_term_notes.add((r["book"], r["page"], r["note"]))
+
     char_tags = {"דמות", "דמויות", "אלים", "גיבור"}
     place_tags = {"גאוגרפיה", "גיאוגרפיה", "גאוגרפיה מיתית", "מקום", "מקומות"}
+    term_tags = {"ערכים", "פולחן", "מושג", "ערך מרכזי", "טקס", "מנהג", "דת ופולחן"}
 
     unmatched_chars = []
     unmatched_places = []
+    unmatched_terms = []
 
     for pg in pages:
         for ntag, ntitle in pg["notes"]:
@@ -1472,6 +1784,17 @@ def run_discover(pages: List[dict], char_ds: dict, place_ds: dict) -> None:
                 elif ntag in place_tags:
                     unmatched_places.append(f"  B{pg['book']:02d}P{pg['page']:02d} [{ntag}] {ntitle}")
 
+        if term_ds:
+            for nc in pg.get("note_cards", []):
+                key = (pg["book"], pg["page"], nc["id"])
+                if key in matched_term_notes:
+                    continue
+                if nc["tag"] in term_tags and nc["title_tok"]["greek"]:
+                    g_str = ", ".join(nc["title_tok"]["greek"][:3])
+                    unmatched_terms.append(
+                        f"  B{pg['book']:02d}P{pg['page']:02d} [{nc['tag']}] {nc['title']} ({g_str})"
+                    )
+
     print("\n=== דוח --discover: מועמדים אפשריים שטרם הוגדרו ===")
     print(f"מועמדי דמויות מביאורים ({len(unmatched_chars)}):")
     for row in unmatched_chars[:40]:
@@ -1479,27 +1802,35 @@ def run_discover(pages: List[dict], char_ds: dict, place_ds: dict) -> None:
     print(f"\nמועמדי מקומות מביאורים ({len(unmatched_places)}):")
     for row in unmatched_places[:40]:
         print(row)
+    if term_ds is not None:
+        print(f"\nמועמדי מונחים מיתולוגיים מביאורים ({len(unmatched_terms)}):")
+        for row in unmatched_terms[:40]:
+            print(row)
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Build names.html and places.html indexes.")
-    parser.add_argument("--discover", action="store_true", help="Report uncovered character/place note titles.")
+    parser = argparse.ArgumentParser(description="Build names.html, places.html, and terms.html indexes.")
+    parser.add_argument("--discover", action="store_true", help="Report uncovered character/place/term note titles.")
     args = parser.parse_args()
 
     toc = json.loads(TOC_PATH.read_text(encoding="utf-8"))
     chars_raw = json.loads(CHARS_PATH.read_text(encoding="utf-8"))
     places_raw = json.loads(PLACES_PATH.read_text(encoding="utf-8"))
+    terms_raw = json.loads(TERMS_PATH.read_text(encoding="utf-8"))
 
     pages = load_poetry_pages(toc)
     print(f"נסרקו {len(pages)} עמודי שירה מתוך {len(toc.get('books', []))} שירים.")
 
-    char_ds = build_dataset(chars_raw, pages, toc)
-    place_ds = build_dataset(places_raw, pages, toc)
+    char_ds = build_dataset(chars_raw, pages, toc, "names")
+    place_ds = build_dataset(places_raw, pages, toc, "places")
+    term_ds = build_dataset(terms_raw, pages, toc, "terms")
 
     (ROOT / "names.html").write_text(render_html(char_ds, "names"), encoding="utf-8")
     (ROOT / "places.html").write_text(render_html(place_ds, "places"), encoding="utf-8")
-    write_data_js(char_ds, ROOT / "assets" / "js" / "names-data.js", "__ODY_NAMES_DB__")
-    write_data_js(place_ds, ROOT / "assets" / "js" / "places-data.js", "__ODY_PLACES_DB__")
+    (ROOT / "terms.html").write_text(render_html(term_ds, "terms"), encoding="utf-8")
+    write_data_js(char_ds, ROOT / "assets" / "js" / "names-data.js", "__ODY_NAMES_DB__", "names")
+    write_data_js(place_ds, ROOT / "assets" / "js" / "places-data.js", "__ODY_PLACES_DB__", "places")
+    write_data_js(term_ds, ROOT / "assets" / "js" / "terms-data.js", "__ODY_TERMS_DB__", "terms")
 
     print(
         f"✓ מפתח השמות (names.html): {char_ds['stats']['entries']} דמויות, "
@@ -1515,8 +1846,15 @@ def main() -> int:
     if place_ds["stats"]["zeroHits"]:
         print("  ⚠ מקומות ללא הפניות בשירה:", ", ".join(place_ds["stats"]["zeroHits"]))
 
+    print(
+        f"✓ מפתח המונחים (terms.html): {term_ds['stats']['entries']} מונחים, "
+        f"{term_ds['stats']['totalRefs']} הפניות לביאורים ולשירה."
+    )
+    if term_ds["stats"]["zeroHits"]:
+        print("  ⚠ מונחים ללא הפניות:", ", ".join(term_ds["stats"]["zeroHits"]))
+
     if args.discover:
-        run_discover(pages, char_ds, place_ds)
+        run_discover(pages, char_ds, place_ds, term_ds)
 
     return 0
 

@@ -89,6 +89,12 @@
       "title": "מַפְתֵּחַ הַמְּקוֹמוֹת וְהָאֲתָרִים",
       "path": "places.html",
       "sections": []
+    },
+    {
+      "slug": "terms",
+      "title": "מַפְתֵּחַ הַמֻּנָּחִים הַמִּיתוֹלוֹגִיִּים",
+      "path": "terms.html",
+      "sections": []
     }
   ],
   "books": [

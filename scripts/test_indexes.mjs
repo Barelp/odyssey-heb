@@ -55,25 +55,38 @@ function test(name, fn) {
 
 const namesDb = loadGlobal('assets/js/names-data.js', '__ODY_NAMES_DB__');
 const placesDb = loadGlobal('assets/js/places-data.js', '__ODY_PLACES_DB__');
+const termsDb = loadGlobal('assets/js/terms-data.js', '__ODY_TERMS_DB__');
 const toc = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/toc.json'), 'utf8'));
 const validPageKeys = new Set();
+const pageNoteIds = new Map();
 for (const b of toc.books) {
   for (const p of b.pages) {
-    validPageKeys.add(`${b.num}:${p.num}`);
+    const key = `${b.num}:${p.num}`;
+    validPageKeys.add(key);
+    const pageHtml = fs.readFileSync(path.join(ROOT, p.path), 'utf8');
+    const ids = new Set();
+    for (const m of pageHtml.matchAll(/class="[^"]*\bnote-card\b[^"]*"[^>]*\bid="([^"]+)"|id="([^"]+)"[^>]*class="[^"]*\bnote-card\b[^"]*"/g)) {
+      ids.add(m[1] || m[2]);
+    }
+    pageNoteIds.set(key, ids);
   }
 }
 
-console.log('מריץ בדיקות מפתח השמות ומפתח המקומות…');
+console.log('מריץ בדיקות מפתח השמות, מפתח המקומות ומפתח המונחים המיתולוגיים…');
 
-for (const [label, db, htmlFile, jsonFile] of [
-  ['מפתח השמות', namesDb, 'names.html', 'data/characters.json'],
-  ['מפתח המקומות', placesDb, 'places.html', 'data/places.json'],
+for (const [label, db, htmlFile, jsonFile, isTerms] of [
+  ['מפתח השמות', namesDb, 'names.html', 'data/characters.json', false],
+  ['מפתח המקומות', placesDb, 'places.html', 'data/places.json', false],
+  ['מפתח המונחים', termsDb, 'terms.html', 'data/terms.json', true],
 ]) {
-  test(`${label}: קיום עמוד HTML סטטי עם RTL וללא fetch`, () => {
+  test(`${label}: קיום עמוד HTML סטטי עם RTL, סוויצ׳ר משולש וללא fetch`, () => {
     const html = fs.readFileSync(path.join(ROOT, htmlFile), 'utf8');
     assert.match(html, /<html dir="rtl" lang="he">/);
     assert.ok(!/\bfetch\s*\(/.test(html), `${htmlFile} must not call fetch()`);
-    assert.ok(html.includes('site-nav.js?v=16'), `${htmlFile} must load site-nav.js?v=16`);
+    assert.ok(html.includes('site-nav.js?v=17'), `${htmlFile} must load site-nav.js?v=17`);
+    assert.ok(html.includes('href="names.html"'), `${htmlFile} must link to names.html`);
+    assert.ok(html.includes('href="places.html"'), `${htmlFile} must link to places.html`);
+    assert.ok(html.includes('href="terms.html"'), `${htmlFile} must link to terms.html`);
   });
 
   test(`${label}: שמות מנוקדים וביאורים ללא ניקוד`, () => {
@@ -81,6 +94,9 @@ for (const [label, db, htmlFile, jsonFile] of [
     for (const e of db.entries) {
       assert.ok(NIKKUD_RE.test(e.name), `${e.id}: name must have nikkud (${e.name})`);
       assert.ok(!NIKKUD_RE.test(e.summary), `${e.id}: summary must NOT have nikkud`);
+      if (e.gloss) {
+        assert.ok(!NIKKUD_RE.test(e.gloss), `${e.id}: gloss must NOT have nikkud`);
+      }
     }
   });
 
@@ -100,13 +116,28 @@ for (const [label, db, htmlFile, jsonFile] of [
     }
   });
 
-  test(`${label}: כל ההפניות תקפות ומצביעות לעמודי שירה קיימים בלבד`, () => {
+  test(`${label}: כל ההפניות תקפות ומצביעות לעמודי קריאה קיימים בלבד`, () => {
     for (const e of db.entries) {
-      assert.ok(e.refs.length > 0, `${e.id} has 0 poetry references`);
-      for (const [b, p, line] of e.refs) {
-        assert.ok(validPageKeys.has(`${b}:${p}`), `${e.id}: invalid page ref ${b}:${p}`);
-        assert.ok(b >= 1 && p >= 1, `${e.id}: must reference poetry pages only, got ${b}:${p}`);
-        assert.ok(String(line).length > 0, `${e.id}: missing first line number on ${b}:${p}`);
+      assert.ok(e.refs.length > 0, `${e.id} has 0 references`);
+      for (const ref of e.refs) {
+        const [b, p, line, noteId] = ref;
+        const key = `${b}:${p}`;
+        assert.ok(validPageKeys.has(key), `${e.id}: invalid page ref ${key}`);
+        assert.ok(b >= 1 && p >= 1, `${e.id}: must reference reading pages only, got ${key}`);
+        if (isTerms) {
+          assert.ok(
+            String(line || '').length > 0 || String(noteId || '').length > 0,
+            `${e.id}: missing both line and noteId on ${key}`
+          );
+          if (noteId) {
+            assert.ok(
+              pageNoteIds.get(key).has(noteId),
+              `${e.id}: note id "${noteId}" not found on ${key}`
+            );
+          }
+        } else {
+          assert.ok(String(line).length > 0, `${e.id}: missing first line number on ${key}`);
+        }
       }
     }
   });
@@ -205,20 +236,75 @@ test('בדיקות רגרסיה: אין התנגשויות שווא בשמות �
   assert.deepEqual(thoae.refs.map(([b, p]) => `${b}:${p}`), ['15:4']);
 });
 
+test('בדיקות רגרסיה: מפתח המונחים המיתולוגיים (קסניה, נקיה, קלאוס, היבריס ועוד)', () => {
+  const byId = (id) => {
+    const found = termsDb.entries.find((e) => e.id === id);
+    assert.ok(found, `Missing mythological term "${id}"`);
+    return found;
+  };
+  const refKeys = (e) => new Set(e.refs.map(([b, p]) => `${b}:${p}`));
+
+  // קסניה — ערך הליבה עם הופעות נרחבות משיר א׳ ועד שיר ט״ו
+  const xenia = byId('xenia');
+  assert.ok(xenia.refs.length >= 20, `xenia should have >=20 refs, got ${xenia.refs.length}`);
+  assert.ok(refKeys(xenia).has('1:3'), 'xenia must include B01P03');
+  assert.ok(refKeys(xenia).has('9:4'), 'xenia must include B09P04');
+  assert.ok(refKeys(xenia).has('15:2'), 'xenia must include B15P02');
+
+  // נקיה — שירים י׳–י״א כולל עמוד 1 של שיר י״א
+  const nekyia = byId('nekyia');
+  assert.ok(refKeys(nekyia).has('10:8'), 'nekyia must include B10P08');
+  assert.ok(refKeys(nekyia).has('11:1'), 'nekyia must include B11P01');
+  assert.ok(refKeys(nekyia).has('11:2'), 'nekyia must include B11P02');
+
+  // קלאוס — תהילה נצחית
+  const kleos = byId('kleos');
+  assert.ok(kleos.refs.length >= 8, `kleos should have >=8 refs, got ${kleos.refs.length}`);
+  assert.ok(refKeys(kleos).has('3:2'), 'kleos must include B03P02');
+  assert.ok(refKeys(kleos).has('7:5'), 'kleos must include B07P05');
+  assert.ok(refKeys(kleos).has('8:2'), 'kleos must include B08P02');
+
+  // היבריס — כולל שיר ג׳ עמ׳ 5 ושיר ט׳
+  const hubris = byId('hubris');
+  assert.ok(hubris.refs.length >= 6, `hubris should have >=6 refs, got ${hubris.refs.length}`);
+  assert.ok(refKeys(hubris).has('3:5'), 'hubris must include B03P05');
+  assert.ok(refKeys(hubris).has('9:4'), 'hubris must include B09P04');
+  assert.ok(refKeys(hubris).has('9:8'), 'hubris must include B09P08');
+
+  // אוטיס ("שום-איש") — שיר ח׳ עמ׳ 8 (הכנה אירונית) ושיר ט׳ בלבד ללא התאמות שווא ל"שום איש" סתמי
+  const outis = byId('outis');
+  assert.deepEqual(outis.refs.map(([b, p]) => `${b}:${p}`), ['8:8', '9:6', '9:7', '9:8']);
+
+  // מונחים מרכזיים נוספים
+  assert.ok(refKeys(byId('nostos')).has('9:1'), 'nostos must include B09P01');
+  assert.ok(refKeys(byId('metis')).has('9:6'), 'metis must include B09P06');
+  assert.ok(refKeys(byId('hiketeia')).has('7:3'), 'hiketeia must include B07P03');
+  assert.ok(refKeys(byId('ambrosia')).has('5:2'), 'ambrosia must include B05P02');
+  assert.ok(refKeys(byId('skeptron')).has('2:1'), 'skeptron must include B02P01');
+  assert.ok(refKeys(byId('ananke')).has('10:4'), 'ananke must include B10P04');
+  assert.ok(refKeys(byId('tlemosyne')).has('10:1'), 'tlemosyne must include B10P01');
+});
+
 test('סנכרון ניווט: קישורים בתפריט בלבד ולא בבאנר השער', () => {
   const indexHtml = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
   const heroMatch = indexHtml.match(/<header class="cover-hero">[\s\S]*?<\/header>/);
   assert.ok(heroMatch, 'cover-hero not found');
   assert.ok(!heroMatch[0].includes('names.html'), 'Banner must NOT link to names.html');
   assert.ok(!heroMatch[0].includes('places.html'), 'Banner must NOT link to places.html');
+  assert.ok(!heroMatch[0].includes('terms.html'), 'Banner must NOT link to terms.html');
+  assert.ok(indexHtml.includes('href="terms.html"'), 'index.html TOC must link to terms.html');
 
   const navJs = fs.readFileSync(path.join(ROOT, 'assets/js/site-nav.js'), 'utf8');
   assert.ok(navJs.includes('"path": "names.html"'), 'site-nav.js must include names.html');
   assert.ok(navJs.includes('"path": "places.html"'), 'site-nav.js must include places.html');
+  assert.ok(navJs.includes('"path": "terms.html"'), 'site-nav.js must include terms.html');
 
   const guidePaths = toc.guides.map((g) => g.path);
   assert.ok(guidePaths.includes('names.html'), 'data/toc.json must include names.html');
   assert.ok(guidePaths.includes('places.html'), 'data/toc.json must include places.html');
+  assert.ok(guidePaths.includes('terms.html'), 'data/toc.json must include terms.html');
 });
 
-console.log(`\nכל ${passed} הבדיקות עברו בהצלחה! (${namesDb.entries.length} דמויות, ${placesDb.entries.length} מקומות)`);
+console.log(
+  `\nכל ${passed} הבדיקות עברו בהצלחה! (${namesDb.entries.length} דמויות, ${placesDb.entries.length} מקומות, ${termsDb.entries.length} מונחים מיתולוגיים)`
+);

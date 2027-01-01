@@ -389,21 +389,29 @@
       white-space: nowrap;
     }
     .cat-badge.cat-gods,
-    .cat-badge.cat-cosmos {
+    .cat-badge.cat-cosmos,
+    .cat-badge.cat-divine {
       background: #f9efd9;
       color: #7c5617;
       border-color: rgba(176, 131, 56, 0.35);
     }
     .cat-badge.cat-mythic,
-    .cat-badge.cat-mythic_journey {
+    .cat-badge.cat-mythic_journey,
+    .cat-badge.cat-values {
       background: #f5e6e2;
       color: var(--accent-terracotta);
       border-color: rgba(139, 58, 43, 0.25);
     }
-    .cat-badge.cat-underworld {
+    .cat-badge.cat-underworld,
+    .cat-badge.cat-ritual {
       background: #ebe7e3;
       color: #4b3f37;
       border-color: rgba(75, 63, 55, 0.25);
+    }
+    .cat-badge.cat-poetics {
+      background: #efeaf4;
+      color: #523b6b;
+      border-color: rgba(82, 59, 107, 0.24);
     }
     .count-badge {
       font-size: 0.72rem;
@@ -413,6 +421,13 @@
       padding: 0.14rem 0.5rem;
       border-radius: 999px;
       white-space: nowrap;
+    }
+    .entry-gloss {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--accent-olive);
+      margin-top: -0.35rem;
+      line-height: 1.4;
     }
     .entry-summary {
       font-size: 0.93rem;
@@ -562,6 +577,13 @@
       gap: 0.75rem;
       font-size: 0.9rem;
     }
+    .footer-other-indexes {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      color: var(--ink-secondary);
+    }
     .footer-nav-link {
       color: var(--accent-terracotta);
       text-decoration: none;
@@ -596,6 +618,7 @@
         <nav class="index-switcher" aria-label="מעבר בין מפתחות">
           <a href="names.html" class="is-current">מפתח השמות</a>
           <a href="places.html" class="">מפתח המקומות</a>
+          <a href="terms.html" class="">מפתח המונחים</a>
         </nav>
       </div>
       <h1>מַפְתֵּחַ הַשֵּׁמוֹת וְהַדְּמֻיּוֹת</h1>
@@ -649,7 +672,7 @@
     <span class="letter-count" data-letter-count="א">97 ערכים</span>
   </div>
   <div class="entries-grid">
-<article class="entry-card" id="entry-eos" data-id="eos" data-letter="א" data-cat="gods" data-books="2,5,6,8,9,12,13,14,15" data-search="אאוס אאוס ἠώς אלת השחר (״ורדת־האצבעות״), הקמה מדי בוקר ממיטתה שלצד טיתונוס כדי להביא אור לבני האדם ולאלים. שמה פותח אצל הומרוס ימים חדשים במסעו של אודיסאוס. אאוס">
+<article class="entry-card" id="entry-eos" data-id="eos" data-letter="א" data-cat="gods" data-books="2,5,6,8,9,12,13,14,15" data-search="אאוס אאוס ἠώς ηωσ  אלת השחר (״ורדת־האצבעות״), הקמה מדי בוקר ממיטתה שלצד טיתונוס כדי להביא אור לבני האדם ולאלים. שמה פותח אצל הומרוס ימים חדשים במסעו של אודיסאוס. אאוס">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">אֵאוֹס</h3>
@@ -670,7 +693,7 @@
     <a class="entry-search-link" href="search.html?q=אאוס">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-agamemnon" data-id="agamemnon" data-letter="א" data-cat="heroes" data-books="1,3,4,8,9,11,13,14" data-search="אגממנון אגממנון ἀγαμέμνων מלך מיקנה ובן אטראוס, המפקד העליון של צבא היוונים במלחמת טרויה ואחיו של מנלאוס. בשובו הביתה נרצח בבגידה בידי אשתו קליטמנסטרה ומאהבה איגיסתוס, וסיפורו משמש באודיסאה דוגמה מנוגדת לגורלו של אודיסאוס. אגממנון אגאממנון">
+<article class="entry-card" id="entry-agamemnon" data-id="agamemnon" data-letter="א" data-cat="heroes" data-books="1,3,4,8,9,11,13,14" data-search="אגממנון אגממנון ἀγαμέμνων αγαμεμνων  מלך מיקנה ובן אטראוס, המפקד העליון של צבא היוונים במלחמת טרויה ואחיו של מנלאוס. בשובו הביתה נרצח בבגידה בידי אשתו קליטמנסטרה ומאהבה איגיסתוס, וסיפורו משמש באודיסאה דוגמה מנוגדת לגורלו של אודיסאוס. אגממנון אגאממנון">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">אֲגַמֶמְנוֹן</h3>
@@ -691,7 +714,7 @@
     <a class="entry-search-link" href="search.html?q=אגממנון">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-oicles" data-id="oicles" data-letter="א" data-cat="heroes" data-books="15" data-search="אואיקלס אואיקלס ὀϊκλῆς בנו של אנטיפטס, נכדו של החוזה מלמפוס ואביו של הנביא המהולל אמפיאראוס. אואיקלס">
+<article class="entry-card" id="entry-oicles" data-id="oicles" data-letter="א" data-cat="heroes" data-books="15" data-search="אואיקלס אואיקלס ὀϊκλῆς οικλησ  בנו של אנטיפטס, נכדו של החוזה מלמפוס ואביו של הנביא המהולל אמפיאראוס. אואיקלס">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">אוֹאִיקְלֵס</h3>
@@ -712,7 +735,7 @@
     <a class="entry-search-link" href="search.html?q=אואיקלס">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-odysseus" data-id="odysseus" data-letter="א" data-cat="ithaca" data-books="1,2,3,4,5,6,7,8,9,10,11,12,13,14,15" data-search="אודיסאוס אודיסאוס ὀδυσσεύς מלך איתקה וגיבור האודיסאה, בנם של לארטס ואנטיקליאה, בעלה של פנלופה ואבי טלמאכוס. נודע בתבונתו ובעורמתו (״רב־התחבולות״), הגה את תחבולת סוס העץ בטרויה ונדד עשר שנים בים עד שובו למולדתו. אודיסאוס אודיסיאוס">
+<article class="entry-card" id="entry-odysseus" data-id="odysseus" data-letter="א" data-cat="ithaca" data-books="1,2,3,4,5,6,7,8,9,10,11,12,13,14,15" data-search="אודיסאוס אודיסאוס ὀδυσσεύς οδυσσευσ  מלך איתקה וגיבור האודיסאה, בנם של לארטס ואנטיקליאה, בעלה של פנלופה ואבי טלמאכוס. נודע בתבונתו ובעורמתו (״רב־התחבולות״), הגה את תחבולת סוס העץ בטרויה ונדד עשר שנים בים עד שובו למולדתו. אודיסאוס אודיסיאוס">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">אוֹדִיסֵאוּס</h3>
@@ -733,7 +756,7 @@
     <a class="entry-search-link" href="search.html?q=אודיסאוס">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-otos" data-id="otos" data-letter="א" data-cat="underworld" data-books="11" data-search="אוטוס אוטוס ὦτος אחד משני הענקים התאומים (יחד עם אחיו אפיאלטס), בניהם של איפימדיאה ופוסידון. האחים איימו להערים הרים ולהסתער על האולימפוס, עד שאפולון קטל אותם בנעוריהם. אוטוס">
+<article class="entry-card" id="entry-otos" data-id="otos" data-letter="א" data-cat="underworld" data-books="11" data-search="אוטוס אוטוס ὦτος ωτοσ  אחד משני הענקים התאומים (יחד עם אחיו אפיאלטס), בניהם של איפימדיאה ופוסידון. האחים איימו להערים הרים ולהסתער על האולימפוס, עד שאפולון קטל אותם בנעוריהם. אוטוס">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">אוֹטוֹס</h3>
@@ -754,7 +777,7 @@
     <a class="entry-search-link" href="search.html?q=אוטוס">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-oedipus" data-id="oedipus" data-letter="א" data-cat="underworld" data-books="11" data-search="אוידיפוס אוידיפוס οἰδίπους מלך תבי הטראגי שהרג בשגגה את אביו ונשא את אמו אפיקסטה (יוקסטה). אף שגילה את האסון, המשיך למלוך על הקדמאים בייסורים קשים תחת קללת האריניות. אוידיפוס אדיפוס">
+<article class="entry-card" id="entry-oedipus" data-id="oedipus" data-letter="א" data-cat="underworld" data-books="11" data-search="אוידיפוס אוידיפוס οἰδίπους οιδιπουσ  מלך תבי הטראגי שהרג בשגגה את אביו ונשא את אמו אפיקסטה (יוקסטה). אף שגילה את האסון, המשיך למלוך על הקדמאים בייסורים קשים תחת קללת האריניות. אוידיפוס אדיפוס">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">אוֹידִיפּוּס</h3>
@@ -775,7 +798,7 @@
     <a class="entry-search-link" href="search.html?q=אוידיפוס">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-eumaeus" data-id="eumaeus" data-letter="א" data-cat="ithaca" data-books="14,15" data-search="אומיוס אומיוס εὔμαιος רועה החזירים הנאמן של אודיסאוס באיתקה (״רועה החזירים האלוהי״ ו״שר הגברים״). הראשון שמארח את אודיסאוס המחופש לקבצן ומגשים מופת טהור של הכנסת אורחים ונאמנות לאדונו בהעדרו; הדמות היחידה באודיסאה שהמשורר פונה אליה בגוף שני. אומיוס אומאיוס">
+<article class="entry-card" id="entry-eumaeus" data-id="eumaeus" data-letter="א" data-cat="ithaca" data-books="14,15" data-search="אומיוס אומיוס εὔμαιος ευμαιοσ  רועה החזירים הנאמן של אודיסאוס באיתקה (״רועה החזירים האלוהי״ ו״שר הגברים״). הראשון שמארח את אודיסאוס המחופש לקבצן ומגשים מופת טהור של הכנסת אורחים ונאמנות לאדונו בהעדרו; הדמות היחידה באודיסאה שהמשורר פונה אליה בגוף שני. אומיוס אומאיוס">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">אֶוּמָיוֹס</h3>
@@ -796,7 +819,7 @@
     <a class="entry-search-link" href="search.html?q=אומיוס">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-eumelus" data-id="eumelus" data-letter="א" data-cat="heroes" data-books="4" data-search="אומלוס אומלוס εὔμηλος מלך פרס שבתסליה ובעלה של איפתימה, אחותה של פנלופה. אומלוס">
+<article class="entry-card" id="entry-eumelus" data-id="eumelus" data-letter="א" data-cat="heroes" data-books="4" data-search="אומלוס אומלוס εὔμηλος ευμηλοσ  מלך פרס שבתסליה ובעלה של איפתימה, אחותה של פנלופה. אומלוס">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">אֵוְמֵלוֹס</h3>
@@ -817,7 +840,7 @@
     <a class="entry-search-link" href="search.html?q=אומלוס">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-onetor" data-id="onetor" data-letter="א" data-cat="heroes" data-books="3" data-search="אונטור אונטור ὀνήτωρ אביו של פרונטיס, ההגאי המהולל של ספינת מנלאוס שמת לפתע מחצי אפולון ליד כף סוניון. אונטור">
+<article class="entry-card" id="entry-onetor" data-id="onetor" data-letter="א" data-cat="heroes" data-books="3" data-search="אונטור אונטור ὀνήτωρ ονητωρ  אביו של פרונטיס, ההגאי המהולל של ספינת מנלאוס שמת לפתע מחצי אפולון ליד כף סוניון. אונטור">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">אוֹנֵטוֹר</h3>
@@ -838,7 +861,7 @@
     <a class="entry-search-link" href="search.html?q=אונטור">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-ops" data-id="ops" data-letter="א" data-cat="ithaca" data-books="1,2" data-search="אופס אופס ὦψ בן פיסנור ואביה של האומנת הנאמנה אוריקליאה. אופס">
+<article class="entry-card" id="entry-ops" data-id="ops" data-letter="א" data-cat="ithaca" data-books="1,2" data-search="אופס אופס ὦψ ωψ  בן פיסנור ואביה של האומנת הנאמנה אוריקליאה. אופס">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">אוֹפְּס</h3>
@@ -859,7 +882,7 @@
     <a class="entry-search-link" href="search.html?q=אופס">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-ocyaeus" data-id="ocyaeus" data-letter="א" data-cat="hosts" data-books="8" data-search="אוקיאלוס אוקיאלוס ὠκύαλος אציל פאיאקי צעיר שהשתתף בתחרויות האתלטיקה בחצר אלקינואוס לכבוד אודיסאוס. אוקיאלוס">
+<article class="entry-card" id="entry-ocyaeus" data-id="ocyaeus" data-letter="א" data-cat="hosts" data-books="8" data-search="אוקיאלוס אוקיאלוס ὠκύαλος ωκυαλοσ  אציל פאיאקי צעיר שהשתתף בתחרויות האתלטיקה בחצר אלקינואוס לכבוד אודיסאוס. אוקיאלוס">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">אוֹקִיאָלוֹס</h3>
@@ -880,7 +903,7 @@
     <a class="entry-search-link" href="search.html?q=אוקיאלוס">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-eurus" data-id="eurus" data-letter="א" data-cat="gods" data-books="5" data-search="אורוס אורוס εὖρος רוח המזרח, אחת מארבע הרוחות הקדומות שפוסידון משלח בסערה הגדולה על רפסודתו של אודיסאוס. אורוס">
+<article class="entry-card" id="entry-eurus" data-id="eurus" data-letter="א" data-cat="gods" data-books="5" data-search="אורוס אורוס εὖρος ευροσ  רוח המזרח, אחת מארבע הרוחות הקדומות שפוסידון משלח בסערה הגדולה על רפסודתו של אודיסאוס. אורוס">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">אֶוּרוֹס</h3>
@@ -901,7 +924,7 @@
     <a class="entry-search-link" href="search.html?q=אורוס">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-ortilochus" data-id="ortilochus" data-letter="א" data-cat="hosts" data-books="3,15" data-search="אורטילוכוס אורטילוכוס ὀρτίλοχος בנו של אל הנהר אלפאוס ואביו של דיוקלס, שליט פראי שבה לן טלמאכוס בדרכו מפילוס לספרטה. אורטילוכוס">
+<article class="entry-card" id="entry-ortilochus" data-id="ortilochus" data-letter="א" data-cat="hosts" data-books="3,15" data-search="אורטילוכוס אורטילוכוס ὀρτίλοχος ορτιλοχοσ  בנו של אל הנהר אלפאוס ואביו של דיוקלס, שליט פראי שבה לן טלמאכוס בדרכו מפילוס לספרטה. אורטילוכוס">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">אוֹרְטִילוֹכוֹס</h3>
@@ -922,7 +945,7 @@
     <a class="entry-search-link" href="search.html?q=אורטילוכוס">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-euryalus" data-id="euryalus" data-letter="א" data-cat="hosts" data-books="8" data-search="אוריאלוס אוריאלוס εὐρύαλος אלוף ההיאבקות בקרב הפאיאקים. תחילה העליב את אודיסאוס וכינה אותו ״סוחר רוכל״, אך לאחר ניצחונו של אודיסאוס בזריקת הדיסקוס התפייס עמו והעניק לו חרב נחושת מפוארת. אוריאלוס אבריאלוס">
+<article class="entry-card" id="entry-euryalus" data-id="euryalus" data-letter="א" data-cat="hosts" data-books="8" data-search="אוריאלוס אוריאלוס εὐρύαλος ευρυαλοσ  אלוף ההיאבקות בקרב הפאיאקים. תחילה העליב את אודיסאוס וכינה אותו ״סוחר רוכל״, אך לאחר ניצחונו של אודיסאוס בזריקת הדיסקוס התפייס עמו והעניק לו חרב נחושת מפוארת. אוריאלוס אבריאלוס">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">אֶוּרִיאָלוֹס</h3>
@@ -943,7 +966,7 @@
     <a class="entry-search-link" href="search.html?q=אוריאלוס">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-orion" data-id="orion" data-letter="א" data-cat="underworld" data-books="5,11" data-search="אוריון אוריון ὠρίων צייד ענק ויפה־תואר שאהבה אותו אאוס אלת השחר, עד שארטמיס קטלה אותו באורטיגיה. אודיסאוס מנווט לפי קבוצת הכוכבים שלו בים ורואה את צלו צד חיות בשאול. אוריון">
+<article class="entry-card" id="entry-orion" data-id="orion" data-letter="א" data-cat="underworld" data-books="5,11" data-search="אוריון אוריון ὠρίων ωριων  צייד ענק ויפה־תואר שאהבה אותו אאוס אלת השחר, עד שארטמיס קטלה אותו באורטיגיה. אודיסאוס מנווט לפי קבוצת הכוכבים שלו בים ורואה את צלו צד חיות בשאול. אוריון">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">אוֹרִיוֹן</h3>
@@ -964,7 +987,7 @@
     <a class="entry-search-link" href="search.html?q=אוריון">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-eurytus" data-id="eurytus" data-letter="א" data-cat="underworld" data-books="8" data-search="אוריטוס אוריטוס εὔρυτος מלך אויכליה וקשת מהולל שהעז להזמין את אפולון עצמו לתחרות קשתות ונענש במיתה בידי האל. אוריטוס">
+<article class="entry-card" id="entry-eurytus" data-id="eurytus" data-letter="א" data-cat="underworld" data-books="8" data-search="אוריטוס אוריטוס εὔρυτος ευρυτοσ  מלך אויכליה וקשת מהולל שהעז להזמין את אפולון עצמו לתחרות קשתות ונענש במיתה בידי האל. אוריטוס">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">אֶוּרִיטוֹס</h3>
@@ -985,7 +1008,7 @@
     <a class="entry-search-link" href="search.html?q=אוריטוס">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-eurylochus" data-id="eurylochus" data-letter="א" data-cat="heroes" data-books="10,11,12" data-search="אורילוכוס אורילוכוס εὐρύλοχος סגנו של אודיסאוס וקרוב משפחתו במסע השיבה. התריע על כישוף קירקה, אך בהמשך הנהיג את המרד באי תרינאקיה ושכנע את הרעים לשחוט את פרות הליוס המקודשות — מה שהביא למות הצוות. אורילוכוס">
+<article class="entry-card" id="entry-eurylochus" data-id="eurylochus" data-letter="א" data-cat="heroes" data-books="10,11,12" data-search="אורילוכוס אורילוכוס εὐρύλοχος ευρυλοχοσ  סגנו של אודיסאוס וקרוב משפחתו במסע השיבה. התריע על כישוף קירקה, אך בהמשך הנהיג את המרד באי תרינאקיה ושכנע את הרעים לשחוט את פרות הליוס המקודשות — מה שהביא למות הצוות. אורילוכוס">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">אֶוּרִילוֹכוֹס</h3>
@@ -1006,7 +1029,7 @@
     <a class="entry-search-link" href="search.html?q=אורילוכוס">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-eurymachus" data-id="eurymachus" data-letter="א" data-cat="ithaca" data-books="1,2,4,15" data-search="אורימאכוס אורימאכוס εὐρύμαχος בן פוליבוס ואחד משני המנהיגים הבולטים של המחזרים באיתקה (לצד אנטינואוס). מתאפיין בחלקלקות לשון, בעורמה ובצביעות מול טלמאכוס ופנלופה. אורימאכוס אורימכוס אברימכוס">
+<article class="entry-card" id="entry-eurymachus" data-id="eurymachus" data-letter="א" data-cat="ithaca" data-books="1,2,4,15" data-search="אורימאכוס אורימאכוס εὐρύμαχος ευρυμαχοσ  בן פוליבוס ואחד משני המנהיגים הבולטים של המחזרים באיתקה (לצד אנטינואוס). מתאפיין בחלקלקות לשון, בעורמה ובצביעות מול טלמאכוס ופנלופה. אורימאכוס אורימכוס אברימכוס">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">אֶוּרִימָאכוֹס</h3>
@@ -1027,7 +1050,7 @@
     <a class="entry-search-link" href="search.html?q=אורימאכוס">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-eurymedusa" data-id="eurymedusa" data-letter="א" data-cat="hosts" data-books="7" data-search="אורימדוזה אורימדוזה εὐρυμέδουσα האומנת הזקנה של נאוסיקאה בארמון הפאיאקים, שנלקחה בשבי מאפירה והוענקה כמתנת כבוד למלך אלקינואוס. אורימדוזה">
+<article class="entry-card" id="entry-eurymedusa" data-id="eurymedusa" data-letter="א" data-cat="hosts" data-books="7" data-search="אורימדוזה אורימדוזה εὐρυμέδουσα ευρυμεδουσα  האומנת הזקנה של נאוסיקאה בארמון הפאיאקים, שנלקחה בשבי מאפירה והוענקה כמתנת כבוד למלך אלקינואוס. אורימדוזה">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">אֶוּרִימֶדוּזָה</h3>
@@ -1048,7 +1071,7 @@
     <a class="entry-search-link" href="search.html?q=אורימדוזה">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-eurymedon" data-id="eurymedon" data-letter="א" data-cat="mythic" data-books="7" data-search="אורימדון אורימדון εὐρυμέδων מלך הגיגנטים הפראיים, אביה של פריבויה וסב־סבה של המלכה ארטה לבית הפאיאקים. הוביל את עמו הפרוע לאבדון. אורימדון">
+<article class="entry-card" id="entry-eurymedon" data-id="eurymedon" data-letter="א" data-cat="mythic" data-books="7" data-search="אורימדון אורימדון εὐρυμέδων ευρυμεδων  מלך הגיגנטים הפראיים, אביה של פריבויה וסב־סבה של המלכה ארטה לבית הפאיאקים. הוביל את עמו הפרוע לאבדון. אורימדון">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">אֶוּרִימֵדוֹן</h3>
@@ -1069,7 +1092,7 @@
     <a class="entry-search-link" href="search.html?q=אורימדון">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-eurymus" data-id="eurymus" data-letter="א" data-cat="mythic" data-books="9" data-search="אורימוס אורימוס εὔρυμος אביו של הנביא טלמוס, שניבא לקיקלופ פוליפמוס שעתיד אודיסאוס לעוור את עינו. אורימוס">
+<article class="entry-card" id="entry-eurymus" data-id="eurymus" data-letter="א" data-cat="mythic" data-books="9" data-search="אורימוס אורימוס εὔρυμος ευρυμοσ  אביו של הנביא טלמוס, שניבא לקיקלופ פוליפמוס שעתיד אודיסאוס לעוור את עינו. אורימוס">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">אֶוּרִימוֹס</h3>
@@ -1090,7 +1113,7 @@
     <a class="entry-search-link" href="search.html?q=אורימוס">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-eurynomus" data-id="eurynomus" data-letter="א" data-cat="ithaca" data-books="2" data-search="אורינומוס אורינומוס εὐρύνομος בנו של איגיפטיוס הזקן מאיתקה, שהצטרף אל שורות המחזרים החצופים בארמון אודיסאוס. אורינומוס">
+<article class="entry-card" id="entry-eurynomus" data-id="eurynomus" data-letter="א" data-cat="ithaca" data-books="2" data-search="אורינומוס אורינומוס εὐρύνομος ευρυνομοσ  בנו של איגיפטיוס הזקן מאיתקה, שהצטרף אל שורות המחזרים החצופים בארמון אודיסאוס. אורינומוס">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">אֶוּרִינוֹמוֹס</h3>
@@ -1111,7 +1134,7 @@
     <a class="entry-search-link" href="search.html?q=אורינומוס">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-eurypylus" data-id="eurypylus" data-letter="א" data-cat="heroes" data-books="11" data-search="אוריפילוס אוריפילוס εὐρύπυλος בן טלפוס ויפה־תואר מבני בריתה של טרויה, שנפל בקרב בידי נאופטולמוס בן אכילס. אוריפילוס">
+<article class="entry-card" id="entry-eurypylus" data-id="eurypylus" data-letter="א" data-cat="heroes" data-books="11" data-search="אוריפילוס אוריפילוס εὐρύπυλος ευρυπυλοσ  בן טלפוס ויפה־תואר מבני בריתה של טרויה, שנפל בקרב בידי נאופטולמוס בן אכילס. אוריפילוס">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">אֶוּרִיפִּילוֹס</h3>
@@ -1132,7 +1155,7 @@
     <a class="entry-search-link" href="search.html?q=אוריפילוס">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-eurycleia" data-id="eurycleia" data-letter="א" data-cat="ithaca" data-books="1,2,4" data-search="אוריקליאה אוריקליאה εὐρύκλεια בת אופס, האומנת הנאמנה ומנהלת משק הבית של ארמון אודיסאוס. גידלה את אודיסאוס ואת טלמאכוס, ושמרה בסוד על הפלגתו של טלמאכוס לפילוס. אוריקליאה אוריקלאה אוריקליה אבריקליאה">
+<article class="entry-card" id="entry-eurycleia" data-id="eurycleia" data-letter="א" data-cat="ithaca" data-books="1,2,4" data-search="אוריקליאה אוריקליאה εὐρύκλεια ευρυκλεια  בת אופס, האומנת הנאמנה ומנהלת משק הבית של ארמון אודיסאוס. גידלה את אודיסאוס ואת טלמאכוס, ושמרה בסוד על הפלגתו של טלמאכוס לפילוס. אוריקליאה אוריקלאה אוריקליה אבריקליאה">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">אֶוּרִיקְלֵיאָה</h3>
@@ -1153,7 +1176,7 @@
     <a class="entry-search-link" href="search.html?q=אוריקליאה">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-ormenus" data-id="ormenus" data-letter="א" data-cat="hosts" data-books="15" data-search="אורמנוס אורמנוס ὄρμενος אביו של המלך קטסיוס וסבו של אומיוס באי סיריה. אורמנוס">
+<article class="entry-card" id="entry-ormenus" data-id="ormenus" data-letter="א" data-cat="hosts" data-books="15" data-search="אורמנוס אורמנוס ὄρμενος ορμενοσ  אביו של המלך קטסיוס וסבו של אומיוס באי סיריה. אורמנוס">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">אוֹרְמֶנוֹס</h3>
@@ -1174,7 +1197,7 @@
     <a class="entry-search-link" href="search.html?q=אורמנוס">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-orestes" data-id="orestes" data-letter="א" data-cat="heroes" data-books="1,3,4,11" data-search="אורסטס אורסטס ὀρέστης בנו של אגממנון שנקם את רצח אביו והרג את איגיסתוס (ואת אמו קליטמנסטרה). זאוס, אתנה ונסטור מציבים אותו כמופת של אומץ וגמול צודק בפני טלמאכוס הצעיר. אורסטס אוריסטס">
+<article class="entry-card" id="entry-orestes" data-id="orestes" data-letter="א" data-cat="heroes" data-books="1,3,4,11" data-search="אורסטס אורסטס ὀρέστης ορεστησ  בנו של אגממנון שנקם את רצח אביו והרג את איגיסתוס (ואת אמו קליטמנסטרה). זאוס, אתנה ונסטור מציבים אותו כמופת של אומץ וגמול צודק בפני טלמאכוס הצעיר. אורסטס אוריסטס">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">אוֹרֶסְטֵס</h3>
@@ -1195,7 +1218,7 @@
     <a class="entry-search-link" href="search.html?q=אורסטס">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-orsilochus" data-id="orsilochus" data-letter="א" data-cat="heroes" data-books="13" data-search="אורסילוכוס אורסילוכוס ὀρσίλοχος בנו מהיר־הרגליים של אידומנאוס מלך כרתים. ב״שקר הכרתי״ הראשון שלו בשיר 13 ממציא אודיסאוס כי ארב לו והרגו בשל סכסוך על שלל טרויה. אורסילוכוס">
+<article class="entry-card" id="entry-orsilochus" data-id="orsilochus" data-letter="א" data-cat="heroes" data-books="13" data-search="אורסילוכוס אורסילוכוס ὀρσίλοχος ορσιλοχοσ  בנו מהיר־הרגליים של אידומנאוס מלך כרתים. ב״שקר הכרתי״ הראשון שלו בשיר 13 ממציא אודיסאוס כי ארב לו והרגו בשל סכסוך על שלל טרויה. אורסילוכוס">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">אוֹרְסִילוֹכוֹס</h3>
@@ -1216,7 +1239,7 @@
     <a class="entry-search-link" href="search.html?q=אורסילוכוס">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-eteoneus" data-id="eteoneus" data-letter="א" data-cat="hosts" data-books="4,15" data-search="אטאונאוס אטאונאוס ἐτεωνεύς בן בואתואוס וראש המשרתים בארמון מנלאוס בספרטה, המקבל את פני טלמאכוס ופיסיסטרטוס. אטאונאוס">
+<article class="entry-card" id="entry-eteoneus" data-id="eteoneus" data-letter="א" data-cat="hosts" data-books="4,15" data-search="אטאונאוס אטאונאוס ἐτεωνεύς ετεωνευσ  בן בואתואוס וראש המשרתים בארמון מנלאוס בספרטה, המקבל את פני טלמאכוס ופיסיסטרטוס. אטאונאוס">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">אֶטֶאוֹנֵאוּס</h3>
@@ -1237,7 +1260,7 @@
     <a class="entry-search-link" href="search.html?q=אטאונאוס">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-atlas" data-id="atlas" data-letter="א" data-cat="gods" data-books="1,7" data-search="אטלס אטלס ἄτλας טיטאן קדום היודע את כל מעמקי הים ומחזיק את העמודים הגבוהים המפרידים בין השמיים לארץ. אביה של הנימפה קליפסו. אטלס">
+<article class="entry-card" id="entry-atlas" data-id="atlas" data-letter="א" data-cat="gods" data-books="1,7" data-search="אטלס אטלס ἄτλας ατλασ  טיטאן קדום היודע את כל מעמקי הים ומחזיק את העמודים הגבוהים המפרידים בין השמיים לארץ. אביה של הנימפה קליפסו. אטלס">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">אַטְלָס</h3>
@@ -1258,7 +1281,7 @@
     <a class="entry-search-link" href="search.html?q=אטלס">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-atreus" data-id="atreus" data-letter="א" data-cat="heroes" data-books="1,3,4,5,9,11,13,14,15" data-search="אטראוס אטראוס ἀτρεύς אביהם של אגממנון ומנלאוס (״בני־אטראוס״), שעל שמו נקראת שושלת המלוכה של מיקנה וספרטה, ואחיו היריב של תיאסטס. אטראוס אטריאוס">
+<article class="entry-card" id="entry-atreus" data-id="atreus" data-letter="א" data-cat="heroes" data-books="1,3,4,5,9,11,13,14,15" data-search="אטראוס אטראוס ἀτρεύς ατρευσ  אביהם של אגממנון ומנלאוס (״בני־אטראוס״), שעל שמו נקראת שושלת המלוכה של מיקנה וספרטה, ואחיו היריב של תיאסטס. אטראוס אטריאוס">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">אַטְרֵאוּס</h3>
@@ -1279,7 +1302,7 @@
     <a class="entry-search-link" href="search.html?q=אטראוס">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-ajax_greater" data-id="ajax_greater" data-letter="א" data-cat="heroes" data-books="3,11" data-search="איאס (בן־טלאמון) איאס בן טלאמון αἴας τελαμώνιος החזק בגיבורי האכאים במלחמת טרויה לאחר אכילס. לאחר שכלי נשקו של אכילס הוענקו לאודיסאוס נטרפה דעתו ושם קץ לחייו; בשאול הוא פונה עורף לאודיסאוס בשתיקה זועמת. איאס">
+<article class="entry-card" id="entry-ajax_greater" data-id="ajax_greater" data-letter="א" data-cat="heroes" data-books="3,11" data-search="איאס (בן־טלאמון) איאס בן טלאמון αἴας τελαμώνιος αιασ τελαμωνιοσ  החזק בגיבורי האכאים במלחמת טרויה לאחר אכילס. לאחר שכלי נשקו של אכילס הוענקו לאודיסאוס נטרפה דעתו ושם קץ לחייו; בשאול הוא פונה עורף לאודיסאוס בשתיקה זועמת. איאס">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">אַיָּאס (בֶּן־טֵלָאמוֹן)</h3>
@@ -1300,7 +1323,7 @@
     <a class="entry-search-link" href="search.html?q=איאס">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-ajax_lesser" data-id="ajax_lesser" data-letter="א" data-cat="heroes" data-books="4" data-search="איאס הקטן (בן־אואילאוס) איאס הקטן αἴας ὀϊλιάδης לוחם אכאי מהיר שעורר את זעם אתנה בכיבוש טרויה. פוסידון העלה אותו על סלעי גיראי, אך משהתרברב שיינצל גם על אפם של האלים — ביקע פוסידון את הסלע בקלשונו והטביעו. ">
+<article class="entry-card" id="entry-ajax_lesser" data-id="ajax_lesser" data-letter="א" data-cat="heroes" data-books="4" data-search="איאס הקטן (בן־אואילאוס) איאס הקטן αἴας ὀϊλιάδης αιασ οιλιαδησ  לוחם אכאי מהיר שעורר את זעם אתנה בכיבוש טרויה. פוסידון העלה אותו על סלעי גיראי, אך משהתרברב שיינצל גם על אפם של האלים — ביקע פוסידון את הסלע בקלשונו והטביעו. ">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">אַיָּאס הַקָּטָן (בֶּן־אוֹאִילֵאוֹס)</h3>
@@ -1321,7 +1344,7 @@
     <a class="entry-search-link" href="search.html?q=איאס">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-iasion" data-id="iasion" data-letter="א" data-cat="underworld" data-books="5" data-search="איאסיון איאסיון ἰασίων בן־תמותה שאהבה אותו האלה דמטר ונפגשה עמו בשדה החרוש שלוש פעמים; זאוס קינא והיכה אותו בברק. קליפסו מזכירה אותו כדוגמה לקנאת האלים. איאסיון">
+<article class="entry-card" id="entry-iasion" data-id="iasion" data-letter="א" data-cat="underworld" data-books="5" data-search="איאסיון איאסיון ἰασίων ιασιων  בן־תמותה שאהבה אותו האלה דמטר ונפגשה עמו בשדה החרוש שלוש פעמים; זאוס קינא והיכה אותו בברק. קליפסו מזכירה אותו כדוגמה לקנאת האלים. איאסיון">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">אִיאַסְיוֹן</h3>
@@ -1342,7 +1365,7 @@
     <a class="entry-search-link" href="search.html?q=איאסיון">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-aegisthus" data-id="aegisthus" data-letter="א" data-cat="heroes" data-books="1,3,4,11" data-search="איגיסתוס איגיסתוס αἴγισθος בן תיאסטס שפיתה את קליטמנסטרה בהיעדר אגממנון ורצח את המלך בשובו מטרויה, אף שהאלים שלחו את הרמס להזהירו. נהרג לבסוף בנקמת אורסטס. איגיסתוס אגיסתוס איגיסטוס">
+<article class="entry-card" id="entry-aegisthus" data-id="aegisthus" data-letter="א" data-cat="heroes" data-books="1,3,4,11" data-search="איגיסתוס איגיסתוס αἴγισθος αιγισθοσ  בן תיאסטס שפיתה את קליטמנסטרה בהיעדר אגממנון ורצח את המלך בשובו מטרויה, אף שהאלים שלחו את הרמס להזהירו. נהרג לבסוף בנקמת אורסטס. איגיסתוס אגיסתוס איגיסטוס">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">אֵיגִיסְתוֹס</h3>
@@ -1363,7 +1386,7 @@
     <a class="entry-search-link" href="search.html?q=איגיסתוס">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-aegyptius" data-id="aegyptius" data-letter="א" data-cat="ithaca" data-books="2" data-search="איגיפטיוס איגיפטיוס αἰγύπτιος זקן מכובד מאיתקה הפותח את אספת העם בשיר השני. אחד מבניו (אנטיפוס) נטרף בידי הקיקלופ, ובן אחר שלו (אורינומוס) נמנה עם המחזרים. איגיפטיוס">
+<article class="entry-card" id="entry-aegyptius" data-id="aegyptius" data-letter="א" data-cat="ithaca" data-books="2" data-search="איגיפטיוס איגיפטיוס αἰγύπτιος αιγυπτιοσ  זקן מכובד מאיתקה הפותח את אספת העם בשיר השני. אחד מבניו (אנטיפוס) נטרף בידי הקיקלופ, ובן אחר שלו (אורינומוס) נמנה עם המחזרים. איגיפטיוס">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">אַיְגִיפְּטִיוֹס</h3>
@@ -1384,7 +1407,7 @@
     <a class="entry-search-link" href="search.html?q=איגיפטיוס">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-idomeneus" data-id="idomeneus" data-letter="א" data-cat="heroes" data-books="3,13,14" data-search="אידומנאוס אידומנאוס ἰδομενεύς מלך כרתים ומנהיג הכרתים במלחמת טרויה, ששב הביתה בשלום עם כל אנשיו בלי לאבד נפש אחת בים. אידומנאוס">
+<article class="entry-card" id="entry-idomeneus" data-id="idomeneus" data-letter="א" data-cat="heroes" data-books="3,13,14" data-search="אידומנאוס אידומנאוס ἰδομενεύς ιδομενευσ  מלך כרתים ומנהיג הכרתים במלחמת טרויה, ששב הביתה בשלום עם כל אנשיו בלי לאבד נפש אחת בים. אידומנאוס">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">אִידוֹמֶנֵאוּס</h3>
@@ -1405,7 +1428,7 @@
     <a class="entry-search-link" href="search.html?q=אידומנאוס">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-eidothea" data-id="eidothea" data-letter="א" data-cat="mythic" data-books="4" data-search="אידותאה אידותאה εἰδοθέα נימפת ים ובתו של פרוטאוס זקן הים. ריחמה על מנלאוס התקוע באי פארוס וגילתה לו את הסוד כיצד לארוב לאביה ולאלצו לחשוף את דרך השיבה. אידותאה">
+<article class="entry-card" id="entry-eidothea" data-id="eidothea" data-letter="א" data-cat="mythic" data-books="4" data-search="אידותאה אידותאה εἰδοθέα ειδοθεα  נימפת ים ובתו של פרוטאוס זקן הים. ריחמה על מנלאוס התקוע באי פארוס וגילתה לו את הסוד כיצד לארוב לאביה ולאלצו לחשוף את דרך השיבה. אידותאה">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">אֵידוֹתֵאָה</h3>
@@ -1426,7 +1449,7 @@
     <a class="entry-search-link" href="search.html?q=אידותאה">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-aeolus" data-id="aeolus" data-letter="א" data-cat="mythic" data-books="10,11" data-search="איולוס איולוס αἴολος בן היפוטס, שליט האי הצף איוליה ואדון הרוחות במינוי זאוס. אירח את אודיסאוס ונתן לו נאד עור ובו כל הרוחות הסוערות, אך משפתחו המלחים את הנאד ושבו אליו — גירש אותם כאנשים מאוסים על האלים. איולוס איוולוס">
+<article class="entry-card" id="entry-aeolus" data-id="aeolus" data-letter="א" data-cat="mythic" data-books="10,11" data-search="איולוס איולוס αἴολος αιολοσ  בן היפוטס, שליט האי הצף איוליה ואדון הרוחות במינוי זאוס. אירח את אודיסאוס ונתן לו נאד עור ובו כל הרוחות הסוערות, אך משפתחו המלחים את הנאד ושבו אליו — גירש אותם כאנשים מאוסים על האלים. איולוס איוולוס">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">אָיוֹלוֹס</h3>
@@ -1447,7 +1470,7 @@
     <a class="entry-search-link" href="search.html?q=איולוס">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-aeetes" data-id="aeetes" data-letter="א" data-cat="mythic" data-books="10,12" data-search="איטס איטס αἰήτης בנם של הליוס אל השמש ופרסה, אחיה של המכשפה קירקה ומלך קולכיס במיתוס הארגונאוטים. איטס">
+<article class="entry-card" id="entry-aeetes" data-id="aeetes" data-letter="א" data-cat="mythic" data-books="10,12" data-search="איטס איטס αἰήτης αιητησ  בנם של הליוס אל השמש ופרסה, אחיה של המכשפה קירקה ומלך קולכיס במיתוס הארגונאוטים. איטס">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">אַיֵטֵס</h3>
@@ -1468,7 +1491,7 @@
     <a class="entry-search-link" href="search.html?q=איטס">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-ilus" data-id="ilus" data-letter="א" data-cat="hosts" data-books="1" data-search="אילוס אילוס ἶλος בן מרמרוס מהעיר אפירה. אודיסאוס הפליג אליו פעם לבקש רעל לחציו, אך אילוס סירב מיראת האלים. אילוס">
+<article class="entry-card" id="entry-ilus" data-id="ilus" data-letter="א" data-cat="hosts" data-books="1" data-search="אילוס אילוס ἶλος ιλοσ  בן מרמרוס מהעיר אפירה. אודיסאוס הפליג אליו פעם לבקש רעל לחציו, אך אילוס סירב מיראת האלים. אילוס">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">אִילוֹס</h3>
@@ -1489,7 +1512,7 @@
     <a class="entry-search-link" href="search.html?q=אילוס">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-ino" data-id="ino" data-letter="א" data-cat="mythic" data-books="5" data-search="אינו־לוקותאה אינו לוקותאה ἰνὼ λευκοθέα בת קדמוס שהייתה בעבר בת־תמותה והפכה לאלת ים. ריחמה על אודיסאוס בלב הסערה של פוסידון והעניקה לו את צעיפה הקסום שהצילו מטביעה עד שהגיע לחוף סכריה. לוקותאה לאוקותאה אינו">
+<article class="entry-card" id="entry-ino" data-id="ino" data-letter="א" data-cat="mythic" data-books="5" data-search="אינו־לוקותאה אינו לוקותאה ἰνὼ λευκοθέα ινω λευκοθεα  בת קדמוס שהייתה בעבר בת־תמותה והפכה לאלת ים. ריחמה על אודיסאוס בלב הסערה של פוסידון והעניקה לו את צעיפה הקסום שהצילו מטביעה עד שהגיע לחוף סכריה. לוקותאה לאוקותאה אינו">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">אִינוֹ־לֵוּקוֹתֵאָה</h3>
@@ -1510,7 +1533,7 @@
     <a class="entry-search-link" href="search.html?q=לוקותאה">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-iphimedeia" data-id="iphimedeia" data-letter="א" data-cat="underworld" data-books="11" data-search="איפימדיאה איפימדיאה ἰφιμέδεια אשת אלואאוס שילדה מפוסידון את הענקים התאומים אוטוס ואפיאלטס. אודיסאוס רואה את רוחה בתהלוכת האימהות בשאול. איפימדיאה">
+<article class="entry-card" id="entry-iphimedeia" data-id="iphimedeia" data-letter="א" data-cat="underworld" data-books="11" data-search="איפימדיאה איפימדיאה ἰφιμέδεια ιφιμεδεια  אשת אלואאוס שילדה מפוסידון את הענקים התאומים אוטוס ואפיאלטס. אודיסאוס רואה את רוחה בתהלוכת האימהות בשאול. איפימדיאה">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">אִיפִימֵדֵיאָה</h3>
@@ -1531,7 +1554,7 @@
     <a class="entry-search-link" href="search.html?q=איפימדיאה">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-iphiclus" data-id="iphiclus" data-letter="א" data-cat="underworld" data-books="11" data-search="איפיקלוס איפיקלוס ἴφικλος מלך פילקה האדיר, שבעדרי בקרו התאווה נלאוס כתנאי לנישואי בתו פרו; הוא כלא את הנביא מלמפוס שנה תמימה עד ששחררו לאחר ששמע את נבואותיו. איפיקלוס">
+<article class="entry-card" id="entry-iphiclus" data-id="iphiclus" data-letter="א" data-cat="underworld" data-books="11" data-search="איפיקלוס איפיקלוס ἴφικλος ιφικλοσ  מלך פילקה האדיר, שבעדרי בקרו התאווה נלאוס כתנאי לנישואי בתו פרו; הוא כלא את הנביא מלמפוס שנה תמימה עד ששחררו לאחר ששמע את נבואותיו. איפיקלוס">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">אִיפִיקְלוֹס</h3>
@@ -1552,7 +1575,7 @@
     <a class="entry-search-link" href="search.html?q=איפיקלוס">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-iphthime" data-id="iphthime" data-letter="א" data-cat="ithaca" data-books="4" data-search="איפתימה איפתימה ἰφθίμη בת איקריוס ואחותה של פנלופה, אשת אומלוס. אתנה מעצבת דמות רפאים בדמותה ושולחת אותה בחלום אל פנלופה האבלה כדי להרגיעה בעניין טלמאכוס. איפתימה">
+<article class="entry-card" id="entry-iphthime" data-id="iphthime" data-letter="א" data-cat="ithaca" data-books="4" data-search="איפתימה איפתימה ἰφθίμη ιφθιμη  בת איקריוס ואחותה של פנלופה, אשת אומלוס. אתנה מעצבת דמות רפאים בדמותה ושולחת אותה בחלום אל פנלופה האבלה כדי להרגיעה בעניין טלמאכוס. איפתימה">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">אִיפְתִימָה</h3>
@@ -1573,7 +1596,7 @@
     <a class="entry-search-link" href="search.html?q=איפתימה">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-icarius" data-id="icarius" data-letter="א" data-cat="ithaca" data-books="1,2,4,11" data-search="איקריוס איקריוס ἰκάριος אביהן של פנלופה ואיפתימה, שאליו דורשים המחזרים שתשוב פנלופה כדי שיחתן אותה בשנית. איקריוס">
+<article class="entry-card" id="entry-icarius" data-id="icarius" data-letter="א" data-cat="ithaca" data-books="1,2,4,11" data-search="איקריוס איקריוס ἰκάριος ικαριοσ  אביהן של פנלופה ואיפתימה, שאליו דורשים המחזרים שתשוב פנלופה כדי שיחתן אותה בשנית. איקריוס">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">אִיקָרִיוֹס</h3>
@@ -1594,7 +1617,7 @@
     <a class="entry-search-link" href="search.html?q=איקריוס">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-achilles" data-id="achilles" data-letter="א" data-cat="heroes" data-books="3,4,8,11" data-search="אכילס אכילס ἀχιλλεύς גדול לוחמי האכאים ב״איליאדה״, בנם של פלאוס ותטיס ואביו של נאופטולמוס. במפגש בשאול הוא מביע מרירות על קדרות המוות ואומר שיעדיף להיות עבד על פני האדמה מאשר למלוך על כל המתים. אכילס אכיליאוס">
+<article class="entry-card" id="entry-achilles" data-id="achilles" data-letter="א" data-cat="heroes" data-books="3,4,8,11" data-search="אכילס אכילס ἀχιλλεύς αχιλλευσ  גדול לוחמי האכאים ב״איליאדה״, בנם של פלאוס ותטיס ואביו של נאופטולמוס. במפגש בשאול הוא מביע מרירות על קדרות המוות ואומר שיעדיף להיות עבד על פני האדמה מאשר למלוך על כל המתים. אכילס אכיליאוס">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">אֲכִילֵס</h3>
@@ -1615,7 +1638,7 @@
     <a class="entry-search-link" href="search.html?q=אכילס">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-echeneus" data-id="echeneus" data-letter="א" data-cat="hosts" data-books="7,11" data-search="אכנאוס אכנאוס ἐχένηος הזקן והמכובד שביועצי הפאיאקים. מעיר למלך אלקינואוס להקים את אודיסאוס המתחנן מן האפר שבאח ולכבד אותו כראוי לאורח. אכנאוס">
+<article class="entry-card" id="entry-echeneus" data-id="echeneus" data-letter="א" data-cat="hosts" data-books="7,11" data-search="אכנאוס אכנאוס ἐχένηος εχενηοσ  הזקן והמכובד שביועצי הפאיאקים. מעיר למלך אלקינואוס להקים את אודיסאוס המתחנן מן האפר שבאח ולכבד אותו כראוי לאורח. אכנאוס">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">אֶכֶנֵאוֹס</h3>
@@ -1636,7 +1659,7 @@
     <a class="entry-search-link" href="search.html?q=אכנאוס">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-echephron" data-id="echephron" data-letter="א" data-cat="hosts" data-books="3" data-search="אכפרון אכפרון ἐχέφρων אחד מבניו של נסטור מלך פילוס, המשתתף בטקס הזבח לאתנה בבית אביו. אכפרון">
+<article class="entry-card" id="entry-echephron" data-id="echephron" data-letter="א" data-cat="hosts" data-books="3" data-search="אכפרון אכפרון ἐχέφρων εχεφρων  אחד מבניו של נסטור מלך פילוס, המשתתף בטקס הזבח לאתנה בבית אביו. אכפרון">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">אֶכֶפְרוֹן</h3>
@@ -1657,7 +1680,7 @@
     <a class="entry-search-link" href="search.html?q=אכפרון">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-aloeus" data-id="aloeus" data-letter="א" data-cat="underworld" data-books="11" data-search="אלואאוס אלואאוס ἀλωεύς בעלה של איפימדיאה, שגידל את שני הענקים אוטוס ואפיאלטס. אלואאוס">
+<article class="entry-card" id="entry-aloeus" data-id="aloeus" data-letter="א" data-cat="underworld" data-books="11" data-search="אלואאוס אלואאוס ἀλωεύς αλωευσ  בעלה של איפימדיאה, שגידל את שני הענקים אוטוס ואפיאלטס. אלואאוס">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">אַלוֹאֵאוּס</h3>
@@ -1678,7 +1701,7 @@
     <a class="entry-search-link" href="search.html?q=אלואאוס">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-elatreus" data-id="elatreus" data-letter="א" data-cat="hosts" data-books="8" data-search="אלטראוס אלטראוס ἐλατρεύς צעיר פאיאקי המצטיין בזריקת הדיסקוס במשחקי האתלטיקה בחצר אלקינואוס. אלטראוס">
+<article class="entry-card" id="entry-elatreus" data-id="elatreus" data-letter="א" data-cat="hosts" data-books="8" data-search="אלטראוס אלטראוס ἐλατρεύς ελατρευσ  צעיר פאיאקי המצטיין בזריקת הדיסקוס במשחקי האתלטיקה בחצר אלקינואוס. אלטראוס">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">אֶלַטְרֵאוּס</h3>
@@ -1699,7 +1722,7 @@
     <a class="entry-search-link" href="search.html?q=אלטראוס">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-alpheus" data-id="alpheus" data-letter="א" data-cat="gods" data-books="3,15" data-search="אלפאוס אלפאוס ἀλφειός אל הנהר אלפאוס שבפלופונסוס, אביו של אורטילוכוס וסבו של דיוקלס מפראי. אלפאוס">
+<article class="entry-card" id="entry-alpheus" data-id="alpheus" data-letter="א" data-cat="gods" data-books="3,15" data-search="אלפאוס אלפאוס ἀλφειός αλφειοσ  אל הנהר אלפאוס שבפלופונסוס, אביו של אורטילוכוס וסבו של דיוקלס מפראי. אלפאוס">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">אַלְפֵאוֹס</h3>
@@ -1720,7 +1743,7 @@
     <a class="entry-search-link" href="search.html?q=אלפאוס">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-elpenor" data-id="elpenor" data-letter="א" data-cat="heroes" data-books="10,11,12" data-search="אלפנור אלפנור ἐλπήνωρ הצעיר שברעי אודיסאוס. שתה יתר על המידה באי קירקה, נפל מגג היכלה ושבר את מפרקתו. רוחו הלא־קבורה היא הראשונה שפוגש אודיסאוס בשאול ומבקשת ממנו קבורה ראויה. אלפנור">
+<article class="entry-card" id="entry-elpenor" data-id="elpenor" data-letter="א" data-cat="heroes" data-books="10,11,12" data-search="אלפנור אלפנור ἐλπήνωρ ελπηνωρ  הצעיר שברעי אודיסאוס. שתה יתר על המידה באי קירקה, נפל מגג היכלה ושבר את מפרקתו. רוחו הלא־קבורה היא הראשונה שפוגש אודיסאוס בשאול ומבקשת ממנו קבורה ראויה. אלפנור">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">אֶלְפֵּנוֹר</h3>
@@ -1741,7 +1764,7 @@
     <a class="entry-search-link" href="search.html?q=אלפנור">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-alector" data-id="alector" data-letter="א" data-cat="hosts" data-books="4" data-search="אלקטור אלקטור ἀλέκτωρ אציל מספרטה שאת בתו השיא מנלאוס לבנו מגפנתס. אלקטור">
+<article class="entry-card" id="entry-alector" data-id="alector" data-letter="א" data-cat="hosts" data-books="4" data-search="אלקטור אלקטור ἀλέκτωρ αλεκτωρ  אציל מספרטה שאת בתו השיא מנלאוס לבנו מגפנתס. אלקטור">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">אָלֵקְטוֹר</h3>
@@ -1762,7 +1785,7 @@
     <a class="entry-search-link" href="search.html?q=אלקטור">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-alcinous" data-id="alcinous" data-letter="א" data-cat="hosts" data-books="6,7,8,9,11,13" data-search="אלקינואוס אלקינואוס ἀλκίνοος מלך הפאיאקים באי סכריה, בן נאוסיתואוס, בעלה של ארטה ואבי נאוסיקאה. מארח את אודיסאוס בנדיבות, מאזין לסיפור נדודיו ומעניק לו ספינה ומתנות לשיבתו לאיתקה. אלקינואוס אלקינוס אלקינאוס">
+<article class="entry-card" id="entry-alcinous" data-id="alcinous" data-letter="א" data-cat="hosts" data-books="6,7,8,9,11,13" data-search="אלקינואוס אלקינואוס ἀλκίνοος αλκινοοσ  מלך הפאיאקים באי סכריה, בן נאוסיתואוס, בעלה של ארטה ואבי נאוסיקאה. מארח את אודיסאוס בנדיבות, מאזין לסיפור נדודיו ומעניק לו ספינה ומתנות לשיבתו לאיתקה. אלקינואוס אלקינוס אלקינאוס">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">אַלְקִינוֹאוֹס</h3>
@@ -1783,7 +1806,7 @@
     <a class="entry-search-link" href="search.html?q=אלקינואוס">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-alcmaeon" data-id="alcmaeon" data-letter="א" data-cat="heroes" data-books="15" data-search="אלקמאון אלקמאון ἀλκμάων בנו של הנביא אמפיאראוס מזרע מלמפוס ואחיו של אמפילוכוס. אלקמאון">
+<article class="entry-card" id="entry-alcmaeon" data-id="alcmaeon" data-letter="א" data-cat="heroes" data-books="15" data-search="אלקמאון אלקמאון ἀλκμάων αλκμαων  בנו של הנביא אמפיאראוס מזרע מלמפוס ואחיו של אמפילוכוס. אלקמאון">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">אַלְקְמָאוֹן</h3>
@@ -1804,7 +1827,7 @@
     <a class="entry-search-link" href="search.html?q=אלקמאון">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-alcmene" data-id="alcmene" data-letter="א" data-cat="underworld" data-books="2,11" data-search="אלקמנה אלקמנה ἀλκμήνη אשת אמפיטריון ואמו של הרקלס מאיחודה עם זאוס. אודיסאוס רואה את רוחה בתהלוכת הנשים בשאול. אלקמנה">
+<article class="entry-card" id="entry-alcmene" data-id="alcmene" data-letter="א" data-cat="underworld" data-books="2,11" data-search="אלקמנה אלקמנה ἀλκμήνη αλκμηνη  אשת אמפיטריון ואמו של הרקלס מאיחודה עם זאוס. אודיסאוס רואה את רוחה בתהלוכת הנשים בשאול. אלקמנה">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">אַלְקְמֵנָה</h3>
@@ -1825,7 +1848,7 @@
     <a class="entry-search-link" href="search.html?q=אלקמנה">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-alcandra" data-id="alcandra" data-letter="א" data-cat="hosts" data-books="4" data-search="אלקנדרה אלקנדרה ἀλκάνδρα אשתו של פוליבוס מתבאי שבמצרים, שהעניקה להלנה מתנות מפוארות — פלך זהב וסל כסף מוזהב. אלקנדרה">
+<article class="entry-card" id="entry-alcandra" data-id="alcandra" data-letter="א" data-cat="hosts" data-books="4" data-search="אלקנדרה אלקנדרה ἀλκάνδρα αλκανδρα  אשתו של פוליבוס מתבאי שבמצרים, שהעניקה להלנה מתנות מפוארות — פלך זהב וסל כסף מוזהב. אלקנדרה">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">אַלְקַנְדְּרָה</h3>
@@ -1846,7 +1869,7 @@
     <a class="entry-search-link" href="search.html?q=אלקנדרה">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-amythaon" data-id="amythaon" data-letter="א" data-cat="underworld" data-books="11" data-search="אמיתאון אמיתאון ἀμυθάων אחד מבניהם של טירו וקרתאוס (לצד איסון ופרס) במגילת היוחסין שבשיר השאול. אמיתאון">
+<article class="entry-card" id="entry-amythaon" data-id="amythaon" data-letter="א" data-cat="underworld" data-books="11" data-search="אמיתאון אמיתאון ἀμυθάων αμυθαων  אחד מבניהם של טירו וקרתאוס (לצד איסון ופרס) במגילת היוחסין שבשיר השאול. אמיתאון">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">אַמִיתָאוֹן</h3>
@@ -1867,7 +1890,7 @@
     <a class="entry-search-link" href="search.html?q=אמיתאון">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-amphialus" data-id="amphialus" data-letter="א" data-cat="hosts" data-books="8" data-search="אמפיאלוס אמפיאלוס ἀμφίαλος בן פולינאוס, צעיר פאיאקי שניצח בתחרות הקפיצה במשחקי סכריה. אמפיאלוס">
+<article class="entry-card" id="entry-amphialus" data-id="amphialus" data-letter="א" data-cat="hosts" data-books="8" data-search="אמפיאלוס אמפיאלוס ἀμφίαλος αμφιαλοσ  בן פולינאוס, צעיר פאיאקי שניצח בתחרות הקפיצה במשחקי סכריה. אמפיאלוס">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">אַמְפִיאָלוֹס</h3>
@@ -1888,7 +1911,7 @@
     <a class="entry-search-link" href="search.html?q=אמפיאלוס">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-amphiaraus" data-id="amphiaraus" data-letter="א" data-cat="heroes" data-books="15" data-search="אמפיאראוס אמפיאראוס ἀμφιάραος נביא וגיבור גדול מזרע מלמפוס, אהובם של זאוס ואפולון, שנספה בתבי טרם זקנה בגלל שוחד שקיבלה אשתו אריפילה. אמפיאראוס">
+<article class="entry-card" id="entry-amphiaraus" data-id="amphiaraus" data-letter="א" data-cat="heroes" data-books="15" data-search="אמפיאראוס אמפיאראוס ἀμφιάραος αμφιαραοσ  נביא וגיבור גדול מזרע מלמפוס, אהובם של זאוס ואפולון, שנספה בתבי טרם זקנה בגלל שוחד שקיבלה אשתו אריפילה. אמפיאראוס">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">אַמְפִיאָרָאוֹס</h3>
@@ -1909,7 +1932,7 @@
     <a class="entry-search-link" href="search.html?q=אמפיאראוס">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-amphion" data-id="amphion" data-letter="א" data-cat="underworld" data-books="11" data-search="אמפיון אמפיון ἀμφίων שני אישים בשם זה נזכרים בשיר השאול: אמפיון בן זאוס ואנטיופה שייסד עם אחיו זתוס את תבי, ואמפיון בן יאסוס מלך אורכומנוס ואביה של כלוריס. אמפיון">
+<article class="entry-card" id="entry-amphion" data-id="amphion" data-letter="א" data-cat="underworld" data-books="11" data-search="אמפיון אמפיון ἀμφίων αμφιων  שני אישים בשם זה נזכרים בשיר השאול: אמפיון בן זאוס ואנטיופה שייסד עם אחיו זתוס את תבי, ואמפיון בן יאסוס מלך אורכומנוס ואביה של כלוריס. אמפיון">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">אַמְפִיוֹן</h3>
@@ -1930,7 +1953,7 @@
     <a class="entry-search-link" href="search.html?q=אמפיון">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-amphitryon" data-id="amphitryon" data-letter="א" data-cat="underworld" data-books="11" data-search="אמפיטריון אמפיטריון ἀμφιτρύων בעלה של אלקמנה ואביו הארצי של הרקלס. אמפיטריון">
+<article class="entry-card" id="entry-amphitryon" data-id="amphitryon" data-letter="א" data-cat="underworld" data-books="11" data-search="אמפיטריון אמפיטריון ἀμφιτρύων αμφιτρυων  בעלה של אלקמנה ואביו הארצי של הרקלס. אמפיטריון">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">אַמְפִיטְרִיוֹן</h3>
@@ -1951,7 +1974,7 @@
     <a class="entry-search-link" href="search.html?q=אמפיטריון">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-amphitrite" data-id="amphitrite" data-letter="א" data-cat="gods" data-books="3,5,12" data-search="אמפיטריטה אמפיטריטה ἀμφιτρίτη אלת הים ובת זוגו של פוסידון, המכונה ״כחולת־העיניים״ ו״הרועמת״; שולטת במפלצות הים ובגלים הנשברים על החופים. אמפיטריטה">
+<article class="entry-card" id="entry-amphitrite" data-id="amphitrite" data-letter="א" data-cat="gods" data-books="3,5,12" data-search="אמפיטריטה אמפיטריטה ἀμφιτρίτη αμφιτριτη  אלת הים ובת זוגו של פוסידון, המכונה ״כחולת־העיניים״ ו״הרועמת״; שולטת במפלצות הים ובגלים הנשברים על החופים. אמפיטריטה">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">אַמְפִיטְרִיטֵה</h3>
@@ -1972,7 +1995,7 @@
     <a class="entry-search-link" href="search.html?q=אמפיטריטה">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-amphilochus" data-id="amphilochus" data-letter="א" data-cat="heroes" data-books="15" data-search="אמפילוכוס אמפילוכוס ἀμφίλοχος בנו של הנביא אמפיאראוס מזרע מלמפוס ואחיו של אלקמאון. אמפילוכוס">
+<article class="entry-card" id="entry-amphilochus" data-id="amphilochus" data-letter="א" data-cat="heroes" data-books="15" data-search="אמפילוכוס אמפילוכוס ἀμφίλοχος αμφιλοχοσ  בנו של הנביא אמפיאראוס מזרע מלמפוס ואחיו של אלקמאון. אמפילוכוס">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">אַמְפִילוֹכוֹס</h3>
@@ -1993,7 +2016,7 @@
     <a class="entry-search-link" href="search.html?q=אמפילוכוס">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-anabesinues" data-id="anabesinues" data-letter="א" data-cat="hosts" data-books="8" data-search="אנבסינאוס אנבסינאוס ἀναβησίνεως אציל פאיאקי צעיר המשתתף בתחרויות האתלטיקה בסכריה. אנבסינאוס">
+<article class="entry-card" id="entry-anabesinues" data-id="anabesinues" data-letter="א" data-cat="hosts" data-books="8" data-search="אנבסינאוס אנבסינאוס ἀναβησίνεως αναβησινεωσ  אציל פאיאקי צעיר המשתתף בתחרויות האתלטיקה בסכריה. אנבסינאוס">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">אֲנָבֵסִינֵאוֹס</h3>
@@ -2014,7 +2037,7 @@
     <a class="entry-search-link" href="search.html?q=אנבסינאוס">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-andraemon" data-id="andraemon" data-letter="א" data-cat="heroes" data-books="14" data-search="אנדרימון אנדרימון ἀνδραίμων אביו של תואס, מנהיג האיטולים במלחמת טרויה, הנזכר במשל הגלימה שמספר אודיסאוס בבקתת אומיוס. אנדרימון">
+<article class="entry-card" id="entry-andraemon" data-id="andraemon" data-letter="א" data-cat="heroes" data-books="14" data-search="אנדרימון אנדרימון ἀνδραίμων ανδραιμων  אביו של תואס, מנהיג האיטולים במלחמת טרויה, הנזכר במשל הגלימה שמספר אודיסאוס בבקתת אומיוס. אנדרימון">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">אַנְדְּרַיְמוֹן</h3>
@@ -2035,7 +2058,7 @@
     <a class="entry-search-link" href="search.html?q=אנדרימון">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-antiope" data-id="antiope" data-letter="א" data-cat="underworld" data-books="11" data-search="אנטיופה אנטיופה ἀντιόπη בת אל הנהר אסופוס שילדה לזאוס את התאומים אמפיון וזתוס, מייסדי תבי שבעת־השערים. אנטיופה">
+<article class="entry-card" id="entry-antiope" data-id="antiope" data-letter="א" data-cat="underworld" data-books="11" data-search="אנטיופה אנטיופה ἀντιόπη αντιοπη  בת אל הנהר אסופוס שילדה לזאוס את התאומים אמפיון וזתוס, מייסדי תבי שבעת־השערים. אנטיופה">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">אַנְטִיוֹפֵּה</h3>
@@ -2056,7 +2079,7 @@
     <a class="entry-search-link" href="search.html?q=אנטיופה">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-antilochus" data-id="antilochus" data-letter="א" data-cat="heroes" data-books="3,4,11" data-search="אנטילוכוס אנטילוכוס ἀντίλοχος בנו האהוב ומהיר־הרגליים של נסטור, שנפל במלחמת טרויה בידי ממנון בן השחר. צלו נותר בשאול לצד חבריו אכילס ופטרוקלוס. אנטילוכוס">
+<article class="entry-card" id="entry-antilochus" data-id="antilochus" data-letter="א" data-cat="heroes" data-books="3,4,11" data-search="אנטילוכוס אנטילוכוס ἀντίλοχος αντιλοχοσ  בנו האהוב ומהיר־הרגליים של נסטור, שנפל במלחמת טרויה בידי ממנון בן השחר. צלו נותר בשאול לצד חבריו אכילס ופטרוקלוס. אנטילוכוס">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">אַנְטִילוֹכוֹס</h3>
@@ -2077,7 +2100,7 @@
     <a class="entry-search-link" href="search.html?q=אנטילוכוס">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-antinous" data-id="antinous" data-letter="א" data-cat="ithaca" data-books="1,2,4" data-search="אנטינואוס אנטינואוס ἀντίνοος בן אופיתס והתוקפני, החצוף והאלים שבמנהיגי המחזרים באיתקה. מתעמת עם טלמאכוס באספת העם ואף מארגן מארב ימי באי אסטריס כדי לרוצחו. אנטינואוס אנטינוס">
+<article class="entry-card" id="entry-antinous" data-id="antinous" data-letter="א" data-cat="ithaca" data-books="1,2,4" data-search="אנטינואוס אנטינואוס ἀντίνοος αντινοοσ  בן אופיתס והתוקפני, החצוף והאלים שבמנהיגי המחזרים באיתקה. מתעמת עם טלמאכוס באספת העם ואף מארגן מארב ימי באי אסטריס כדי לרוצחו. אנטינואוס אנטינוס">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">אַנְטִינוֹאוֹס</h3>
@@ -2098,7 +2121,7 @@
     <a class="entry-search-link" href="search.html?q=אנטינואוס">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-antiphus" data-id="antiphus" data-letter="א" data-cat="heroes" data-books="2" data-search="אנטיפוס אנטיפוס ἄντιφος בנו של איגיפטיוס הזקן מאיתקה, שיצא עם אודיסאוס למלחמת טרויה והיה האחרון שנטרף במערת הקיקלופ. אנטיפוס">
+<article class="entry-card" id="entry-antiphus" data-id="antiphus" data-letter="א" data-cat="heroes" data-books="2" data-search="אנטיפוס אנטיפוס ἄντιφος αντιφοσ  בנו של איגיפטיוס הזקן מאיתקה, שיצא עם אודיסאוס למלחמת טרויה והיה האחרון שנטרף במערת הקיקלופ. אנטיפוס">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">אַנְטִיפוֹס</h3>
@@ -2119,7 +2142,7 @@
     <a class="entry-search-link" href="search.html?q=אנטיפוס">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-antiphates" data-id="antiphates" data-letter="א" data-cat="mythic" data-books="10" data-search="אנטיפטס אנטיפטס ἀντιφάτης מלך הליסטריגונים אוכלי־האדם בעיר טלפילוס, שטרף אחד משליחי אודיסאוס והזעיק את עמו להשמיד אחת־עשרה מתוך שתים־עשרה ספינותיו. אנטיפטס">
+<article class="entry-card" id="entry-antiphates" data-id="antiphates" data-letter="א" data-cat="mythic" data-books="10" data-search="אנטיפטס אנטיפטס ἀντιφάτης αντιφατησ  מלך הליסטריגונים אוכלי־האדם בעיר טלפילוס, שטרף אחד משליחי אודיסאוס והזעיק את עמו להשמיד אחת־עשרה מתוך שתים־עשרה ספינותיו. אנטיפטס">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">אַנְטִיפָטֵס</h3>
@@ -2140,7 +2163,7 @@
     <a class="entry-search-link" href="search.html?q=אנטיפטס">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-antiphates_melampodides" data-id="antiphates_melampodides" data-letter="א" data-cat="heroes" data-books="15" data-search="אנטיפטס (בן מלמפוס) אנטיפטס בן מלמפוס ἀντιφάτης בנו של החוזה מלמפוס בארגוס, אחיו של מנטיוס, אבי אואיקלס וסבו של הנביא אמפיאראוס. ">
+<article class="entry-card" id="entry-antiphates_melampodides" data-id="antiphates_melampodides" data-letter="א" data-cat="heroes" data-books="15" data-search="אנטיפטס (בן מלמפוס) אנטיפטס בן מלמפוס ἀντιφάτης αντιφατησ  בנו של החוזה מלמפוס בארגוס, אחיו של מנטיוס, אבי אואיקלס וסבו של הנביא אמפיאראוס. ">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">אַנְטִיפָטֵס (בֶּן מֶלַמְפּוּס)</h3>
@@ -2161,7 +2184,7 @@
     <a class="entry-search-link" href="search.html?q=אנטיפטס">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-anticlus" data-id="anticlus" data-letter="א" data-cat="heroes" data-books="4" data-search="אנטיקלוס אנטיקלוס ἄντικλος לוחם אכאי שהסתתר בתוך סוס העץ וכמעט הסגיר את היוונים כשביקש להשיב לקולה המתחזה של הלנה; אודיסאוס חסם את פיו בידו והציל את כולם. אנטיקלוס">
+<article class="entry-card" id="entry-anticlus" data-id="anticlus" data-letter="א" data-cat="heroes" data-books="4" data-search="אנטיקלוס אנטיקלוס ἄντικλος αντικλοσ  לוחם אכאי שהסתתר בתוך סוס העץ וכמעט הסגיר את היוונים כשביקש להשיב לקולה המתחזה של הלנה; אודיסאוס חסם את פיו בידו והציל את כולם. אנטיקלוס">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">אַנְטִיקְלוֹס</h3>
@@ -2182,7 +2205,7 @@
     <a class="entry-search-link" href="search.html?q=אנטיקלוס">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-anticlia" data-id="anticlia" data-letter="א" data-cat="ithaca" data-books="11" data-search="אנטיקליאה אנטיקליאה ἀντίκλεια בת אוטוליקוס, אשת לארטס ואמו של אודיסאוס. מתה משברון לב ומגעגועים לבנה הנעדר; במפגש מרגש בשאול מנסה אודיסאוס לחבק את צלה שלוש פעמים לשווא. אנטיקליאה">
+<article class="entry-card" id="entry-anticlia" data-id="anticlia" data-letter="א" data-cat="ithaca" data-books="11" data-search="אנטיקליאה אנטיקליאה ἀντίκλεια αντικλεια  בת אוטוליקוס, אשת לארטס ואמו של אודיסאוס. מתה משברון לב ומגעגועים לבנה הנעדר; במפגש מרגש בשאול מנסה אודיסאוס לחבק את צלה שלוש פעמים לשווא. אנטיקליאה">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">אַנְטִיקְלֵיאָה</h3>
@@ -2203,7 +2226,7 @@
     <a class="entry-search-link" href="search.html?q=אנטיקליאה">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-anchialus" data-id="anchialus" data-letter="א" data-cat="hosts" data-books="1,8" data-search="אנכיאלוס אנכיאלוס ἀγχίαλος אביו של מנטס, מושל הטפים (שהאתנה מתחפשת לדמותו בשיר הראשון); שם זה מופיע גם אצל צעיר פאיאקי בתחרויות שבשיר השמיני. אנכיאלוס">
+<article class="entry-card" id="entry-anchialus" data-id="anchialus" data-letter="א" data-cat="hosts" data-books="1,8" data-search="אנכיאלוס אנכיאלוס ἀγχίαλος αγχιαλοσ  אביו של מנטס, מושל הטפים (שהאתנה מתחפשת לדמותו בשיר הראשון); שם זה מופיע גם אצל צעיר פאיאקי בתחרויות שבשיר השמיני. אנכיאלוס">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">אַנְכִיאָלוֹס</h3>
@@ -2224,7 +2247,7 @@
     <a class="entry-search-link" href="search.html?q=אנכיאלוס">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-asopus" data-id="asopus" data-letter="א" data-cat="gods" data-books="11" data-search="אסופוס אסופוס ἀσωπός אל נהר בבויוטיה, אביה של אנטיופה (אם מייסדי תבי). אסופוס">
+<article class="entry-card" id="entry-asopus" data-id="asopus" data-letter="א" data-cat="gods" data-books="11" data-search="אסופוס אסופוס ἀσωπός ασωποσ  אל נהר בבויוטיה, אביה של אנטיופה (אם מייסדי תבי). אסופוס">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">אָסוֹפּוֹס</h3>
@@ -2245,7 +2268,7 @@
     <a class="entry-search-link" href="search.html?q=אסופוס">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-asphalion" data-id="asphalion" data-letter="א" data-cat="hosts" data-books="4" data-search="אספליון אספליון ἀσφαλίων משרת זריז ונאמן בחצר המלך מנלאוס בספרטה. אספליון">
+<article class="entry-card" id="entry-asphalion" data-id="asphalion" data-letter="א" data-cat="hosts" data-books="4" data-search="אספליון אספליון ἀσφαλίων ασφαλιων  משרת זריז ונאמן בחצר המלך מנלאוס בספרטה. אספליון">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">אַסְפַלְיוֹן</h3>
@@ -2266,7 +2289,7 @@
     <a class="entry-search-link" href="search.html?q=אספליון">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-apollo" data-id="apollo" data-letter="א" data-cat="gods" data-books="3,4,6,7,8,9,15" data-search="אפולון אפולון ἀπόλλων בנם של זאוס ולטו, אל האור, הנבואה, המוזיקה והקשתות. באודיסאה הוא מיוחס למתן השראה לפייטנים, לנבואת פיתו (דלפי) ולמוות פתאומי ושקט הנגרם מחציו הרכים. אפולון אפולו">
+<article class="entry-card" id="entry-apollo" data-id="apollo" data-letter="א" data-cat="gods" data-books="3,4,6,7,8,9,15" data-search="אפולון אפולון ἀπόλλων απολλων  בנם של זאוס ולטו, אל האור, הנבואה, המוזיקה והקשתות. באודיסאה הוא מיוחס למתן השראה לפייטנים, לנבואת פיתו (דלפי) ולמוות פתאומי ושקט הנגרם מחציו הרכים. אפולון אפולו">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">אַפּוֹלוֹן</h3>
@@ -2287,7 +2310,7 @@
     <a class="entry-search-link" href="search.html?q=אפולון">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-epeius" data-id="epeius" data-letter="א" data-cat="heroes" data-books="8,11" data-search="אפיאוס אפיאוס ἐπειός הנגר האומן האכאי שבנה את סוס העץ בהנחיית האלה אתנה. אפיאוס">
+<article class="entry-card" id="entry-epeius" data-id="epeius" data-letter="א" data-cat="heroes" data-books="8,11" data-search="אפיאוס אפיאוס ἐπειός επειοσ  הנגר האומן האכאי שבנה את סוס העץ בהנחיית האלה אתנה. אפיאוס">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">אֶפֵּיאוֹס</h3>
@@ -2308,7 +2331,7 @@
     <a class="entry-search-link" href="search.html?q=אפיאוס">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-ephialtes" data-id="ephialtes" data-letter="א" data-cat="underworld" data-books="11" data-search="אפיאלטס אפיאלטס ἐφιάλτης אחיו התאום של אוטוס, בנם הענק של איפימדיאה ופוסידון. נהרג בידי אפולון לפני שצמחה חתימת זקנו לאחר שאיים להסתער על האולימפוס. אפיאלטס">
+<article class="entry-card" id="entry-ephialtes" data-id="ephialtes" data-letter="א" data-cat="underworld" data-books="11" data-search="אפיאלטס אפיאלטס ἐφιάλτης εφιαλτησ  אחיו התאום של אוטוס, בנם הענק של איפימדיאה ופוסידון. נהרג בידי אפולון לפני שצמחה חתימת זקנו לאחר שאיים להסתער על האולימפוס. אפיאלטס">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">אֶפִיאַלְטֵס</h3>
@@ -2329,7 +2352,7 @@
     <a class="entry-search-link" href="search.html?q=אפיאלטס">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-epicaste" data-id="epicaste" data-letter="א" data-cat="underworld" data-books="11" data-search="אפיקסטה אפיקסטה ἐπικάστη אמו של אוידיפוס (המוכרת בטרגדיות בשם יוקסטה), שנישאה לו בלא יודעין לאחר שהרג את אביו. כשנחשפה האמת שלחה יד בנפשה וירדה לשאול. אפיקסטה">
+<article class="entry-card" id="entry-epicaste" data-id="epicaste" data-letter="א" data-cat="underworld" data-books="11" data-search="אפיקסטה אפיקסטה ἐπικάστη επικαστη  אמו של אוידיפוס (המוכרת בטרגדיות בשם יוקסטה), שנישאה לו בלא יודעין לאחר שהרג את אביו. כשנחשפה האמת שלחה יד בנפשה וירדה לשאול. אפיקסטה">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">אֶפִּיקַסְטֵה</h3>
@@ -2350,7 +2373,7 @@
     <a class="entry-search-link" href="search.html?q=אפיקסטה">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-aphrodite" data-id="aphrodite" data-letter="א" data-cat="gods" data-books="4,8" data-search="אפרודיטה אפרודיטה ἀφροδίτη אלת האהבה והיופי (המכונה גם ״הזהובה״ ו״קיתריאה״). בשיר השמיני שר דמודוקוס על אהבתה האסורה לארס ועל הרשת הבלתי־נראית שפרש לה בעלה הפיסטוס. אפרודיטה אפרודיטי קיתריאה">
+<article class="entry-card" id="entry-aphrodite" data-id="aphrodite" data-letter="א" data-cat="gods" data-books="4,8" data-search="אפרודיטה אפרודיטה ἀφροδίτη αφροδιτη  אלת האהבה והיופי (המכונה גם ״הזהובה״ ו״קיתריאה״). בשיר השמיני שר דמודוקוס על אהבתה האסורה לארס ועל הרשת הבלתי־נראית שפרש לה בעלה הפיסטוס. אפרודיטה אפרודיטי קיתריאה">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">אַפְרוֹדִיטֵה</h3>
@@ -2371,7 +2394,7 @@
     <a class="entry-search-link" href="search.html?q=אפרודיטה">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-acastus" data-id="acastus" data-letter="א" data-cat="hosts" data-books="14" data-search="אקסטוס אקסטוס ἄκαστος מלך האי דוליכיון ב״שקר הכרתי״ הגדול של אודיסאוס, שאליו ציווה המלך פידון מתספרוטיה להסיע את הנודד לפני שהמלחים בגדו בו. אקסטוס">
+<article class="entry-card" id="entry-acastus" data-id="acastus" data-letter="א" data-cat="hosts" data-books="14" data-search="אקסטוס אקסטוס ἄκαστος ακαστοσ  מלך האי דוליכיון ב״שקר הכרתי״ הגדול של אודיסאוס, שאליו ציווה המלך פידון מתספרוטיה להסיע את הנודד לפני שהמלחים בגדו בו. אקסטוס">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">אַקַסְטוֹס</h3>
@@ -2392,7 +2415,7 @@
     <a class="entry-search-link" href="search.html?q=אקסטוס">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-acroneus" data-id="acroneus" data-letter="א" data-cat="hosts" data-books="8" data-search="אקרונאוס אקרונאוס ἀκρόνεως אציל פאיאקי צעיר שהתחרה במשחקים בחצר אלקינואוס. אקרונאוס">
+<article class="entry-card" id="entry-acroneus" data-id="acroneus" data-letter="א" data-cat="hosts" data-books="8" data-search="אקרונאוס אקרונאוס ἀκρόνεως ακρονεωσ  אציל פאיאקי צעיר שהתחרה במשחקים בחצר אלקינואוס. אקרונאוס">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">אַקְרוֹנֵאוֹס</h3>
@@ -2413,7 +2436,7 @@
     <a class="entry-search-link" href="search.html?q=אקרונאוס">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-arete" data-id="arete" data-letter="א" data-cat="hosts" data-books="7,8,11,13" data-search="ארטה ארטה ἀρήτη מלכת הפאיאקים בסכריה, בת רקסנור, אשת אלקינואוס ואמה של נאוסיקאה. זוכה לכבוד יוצא דופן בעיר ופוסקת אף בריבי גברים; לברכיה מתחנן אודיסאוס בבקשת סיוע לשוב הביתה. ארטה אריטה">
+<article class="entry-card" id="entry-arete" data-id="arete" data-letter="א" data-cat="hosts" data-books="7,8,11,13" data-search="ארטה ארטה ἀρήτη αρητη  מלכת הפאיאקים בסכריה, בת רקסנור, אשת אלקינואוס ואמה של נאוסיקאה. זוכה לכבוד יוצא דופן בעיר ופוסקת אף בריבי גברים; לברכיה מתחנן אודיסאוס בבקשת סיוע לשוב הביתה. ארטה אריטה">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">אֲרֵטָה</h3>
@@ -2434,7 +2457,7 @@
     <a class="entry-search-link" href="search.html?q=ארטה">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-aretus" data-id="aretus" data-letter="א" data-cat="hosts" data-books="3" data-search="ארטוס ארטוס ἄρητος אחד מבניו של נסטור מלך פילוס, המשתתף בטקס הזבח לאתנה. ארטוס">
+<article class="entry-card" id="entry-aretus" data-id="aretus" data-letter="א" data-cat="hosts" data-books="3" data-search="ארטוס ארטוס ἄρητος αρητοσ  אחד מבניו של נסטור מלך פילוס, המשתתף בטקס הזבח לאתנה. ארטוס">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">אָרֵטוֹס</h3>
@@ -2455,7 +2478,7 @@
     <a class="entry-search-link" href="search.html?q=ארטוס">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-eretmeus" data-id="eretmeus" data-letter="א" data-cat="hosts" data-books="8" data-search="ארטמאוס ארטמאוס ἐρετμεύς אציל פאיאקי צעיר המשתתף במשחקי האתלטיקה בסכריה. ארטמאוס">
+<article class="entry-card" id="entry-eretmeus" data-id="eretmeus" data-letter="א" data-cat="hosts" data-books="8" data-search="ארטמאוס ארטמאוס ἐρετμεύς ερετμευσ  אציל פאיאקי צעיר המשתתף במשחקי האתלטיקה בסכריה. ארטמאוס">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">אֶרֶטְמֵאוּס</h3>
@@ -2476,7 +2499,7 @@
     <a class="entry-search-link" href="search.html?q=ארטמאוס">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-artemis" data-id="artemis" data-letter="א" data-cat="gods" data-books="4,5,6,11,15" data-search="ארטמיס ארטמיס ἄρτεμις בת זאוס ולטו ואחות אפולון, אלת הציד הבתולה. הלנה ונאוסיקאה מדומות לה ביופיין ובהדרן, ובאודיסאה היא מביאה מוות פתאומי ועדין לנשים בחציה. ארטמיס ארטמידה">
+<article class="entry-card" id="entry-artemis" data-id="artemis" data-letter="א" data-cat="gods" data-books="4,5,6,11,15" data-search="ארטמיס ארטמיס ἄρτεμις αρτεμισ  בת זאוס ולטו ואחות אפולון, אלת הציד הבתולה. הלנה ונאוסיקאה מדומות לה ביופיין ובהדרן, ובאודיסאה היא מביאה מוות פתאומי ועדין לנשים בחציה. ארטמיס ארטמידה">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">אַרְטֶמִיס</h3>
@@ -2497,7 +2520,7 @@
     <a class="entry-search-link" href="search.html?q=ארטמיס">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-ariadne" data-id="ariadne" data-letter="א" data-cat="underworld" data-books="11" data-search="אריאדנה אריאדנה ἀριάδνη בת מינוס מלך כרתים. תסאוס ביקש להביאה מכרתים לאתונה, אך ארטמיס קטלה אותה באי דיה על פי עדות דיוניסוס. אריאדנה">
+<article class="entry-card" id="entry-ariadne" data-id="ariadne" data-letter="א" data-cat="underworld" data-books="11" data-search="אריאדנה אריאדנה ἀριάδνη αριαδνη  בת מינוס מלך כרתים. תסאוס ביקש להביאה מכרתים לאתונה, אך ארטמיס קטלה אותה באי דיה על פי עדות דיוניסוס. אריאדנה">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">אַרִיאַדְנֵה</h3>
@@ -2518,7 +2541,7 @@
     <a class="entry-search-link" href="search.html?q=אריאדנה">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-arybas" data-id="arybas" data-letter="א" data-cat="hosts" data-books="15" data-search="אריבס אריבס ἀρύβας איש עשיר מצידון ואביה של האומנת הפיניקית בבית קטסיוס שחטפה את אומיוס בילדותו. אריבס">
+<article class="entry-card" id="entry-arybas" data-id="arybas" data-letter="א" data-cat="hosts" data-books="15" data-search="אריבס אריבס ἀρύβας αρυβασ  איש עשיר מצידון ואביה של האומנת הפיניקית בבית קטסיוס שחטפה את אומיוס בילדותו. אריבס">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">אַרִיבַּס</h3>
@@ -2539,7 +2562,7 @@
     <a class="entry-search-link" href="search.html?q=אריבס">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-erinyes" data-id="erinyes" data-letter="א" data-cat="mythic" data-books="2,11,15" data-search="אריניות (אלות־הנקמה) אריניות ἐρινύες אלות הנקמה והקללה הקדומות, הרודפות את הפוגעים בקרובי משפחה ובפרט במי שממיט קללת אם (כמו פנלופה ואפיקסטה). אריניות אריניה">
+<article class="entry-card" id="entry-erinyes" data-id="erinyes" data-letter="א" data-cat="mythic" data-books="2,11,15" data-search="אריניות (אלות־הנקמה) אריניות ἐρινύες ερινυεσ  אלות הנקמה והקללה הקדומות, הרודפות את הפוגעים בקרובי משפחה ובפרט במי שממיט קללת אם (כמו פנלופה ואפיקסטה). אריניות אריניה">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">אֵרִינְיוֹת (אֵלוֹת־הַנְּקָמָה)</h3>
@@ -2560,7 +2583,7 @@
     <a class="entry-search-link" href="search.html?q=אריניות">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-eriphyle" data-id="eriphyle" data-letter="א" data-cat="underworld" data-books="11" data-search="אריפילה אריפילה ἐριφύλη אישה שנשאה לשוחד זהב והסגירה את בעלה הנביא אמפיאראוס למוות במלחמת השבעה נגד תבי. מופיעה כדוגמה לבגידה בתהלוכת הנשים בשאול. אריפילה">
+<article class="entry-card" id="entry-eriphyle" data-id="eriphyle" data-letter="א" data-cat="underworld" data-books="11" data-search="אריפילה אריפילה ἐριφύλη εριφυλη  אישה שנשאה לשוחד זהב והסגירה את בעלה הנביא אמפיאראוס למוות במלחמת השבעה נגד תבי. מופיעה כדוגמה לבגידה בתהלוכת הנשים בשאול. אריפילה">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">אֶרִיפִילֵה</h3>
@@ -2581,7 +2604,7 @@
     <a class="entry-search-link" href="search.html?q=אריפילה">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-erechtheus" data-id="erechtheus" data-letter="א" data-cat="heroes" data-books="7" data-search="ארכתאוס ארכתאוס ἐρεχθεύς מלך קדום ומיתי של אתונה, שאל ביתו המבוצר חוזרת האלה אתנה לאחר שסייעה לאודיסאוס בארץ הפאיאקים. ארכתאוס">
+<article class="entry-card" id="entry-erechtheus" data-id="erechtheus" data-letter="א" data-cat="heroes" data-books="7" data-search="ארכתאוס ארכתאוס ἐρεχθεύς ερεχθευσ  מלך קדום ומיתי של אתונה, שאל ביתו המבוצר חוזרת האלה אתנה לאחר שסייעה לאודיסאוס בארץ הפאיאקים. ארכתאוס">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">אֶרֶכְתֵאוּס</h3>
@@ -2602,7 +2625,7 @@
     <a class="entry-search-link" href="search.html?q=ארכתאוס">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-ares" data-id="ares" data-letter="א" data-cat="gods" data-books="8,11,14,15" data-search="ארס ארס ἄρης אל המלחמה האכזר והפזיז. גיבורים לוחמים מדומים אליו, ובשיר השמיני נלכד הוא ואהובתו אפרודיטה ברשת הקסומה של הפיסטוס לעיני צחוק האלים. ארס">
+<article class="entry-card" id="entry-ares" data-id="ares" data-letter="א" data-cat="gods" data-books="8,11,14,15" data-search="ארס ארס ἄρης αρησ  אל המלחמה האכזר והפזיז. גיבורים לוחמים מדומים אליו, ובשיר השמיני נלכד הוא ואהובתו אפרודיטה ברשת הקסומה של הפיסטוס לעיני צחוק האלים. ארס">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">אָרֵס</h3>
@@ -2623,7 +2646,7 @@
     <a class="entry-search-link" href="search.html?q=ארס">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-arceisius" data-id="arceisius" data-letter="א" data-cat="ithaca" data-books="4,14" data-search="ארקיסיוס ארקיסיוס ἀρκείσιος אביו של לארטס וסבו של אודיסאוס, אבי שושלת המלוכה של איתקה. ארקיסיוס">
+<article class="entry-card" id="entry-arceisius" data-id="arceisius" data-letter="א" data-cat="ithaca" data-books="4,14" data-search="ארקיסיוס ארקיסיוס ἀρκείσιος αρκεισιοσ  אביו של לארטס וסבו של אודיסאוס, אבי שושלת המלוכה של איתקה. ארקיסיוס">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">אַרְקֵיסִיוֹס</h3>
@@ -2644,7 +2667,7 @@
     <a class="entry-search-link" href="search.html?q=ארקיסיוס">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-arcesius" data-id="arcesius" data-letter="א" data-cat="ithaca" data-books="4,14" data-search="ארקיסיוס ארקיסיוס ἀρκείσιος אביו של לארטס וסבו של אודיסאוס, אבי שושלת המלוכה של איתקה שאותה מבקשים המחזרים להכחיד במארב לטלמאכוס. ארקיסיוס">
+<article class="entry-card" id="entry-arcesius" data-id="arcesius" data-letter="א" data-cat="ithaca" data-books="4,14" data-search="ארקיסיוס ארקיסיוס ἀρκείσιος αρκεισιοσ  אביו של לארטס וסבו של אודיסאוס, אבי שושלת המלוכה של איתקה שאותה מבקשים המחזרים להכחיד במארב לטלמאכוס. ארקיסיוס">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">אַרְקֵיסִיוֹס</h3>
@@ -2665,7 +2688,7 @@
     <a class="entry-search-link" href="search.html?q=ארקיסיוס">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-athena" data-id="athena" data-letter="א" data-cat="gods" data-books="1,2,3,4,5,6,7,8,9,11,13,14,15" data-search="אתנה אתנה ἀθήνη בת זאוס, אלת החכמה, המלאכה והאסטרטגיה (״בהירת־העיניים״, ״פלאס״, ״טריטוגניה״). פטרוניתו הנאמנה של אודיסאוס ושל טלמאכוס; מתגלה בתחפושות רבות (מנטס, מנטור, רועה צעיר) ומנחה את מהלך השיבה והנקמה. אתנה אתינה פלאס פאלאס טריטוגניה אטריטונה פלס">
+<article class="entry-card" id="entry-athena" data-id="athena" data-letter="א" data-cat="gods" data-books="1,2,3,4,5,6,7,8,9,11,13,14,15" data-search="אתנה אתנה ἀθήνη αθηνη  בת זאוס, אלת החכמה, המלאכה והאסטרטגיה (״בהירת־העיניים״, ״פלאס״, ״טריטוגניה״). פטרוניתו הנאמנה של אודיסאוס ושל טלמאכוס; מתגלה בתחפושות רבות (מנטס, מנטור, רועה צעיר) ומנחה את מהלך השיבה והנקמה. אתנה אתינה פלאס פאלאס טריטוגניה אטריטונה פלס">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">אַתֵנָה</h3>
@@ -2693,7 +2716,7 @@
     <span class="letter-count" data-letter-count="ב">2 ערכים</span>
   </div>
   <div class="entries-grid">
-<article class="entry-card" id="entry-boethous" data-id="boethous" data-letter="ב" data-cat="hosts" data-books="4,15" data-search="בואתואוס בואתואוס βοηθόος אביו של אטאונאוס, משרתו הבכיר של המלך מנלאוס בספרטה. בואתואוס">
+<article class="entry-card" id="entry-boethous" data-id="boethous" data-letter="ב" data-cat="hosts" data-books="4,15" data-search="בואתואוס בואתואוס βοηθόος βοηθοοσ  אביו של אטאונאוס, משרתו הבכיר של המלך מנלאוס בספרטה. בואתואוס">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">בּוֹאֵתוֹאוֹס</h3>
@@ -2714,7 +2737,7 @@
     <a class="entry-search-link" href="search.html?q=בואתואוס">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-boreas" data-id="boreas" data-letter="ב" data-cat="gods" data-books="5,14" data-search="בוראס בוראס βορέας אל רוח הצפון העזה, המכה בספינות אודיסאוס ליד כף מלאה ובסערות הים, ומוליך את ספינתו דרומה אל ארץ השאול. בוראס">
+<article class="entry-card" id="entry-boreas" data-id="boreas" data-letter="ב" data-cat="gods" data-books="5,14" data-search="בוראס בוראס βορέας βορεασ  אל רוח הצפון העזה, המכה בספינות אודיסאוס ליד כף מלאה ובסערות הים, ומוליך את ספינתו דרומה אל ארץ השאול. בוראס">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">בּוֹרֵאָס</h3>
@@ -2742,7 +2765,7 @@
     <span class="letter-count" data-letter-count="ג">2 ערכים</span>
   </div>
   <div class="entries-grid">
-<article class="entry-card" id="entry-gaia" data-id="gaia" data-letter="ג" data-cat="gods" data-books="11" data-search="גאיה גאיה γαῖα אלת האדמה הקדמונית, אמו של הענק טיטיוס הנענש בשאול. גאיה">
+<article class="entry-card" id="entry-gaia" data-id="gaia" data-letter="ג" data-cat="gods" data-books="11" data-search="גאיה גאיה γαῖα γαια  אלת האדמה הקדמונית, אמו של הענק טיטיוס הנענש בשאול. גאיה">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">גַּאיָה</h3>
@@ -2763,7 +2786,7 @@
     <a class="entry-search-link" href="search.html?q=גאיה">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-gorgon" data-id="gorgon" data-letter="ג" data-cat="mythic" data-books="11" data-search="גורגונה גורגונה γοργώ מפלצת אימתנית שראשה (ראש מדוזה) מאבן את המביט בו. בסוף שיר השאול נתקף אודיסאוס פחד שפרספונה תשלח אליו את ראש הגורגונה ונחפז לשוב לספינתו. גורגונה">
+<article class="entry-card" id="entry-gorgon" data-id="gorgon" data-letter="ג" data-cat="mythic" data-books="11" data-search="גורגונה גורגונה γοργώ γοργω  מפלצת אימתנית שראשה (ראש מדוזה) מאבן את המביט בו. בסוף שיר השאול נתקף אודיסאוס פחד שפרספונה תשלח אליו את ראש הגורגונה ונחפז לשוב לספינתו. גורגונה">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">גּוֹרְגוֹנָה</h3>
@@ -2791,7 +2814,7 @@
     <span class="letter-count" data-letter-count="ד">7 ערכים</span>
   </div>
   <div class="entries-grid">
-<article class="entry-card" id="entry-dolius" data-id="dolius" data-letter="ד" data-cat="ithaca" data-books="4" data-search="דוליוס דוליוס δολίος עבדה הזקן והנאמן של פנלופה, שקיבלה מאביה איקריוס ושהופקד על טיפוח מטעי הארמון והכרם. דוליוס">
+<article class="entry-card" id="entry-dolius" data-id="dolius" data-letter="ד" data-cat="ithaca" data-books="4" data-search="דוליוס דוליוס δολίος δολιοσ  עבדה הזקן והנאמן של פנלופה, שקיבלה מאביה איקריוס ושהופקד על טיפוח מטעי הארמון והכרם. דוליוס">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">דּוֹלִיוֹס</h3>
@@ -2812,7 +2835,7 @@
     <a class="entry-search-link" href="search.html?q=דוליוס">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-diomedes" data-id="diomedes" data-letter="ד" data-cat="heroes" data-books="3,4" data-search="דיומדס דיומדס διομήδης בן טידאוס ומלך ארגוס, מגדולי גיבורי ה״איליאדה״. שב מטרויה למולדתו במהירות ובשלום בזכות ציותו המהיר לאותות האלים. דיומדס טידאוס">
+<article class="entry-card" id="entry-diomedes" data-id="diomedes" data-letter="ד" data-cat="heroes" data-books="3,4" data-search="דיומדס דיומדס διομήδης διομηδησ  בן טידאוס ומלך ארגוס, מגדולי גיבורי ה״איליאדה״. שב מטרויה למולדתו במהירות ובשלום בזכות ציותו המהיר לאותות האלים. דיומדס טידאוס">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">דִּיוֹמֵדֵס</h3>
@@ -2833,7 +2856,7 @@
     <a class="entry-search-link" href="search.html?q=דיומדס">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-dionysus" data-id="dionysus" data-letter="ד" data-cat="gods" data-books="11" data-search="דיוניסוס דיוניסוס διόνυσος אל היין והשכרון; על פי עדותו קטלה ארטמיס את אריאדנה באי דיה. דיוניסוס">
+<article class="entry-card" id="entry-dionysus" data-id="dionysus" data-letter="ד" data-cat="gods" data-books="11" data-search="דיוניסוס דיוניסוס διόνυσος διονυσοσ  אל היין והשכרון; על פי עדותו קטלה ארטמיס את אריאדנה באי דיה. דיוניסוס">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">דִּיוֹנִיסוֹס</h3>
@@ -2854,7 +2877,7 @@
     <a class="entry-search-link" href="search.html?q=דיוניסוס">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-diocles" data-id="diocles" data-letter="ד" data-cat="hosts" data-books="3,15" data-search="דיוקלס דיוקלס διοκλῆς בן אורטילוכוס ונכד אל הנהר אלפאוס, שליט פראי. מארח בביתו את טלמאכוס ופיסיסטרטוס ללינת לילה בדרכם לספרטה. דיוקלס">
+<article class="entry-card" id="entry-diocles" data-id="diocles" data-letter="ד" data-cat="hosts" data-books="3,15" data-search="דיוקלס דיוקלס διοκλῆς διοκλησ  בן אורטילוכוס ונכד אל הנהר אלפאוס, שליט פראי. מארח בביתו את טלמאכוס ופיסיסטרטוס ללינת לילה בדרכם לספרטה. דיוקלס">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">דִּיוֹקְלֵס</h3>
@@ -2875,7 +2898,7 @@
     <a class="entry-search-link" href="search.html?q=דיוקלס">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-deiphobus" data-id="deiphobus" data-letter="ד" data-cat="heroes" data-books="4,8" data-search="דייפובוס דייפובוס δηΐφοβος בן פריאמוס ואחיו של פאריס, שנשא את הלנה לאחר מות אחיו. הקיף עמה את סוס העץ, ובעת חורבן טרויה הסתערו אודיסאוס ומנלאוס על היכלו בקרב קשה. דייפובוס דיפובוס">
+<article class="entry-card" id="entry-deiphobus" data-id="deiphobus" data-letter="ד" data-cat="heroes" data-books="4,8" data-search="דייפובוס דייפובוס δηΐφοβος δηιφοβοσ  בן פריאמוס ואחיו של פאריס, שנשא את הלנה לאחר מות אחיו. הקיף עמה את סוס העץ, ובעת חורבן טרויה הסתערו אודיסאוס ומנלאוס על היכלו בקרב קשה. דייפובוס דיפובוס">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">דֵּיִיפוֹבּוֹס</h3>
@@ -2896,7 +2919,7 @@
     <a class="entry-search-link" href="search.html?q=דייפובוס">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-demodocus" data-id="demodocus" data-letter="ד" data-cat="hosts" data-books="8,13" data-search="דמודוקוס דמודוקוס δημόδοκος פייטן החצר העיוור האהוב של הפאיאקים בסכריה, שהמוזה נטלה את מאור עיניו אך העניקה לו שירה אלוהית. שיריו על ריב אודיסאוס ואכילס ועל סוס העץ מביאים את אודיסאוס לידי דמעות ולחשיפת זהותו. דמודוקוס דימודוקוס">
+<article class="entry-card" id="entry-demodocus" data-id="demodocus" data-letter="ד" data-cat="hosts" data-books="8,13" data-search="דמודוקוס דמודוקוס δημόδοκος δημοδοκοσ  פייטן החצר העיוור האהוב של הפאיאקים בסכריה, שהמוזה נטלה את מאור עיניו אך העניקה לו שירה אלוהית. שיריו על ריב אודיסאוס ואכילס ועל סוס העץ מביאים את אודיסאוס לידי דמעות ולחשיפת זהותו. דמודוקוס דימודוקוס">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">דֵּמוֹדוֹקוֹס</h3>
@@ -2917,7 +2940,7 @@
     <a class="entry-search-link" href="search.html?q=דמודוקוס">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-demeter" data-id="demeter" data-letter="ד" data-cat="gods" data-books="5" data-search="דמטר דמטר δημήτηρ אלת הדגן והתבואה (״יפת־התלתלים״). אהבה את איאסיון עד שזאוס קטל אותו בברק. דמטר">
+<article class="entry-card" id="entry-demeter" data-id="demeter" data-letter="ד" data-cat="gods" data-books="5" data-search="דמטר דמטר δημήτηρ δημητηρ  אלת הדגן והתבואה (״יפת־התלתלים״). אהבה את איאסיון עד שזאוס קטל אותו בברק. דמטר">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">דֵמֵטֵר</h3>
@@ -2945,7 +2968,7 @@
     <span class="letter-count" data-letter-count="ה">15 ערכים</span>
   </div>
   <div class="entries-grid">
-<article class="entry-card" id="entry-hades" data-id="hades" data-letter="ה" data-cat="gods" data-books="4,6,9,10,11,12,14,15" data-search="האדס האדס ἅιδης אל השאול ושליט המתים, אחיהם של זאוס ופוסידון ובעלה של פרספונה. בהיכליו שוכנות רוחות המתים, ואליו נאלץ אודיסאוס להפליג כדי לדרוש בנביא טירסיאס. האדס">
+<article class="entry-card" id="entry-hades" data-id="hades" data-letter="ה" data-cat="gods" data-books="4,6,9,10,11,12,14,15" data-search="האדס האדס ἅιδης αιδησ  אל השאול ושליט המתים, אחיהם של זאוס ופוסידון ובעלה של פרספונה. בהיכליו שוכנות רוחות המתים, ואליו נאלץ אודיסאוס להפליג כדי לדרוש בנביא טירסיאס. האדס">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">הָאדֵס</h3>
@@ -2966,7 +2989,7 @@
     <a class="entry-search-link" href="search.html?q=האדס">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-hebe" data-id="hebe" data-letter="ה" data-cat="gods" data-books="11" data-search="הבה הבה ἥβη בת זאוס והרה, אלת הנעורים הנצחיים ובת זוגו האלוהית של הרקלס באולימפוס. הבה הבה">
+<article class="entry-card" id="entry-hebe" data-id="hebe" data-letter="ה" data-cat="gods" data-books="11" data-search="הבה הבה ἥβη ηβη  בת זאוס והרה, אלת הנעורים הנצחיים ובת זוגו האלוהית של הרקלס באולימפוס. הבה הבה">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">הֵבֵה</h3>
@@ -2987,7 +3010,7 @@
     <a class="entry-search-link" href="search.html?q=הבה">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-hylax" data-id="hylax" data-letter="ה" data-cat="hosts" data-books="14" data-search="הילאקס הילאקס ὕλαξ אביו של קסטור העשיר מכרתים ב״שקר הכרתי״ הגדול שממציא אודיסאוס באוזני אומיוס. הילאקס">
+<article class="entry-card" id="entry-hylax" data-id="hylax" data-letter="ה" data-cat="hosts" data-books="14" data-search="הילאקס הילאקס ὕλαξ υλαξ  אביו של קסטור העשיר מכרתים ב״שקר הכרתי״ הגדול שממציא אודיסאוס באוזני אומיוס. הילאקס">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">הִילָאקְס</h3>
@@ -3008,7 +3031,7 @@
     <a class="entry-search-link" href="search.html?q=הילאקס">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-hippotas" data-id="hippotas" data-letter="ה" data-cat="mythic" data-books="10" data-search="היפוטס היפוטס ἱππότης אביו של איולוס, שומר הרוחות באי איוליה. היפוטס">
+<article class="entry-card" id="entry-hippotas" data-id="hippotas" data-letter="ה" data-cat="mythic" data-books="10" data-search="היפוטס היפוטס ἱππότης ιπποτησ  אביו של איולוס, שומר הרוחות באי איוליה. היפוטס">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">הִיפּוֹטָס</h3>
@@ -3029,7 +3052,7 @@
     <a class="entry-search-link" href="search.html?q=היפוטס">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-hyperion" data-id="hyperion" data-letter="ה" data-cat="gods" data-books="1,12" data-search="היפריון היפריון ὑπερίων טיטאן קדום, אביו של הליוס (ולעיתים כינוי להליוס עצמו כ״הליוס היפריון״, השמש המהלך במרומים). היפריון">
+<article class="entry-card" id="entry-hyperion" data-id="hyperion" data-letter="ה" data-cat="gods" data-books="1,12" data-search="היפריון היפריון ὑπερίων υπεριων  טיטאן קדום, אביו של הליוס (ולעיתים כינוי להליוס עצמו כ״הליוס היפריון״, השמש המהלך במרומים). היפריון">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">הִיפֶּרְיוֹן</h3>
@@ -3050,7 +3073,7 @@
     <a class="entry-search-link" href="search.html?q=היפריון">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-helios" data-id="helios" data-letter="ה" data-cat="gods" data-books="1,8,10,11,12" data-search="הליוס הליוס ἥλιος אל השמש ״הצופה בכול ומאזין לכול״, אביהן של קירקה, פאתוסה ולמפטיה. בעל שבעת עדרי הבקר והצאן המקודשים באי תרינאקיה, שאכילתם בידי מלחי אודיסאוס הובילה לחורבן ספינתם בברק זאוס. הליוס הליוס">
+<article class="entry-card" id="entry-helios" data-id="helios" data-letter="ה" data-cat="gods" data-books="1,8,10,11,12" data-search="הליוס הליוס ἥλιος ηλιοσ  אל השמש ״הצופה בכול ומאזין לכול״, אביהן של קירקה, פאתוסה ולמפטיה. בעל שבעת עדרי הבקר והצאן המקודשים באי תרינאקיה, שאכילתם בידי מלחי אודיסאוס הובילה לחורבן ספינתם בברק זאוס. הליוס הליוס">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">הֵלִיוֹס</h3>
@@ -3071,7 +3094,7 @@
     <a class="entry-search-link" href="search.html?q=הליוס">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-halius" data-id="halius" data-letter="ה" data-cat="hosts" data-books="8" data-search="הליוס (בן־אלקינואוס) הליוס בן אלקינואוס ἅλιος אחד מבניו של אלקינואוס מלך הפאיאקים; מבצע עם אחיו לאודמס מחול כדור וירטואוזי בפני אודיסאוס. הליוס">
+<article class="entry-card" id="entry-halius" data-id="halius" data-letter="ה" data-cat="hosts" data-books="8" data-search="הליוס (בן־אלקינואוס) הליוס בן אלקינואוס ἅλιος αλιοσ  אחד מבניו של אלקינואוס מלך הפאיאקים; מבצע עם אחיו לאודמס מחול כדור וירטואוזי בפני אודיסאוס. הליוס">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">הָלִיוֹס (בֶּן־אַלְקִינוֹאוֹס)</h3>
@@ -3092,7 +3115,7 @@
     <a class="entry-search-link" href="search.html?q=הליוס">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-halitherses" data-id="halitherses" data-letter="ה" data-cat="ithaca" data-books="2" data-search="הליתרסס הליתרסס ἁλιθέρσης בן מסטור, זקן מכובד וחוזה במעוף העופות באיתקה וידיד נאמן של אודיסאוס. מפרש באספת העם את אות שני הנשרים ומנבא את שיבתו הקרובה של אודיסאוס ואת אבדון המחזרים. הליתרסס">
+<article class="entry-card" id="entry-halitherses" data-id="halitherses" data-letter="ה" data-cat="ithaca" data-books="2" data-search="הליתרסס הליתרסס ἁλιθέρσης αλιθερσησ  בן מסטור, זקן מכובד וחוזה במעוף העופות באיתקה וידיד נאמן של אודיסאוס. מפרש באספת העם את אות שני הנשרים ומנבא את שיבתו הקרובה של אודיסאוס ואת אבדון המחזרים. הליתרסס">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">הָלִיתֶרְסֵס</h3>
@@ -3113,7 +3136,7 @@
     <a class="entry-search-link" href="search.html?q=הליתרסס">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-helen" data-id="helen" data-letter="ה" data-cat="heroes" data-books="4,11,14,15" data-search="הלנה הלנה ἑλένη בת זאוס ולדה, אשת מנלאוס היפה בנשים שבגללה פרצה מלחמת טרויה. בשיר הרביעי היא יושבת שוב כמלכה בארמון ספרטה, מזהה ראשונה את טלמאכוס ומוזגת ליין סם שכחה מרפא ממצרים. הלנה">
+<article class="entry-card" id="entry-helen" data-id="helen" data-letter="ה" data-cat="heroes" data-books="4,11,14,15" data-search="הלנה הלנה ἑλένη ελενη  בת זאוס ולדה, אשת מנלאוס היפה בנשים שבגללה פרצה מלחמת טרויה. בשיר הרביעי היא יושבת שוב כמלכה בארמון ספרטה, מזהה ראשונה את טלמאכוס ומוזגת ליין סם שכחה מרפא ממצרים. הלנה">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">הֶלֶנָה</h3>
@@ -3134,7 +3157,7 @@
     <a class="entry-search-link" href="search.html?q=הלנה">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-hephaestus" data-id="hephaestus" data-letter="ה" data-cat="gods" data-books="4,6,7,8,15" data-search="הפיסטוס הפיסטוס ἥφαιστος אל האש והנפחות, יוצר כלבי הזהב והכסף בארמון אלקינואוס וכלי המתכת המופלאים. בשיר השמיני לוכד את אשתו אפרודיטה ואת מאהבה ארס ברשת פלאית מעשה ידיו. הפיסטוס הפייסטוס הפאיסטוס">
+<article class="entry-card" id="entry-hephaestus" data-id="hephaestus" data-letter="ה" data-cat="gods" data-books="4,6,7,8,15" data-search="הפיסטוס הפיסטוס ἥφαιστος ηφαιστοσ  אל האש והנפחות, יוצר כלבי הזהב והכסף בארמון אלקינואוס וכלי המתכת המופלאים. בשיר השמיני לוכד את אשתו אפרודיטה ואת מאהבה ארס ברשת פלאית מעשה ידיו. הפיסטוס הפייסטוס הפאיסטוס">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">הֵפַיְסְטוֹס</h3>
@@ -3155,7 +3178,7 @@
     <a class="entry-search-link" href="search.html?q=הפיסטוס">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-hera" data-id="hera" data-letter="ה" data-cat="gods" data-books="4,8,11,12,15" data-search="הרה הרה ἥρα מלכת האלים ואשת זאוס. מוזכרת כמי שהצילה את אגממנון בים, כמי שהגנה על יאסון במעבר הסלעים הנודדים, וכאמה של האלה הבה. הרה">
+<article class="entry-card" id="entry-hera" data-id="hera" data-letter="ה" data-cat="gods" data-books="4,8,11,12,15" data-search="הרה הרה ἥρα ηρα  מלכת האלים ואשת זאוס. מוזכרת כמי שהצילה את אגממנון בים, כמי שהגנה על יאסון במעבר הסלעים הנודדים, וכאמה של האלה הבה. הרה">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">הֵרָה</h3>
@@ -3176,7 +3199,7 @@
     <a class="entry-search-link" href="search.html?q=הרה">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-hermione" data-id="hermione" data-letter="ה" data-cat="hosts" data-books="4" data-search="הרמיונה הרמיונה ἑρμιόνη בתם היחידה של מנלאוס והלנה, המדומה ביופייה לאפרודיטה הזהובה. עם בואו של טלמאכוס לספרטה היא משיאה עצמה לנאופטולמוס בן אכילס. הרמיונה">
+<article class="entry-card" id="entry-hermione" data-id="hermione" data-letter="ה" data-cat="hosts" data-books="4" data-search="הרמיונה הרמיונה ἑρμιόνη ερμιονη  בתם היחידה של מנלאוס והלנה, המדומה ביופייה לאפרודיטה הזהובה. עם בואו של טלמאכוס לספרטה היא משיאה עצמה לנאופטולמוס בן אכילס. הרמיונה">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">הֶרְמִיוֹנָה</h3>
@@ -3197,7 +3220,7 @@
     <a class="entry-search-link" href="search.html?q=הרמיונה">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-hermes" data-id="hermes" data-letter="ה" data-cat="gods" data-books="1,5,7,8,10,11,12,14,15" data-search="הרמס הרמס ἑρμῆς שליח האלים (״קוטל־ארגוס״, ״בעל מטה־הזהב״). נשלח לאוגיגיה למסור לקליפסו את צו זאוס לשחרור אודיסאוס, ומופיע באי קירקה כעלם המעניק לאודיסאוס את עשב המולי להגנה מפני כישוף. הרמס הרמיס">
+<article class="entry-card" id="entry-hermes" data-id="hermes" data-letter="ה" data-cat="gods" data-books="1,5,7,8,10,11,12,14,15" data-search="הרמס הרמס ἑρμῆς ερμησ  שליח האלים (״קוטל־ארגוס״, ״בעל מטה־הזהב״). נשלח לאוגיגיה למסור לקליפסו את צו זאוס לשחרור אודיסאוס, ומופיע באי קירקה כעלם המעניק לאודיסאוס את עשב המולי להגנה מפני כישוף. הרמס הרמיס">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">הֶרְמֵס</h3>
@@ -3218,7 +3241,7 @@
     <a class="entry-search-link" href="search.html?q=הרמס">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-harpies" data-id="harpies" data-letter="ה" data-cat="mythic" data-books="14" data-search="הרפיות הרפיות ἅρπυιαι רוחות סערה מכונפות ו״חוטפות״ במיתולוגיה היוונית, המייצגות היעלמות מסתורית של אדם בלא קבר ובלא תהילה; אומיוס מקונן כי הן חטפו את אודיסאוס. הרפיות">
+<article class="entry-card" id="entry-harpies" data-id="harpies" data-letter="ה" data-cat="mythic" data-books="14" data-search="הרפיות הרפיות ἅρπυιαι αρπυιαι  רוחות סערה מכונפות ו״חוטפות״ במיתולוגיה היוונית, המייצגות היעלמות מסתורית של אדם בלא קבר ובלא תהילה; אומיוס מקונן כי הן חטפו את אודיסאוס. הרפיות">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">הָרְפִּיוֹת</h3>
@@ -3239,7 +3262,7 @@
     <a class="entry-search-link" href="search.html?q=הרפיות">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-heracles" data-id="heracles" data-letter="ה" data-cat="underworld" data-books="8,11" data-search="הרקלס הרקלס ἡρακλῆς בנם של זאוס ואלקמנה, גדול גיבורי קדם ובעל שנים־עשר המעללים. אודיסאוס פוגש בשאול את צל דמותו האימתנית בעוד הרקלס עצמו חוגג כאל באולימפוס לצד הבה. הרקלס הרקולס">
+<article class="entry-card" id="entry-heracles" data-id="heracles" data-letter="ה" data-cat="underworld" data-books="8,11" data-search="הרקלס הרקלס ἡρακλῆς ηρακλησ  בנם של זאוס ואלקמנה, גדול גיבורי קדם ובעל שנים־עשר המעללים. אודיסאוס פוגש בשאול את צל דמותו האימתנית בעוד הרקלס עצמו חוגג כאל באולימפוס לצד הבה. הרקלס הרקולס">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">הֶרַקְלֵס</h3>
@@ -3267,7 +3290,7 @@
     <span class="letter-count" data-letter-count="ז">3 ערכים</span>
   </div>
   <div class="entries-grid">
-<article class="entry-card" id="entry-zeus" data-id="zeus" data-letter="ז" data-cat="gods" data-books="1,2,3,4,5,6,7,8,9,10,11,12,13,14,15" data-search="זאוס זאוס ζεύς מלך האלים ואבי בני האדם (״בן־קרונוס״, ״אוסף־העננים״, ״שומר האורחים והמתחננים״). מנהל את מועצת האלים באולימפוס, מאשר את שיבת אודיסאוס ומשגר את הברק המשמיד את ספינת הרעים לאחר שחיטת פרות השמש. זאוס זיוס">
+<article class="entry-card" id="entry-zeus" data-id="zeus" data-letter="ז" data-cat="gods" data-books="1,2,3,4,5,6,7,8,9,10,11,12,13,14,15" data-search="זאוס זאוס ζεύς ζευσ  מלך האלים ואבי בני האדם (״בן־קרונוס״, ״אוסף־העננים״, ״שומר האורחים והמתחננים״). מנהל את מועצת האלים באולימפוס, מאשר את שיבת אודיסאוס ומשגר את הברק המשמיד את ספינת הרעים לאחר שחיטת פרות השמש. זאוס זיוס">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">זֵאוּס</h3>
@@ -3288,7 +3311,7 @@
     <a class="entry-search-link" href="search.html?q=זאוס">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-zephyrus" data-id="zephyrus" data-letter="ז" data-cat="gods" data-books="5,7,10,14" data-search="זפירוס זפירוס ζέφυρος רוח המערב; לעיתים נושבת בנעימות בגני אלקינואוס ובשדות האליזיון ומלווה את ספינות הגיבורים, ולעיתים מתלקחת בסערות פוסידון. זפירוס">
+<article class="entry-card" id="entry-zephyrus" data-id="zephyrus" data-letter="ז" data-cat="gods" data-books="5,7,10,14" data-search="זפירוס זפירוס ζέφυρος ζεφυροσ  רוח המערב; לעיתים נושבת בנעימות בגני אלקינואוס ובשדות האליזיון ומלווה את ספינות הגיבורים, ולעיתים מתלקחת בסערות פוסידון. זפירוס">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">זֵפִירוֹס</h3>
@@ -3309,7 +3332,7 @@
     <a class="entry-search-link" href="search.html?q=זפירוס">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-zethus" data-id="zethus" data-letter="ז" data-cat="underworld" data-books="11" data-search="זתוס זתוס ζῆθος בן זאוס ואנטיופה ואחיו התאום של אמפיון, ממייסדי תבי שבעת־השערים. זתוס">
+<article class="entry-card" id="entry-zethus" data-id="zethus" data-letter="ז" data-cat="underworld" data-books="11" data-search="זתוס זתוס ζῆθος ζηθοσ  בן זאוס ואנטיופה ואחיו התאום של אמפיון, ממייסדי תבי שבעת־השערים. זתוס">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">זֵתוֹס</h3>
@@ -3337,7 +3360,7 @@
     <span class="letter-count" data-letter-count="ח">1 ערכים</span>
   </div>
   <div class="entries-grid">
-<article class="entry-card" id="entry-graces" data-id="graces" data-letter="ח" data-cat="gods" data-books="6,8" data-search="חריטות (כריטות) חריטות χάριτες אלות החן, היופי והעדינות, בנות לווייתה של אפרודיטה בפאפוס, הרוחצות ומושחות אותה בשמן אלמוות. חריטות כריטות">
+<article class="entry-card" id="entry-graces" data-id="graces" data-letter="ח" data-cat="gods" data-books="6,8" data-search="חריטות (כריטות) חריטות χάριτες χαριτεσ  אלות החן, היופי והעדינות, בנות לווייתה של אפרודיטה בפאפוס, הרוחצות ומושחות אותה בשמן אלמוות. חריטות כריטות">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">חָרִיטוֹת (כָרִיטוֹת)</h3>
@@ -3365,7 +3388,7 @@
     <span class="letter-count" data-letter-count="ט">9 ערכים</span>
   </div>
   <div class="entries-grid">
-<article class="entry-card" id="entry-tityus" data-id="tityus" data-letter="ט" data-cat="underworld" data-books="7,11" data-search="טיטיוס טיטיוס τιτυός ענק בן גאיה שפגע באלה לטו בדרכה לפיתו. נענש בשאול בשכיבה מפותלת על פני תשע חלקות אדמה בעוד שני נשרים מנקרים ללא הרף את כבדו. טיטיוס">
+<article class="entry-card" id="entry-tityus" data-id="tityus" data-letter="ט" data-cat="underworld" data-books="7,11" data-search="טיטיוס טיטיוס τιτυός τιτυοσ  ענק בן גאיה שפגע באלה לטו בדרכה לפיתו. נענש בשאול בשכיבה מפותלת על פני תשע חלקות אדמה בעוד שני נשרים מנקרים ללא הרף את כבדו. טיטיוס">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">טִיטְיוֹס</h3>
@@ -3386,7 +3409,7 @@
     <a class="entry-search-link" href="search.html?q=טיטיוס">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-tyndareus" data-id="tyndareus" data-letter="ט" data-cat="underworld" data-books="11" data-search="טינדראוס טינדראוס τυνδάρεος מלך ספרטה הקדום, בעלה של לדה ואביהם הארצי של קסטור, פולידוקס, הלנה וקליטמנסטרה. טינדראוס">
+<article class="entry-card" id="entry-tyndareus" data-id="tyndareus" data-letter="ט" data-cat="underworld" data-books="11" data-search="טינדראוס טינדראוס τυνδάρεος τυνδαρεοσ  מלך ספרטה הקדום, בעלה של לדה ואביהם הארצי של קסטור, פולידוקס, הלנה וקליטמנסטרה. טינדראוס">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">טִינְדָּרֵאוֹס</h3>
@@ -3407,7 +3430,7 @@
     <a class="entry-search-link" href="search.html?q=טינדראוס">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-tyro" data-id="tyro" data-letter="ט" data-cat="underworld" data-books="2,11" data-search="טירו טירו τυρώ בת סלמונאוס ואשת קרתאוס, האישה הראשונה שרואה אודיסאוס בתהלוכת האימהות בשאול. פוסידון התאחד עמה בדמות אל הנהר אניפאוס והיא ילדה לו את פליאס ואת נלאוס. טירו">
+<article class="entry-card" id="entry-tyro" data-id="tyro" data-letter="ט" data-cat="underworld" data-books="2,11" data-search="טירו טירו τυρώ τυρω  בת סלמונאוס ואשת קרתאוס, האישה הראשונה שרואה אודיסאוס בתהלוכת האימהות בשאול. פוסידון התאחד עמה בדמות אל הנהר אניפאוס והיא ילדה לו את פליאס ואת נלאוס. טירו">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">טִירוֹ</h3>
@@ -3428,7 +3451,7 @@
     <a class="entry-search-link" href="search.html?q=טירו">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-teiresias" data-id="teiresias" data-letter="ט" data-cat="underworld" data-books="10,11,12" data-search="טירסיאס טירסיאס τειρεσίας הנביא העיוור מתבי, היחיד מבין המתים בשאול שפרספונה הותירה בו תבונה צלולה. נושא שרביט זהב ומגלה לאודיסאוס את תנאי השיבה, האזהרה מפני פרות השמש ונבואת מותו השלו לעת זקנה. טירסיאס תיירסיאס">
+<article class="entry-card" id="entry-teiresias" data-id="teiresias" data-letter="ט" data-cat="underworld" data-books="10,11,12" data-search="טירסיאס טירסיאס τειρεσίας τειρεσιασ  הנביא העיוור מתבי, היחיד מבין המתים בשאול שפרספונה הותירה בו תבונה צלולה. נושא שרביט זהב ומגלה לאודיסאוס את תנאי השיבה, האזהרה מפני פרות השמש ונבואת מותו השלו לעת זקנה. טירסיאס תיירסיאס">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">טֵירֶסִיאָס</h3>
@@ -3449,7 +3472,7 @@
     <a class="entry-search-link" href="search.html?q=טירסיאס">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-tithonus" data-id="tithonus" data-letter="ט" data-cat="mythic" data-books="5" data-search="טיתונוס טיתונוס τιθωνός בן זוגה של אאוס אלת השחר, שממיטתו היא עולה מדי בוקר להאיר את העולם. טיתונוס">
+<article class="entry-card" id="entry-tithonus" data-id="tithonus" data-letter="ט" data-cat="mythic" data-books="5" data-search="טיתונוס טיתונוס τιθωνός τιθωνοσ  בן זוגה של אאוס אלת השחר, שממיטתו היא עולה מדי בוקר להאיר את העולם. טיתונוס">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">טִיתוֹנוֹס</h3>
@@ -3470,7 +3493,7 @@
     <a class="entry-search-link" href="search.html?q=טיתונוס">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-telemachus" data-id="telemachus" data-letter="ט" data-cat="ithaca" data-books="1,2,3,4,5,11,13,14,15" data-search="טלמאכוס טלמאכוס τηλέμαχος בנם היחיד של אודיסאוס ופנלופה. בראשית האפוס הוא נער חסר אונים מול המחזרים, אך בהדרכת אתנה הוא מתבגר, מכנס את אספת איתקה ומפליג לפילוס ולספרטה לחפש ידיעות על אביו. טלמאכוס טלמכוס תלמאכוס">
+<article class="entry-card" id="entry-telemachus" data-id="telemachus" data-letter="ט" data-cat="ithaca" data-books="1,2,3,4,5,11,13,14,15" data-search="טלמאכוס טלמאכוס τηλέμαχος τηλεμαχοσ  בנם היחיד של אודיסאוס ופנלופה. בראשית האפוס הוא נער חסר אונים מול המחזרים, אך בהדרכת אתנה הוא מתבגר, מכנס את אספת איתקה ומפליג לפילוס ולספרטה לחפש ידיעות על אביו. טלמאכוס טלמכוס תלמאכוס">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">טֵלֵמָאכוֹס</h3>
@@ -3491,7 +3514,7 @@
     <a class="entry-search-link" href="search.html?q=טלמאכוס">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-telemus" data-id="telemus" data-letter="ט" data-cat="mythic" data-books="9" data-search="טלמוס טלמוס τήλεμος בן אורימוס, נביא שהזדקן בקרב הקיקלופים וחזה לפוליפמוס שיאבד את מאור עינו בידי אודיסאוס. טלמוס">
+<article class="entry-card" id="entry-telemus" data-id="telemus" data-letter="ט" data-cat="mythic" data-books="9" data-search="טלמוס טלמוס τήλεμος τηλεμοσ  בן אורימוס, נביא שהזדקן בקרב הקיקלופים וחזה לפוליפמוס שיאבד את מאור עינו בידי אודיסאוס. טלמוס">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">טֵלֶמוֹס</h3>
@@ -3512,7 +3535,7 @@
     <a class="entry-search-link" href="search.html?q=טלמוס">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-telephus" data-id="telephus" data-letter="ט" data-cat="heroes" data-books="11" data-search="טלפוס טלפוס τήλεφος מלך מיסיה ואביו של אוריפילוס שנפל בטרויה בידי נאופטולמוס. טלפוס">
+<article class="entry-card" id="entry-telephus" data-id="telephus" data-letter="ט" data-cat="heroes" data-books="11" data-search="טלפוס טלפוס τήλεφος τηλεφοσ  מלך מיסיה ואביו של אוריפילוס שנפל בטרויה בידי נאופטולמוס. טלפוס">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">טֵלֶפוֹס</h3>
@@ -3533,7 +3556,7 @@
     <a class="entry-search-link" href="search.html?q=טלפוס">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-tantalus" data-id="tantalus" data-letter="ט" data-cat="underworld" data-books="11" data-search="טנטלוס טנטלוס τάνταλος חוטא מיתי הנענש בשאול בייסורי צמא ורעב נצחיים: עומד בתוך אגם מים שמתחמק מפיו, ותחת עצי פרי שהרוח מרחיקה את ענפיהם בכל פעם שהוא מושיט אליהם יד. טנטלוס">
+<article class="entry-card" id="entry-tantalus" data-id="tantalus" data-letter="ט" data-cat="underworld" data-books="11" data-search="טנטלוס טנטלוס τάνταλος τανταλοσ  חוטא מיתי הנענש בשאול בייסורי צמא ורעב נצחיים: עומד בתוך אגם מים שמתחמק מפיו, ותחת עצי פרי שהרוח מרחיקה את ענפיהם בכל פעם שהוא מושיט אליהם יד. טנטלוס">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">טַנְטָלוֹס</h3>
@@ -3561,7 +3584,7 @@
     <span class="letter-count" data-letter-count="י">2 ערכים</span>
   </div>
   <div class="entries-grid">
-<article class="entry-card" id="entry-jason" data-id="jason" data-letter="י" data-cat="heroes" data-books="12" data-search="יאסון יאסון ἰάσων מנהיג הארגונאוטים ומפקד הספינה ״ארגו״, שהצליח לעבור בשלום בין הסלעים הנודדים (הפלנקטות) בזכות חיבתה של האלה הרה אליו. יאסון">
+<article class="entry-card" id="entry-jason" data-id="jason" data-letter="י" data-cat="heroes" data-books="12" data-search="יאסון יאסון ἰάσων ιασων  מנהיג הארגונאוטים ומפקד הספינה ״ארגו״, שהצליח לעבור בשלום בין הסלעים הנודדים (הפלנקטות) בזכות חיבתה של האלה הרה אליו. יאסון">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">יָאסוֹן</h3>
@@ -3582,7 +3605,7 @@
     <a class="entry-search-link" href="search.html?q=יאסון">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-iasus" data-id="iasus" data-letter="י" data-cat="underworld" data-books="11" data-search="יאסוס יאסוס ἴασος אביו של אמפיון מלך אורכומנוס וסבה של כלוריס אשת נלאוס. יאסוס">
+<article class="entry-card" id="entry-iasus" data-id="iasus" data-letter="י" data-cat="underworld" data-books="11" data-search="יאסוס יאסוס ἴασος ιασοσ  אביו של אמפיון מלך אורכומנוס וסבה של כלוריס אשת נלאוס. יאסוס">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">יָאסוֹס</h3>
@@ -3610,7 +3633,7 @@
     <span class="letter-count" data-letter-count="כ">3 ערכים</span>
   </div>
   <div class="entries-grid">
-<article class="entry-card" id="entry-chloris" data-id="chloris" data-letter="כ" data-cat="underworld" data-books="11" data-search="כלוריס כלוריס χλῶρις בת אמפיון מלך אורכומנוס ואשת נלאוס מלך פילוס. אמו של נסטור, כרומיוס, פריקלימנוס ובתם הנאווה פרו. כלוריס">
+<article class="entry-card" id="entry-chloris" data-id="chloris" data-letter="כ" data-cat="underworld" data-books="11" data-search="כלוריס כלוריס χλῶρις χλωρισ  בת אמפיון מלך אורכומנוס ואשת נלאוס מלך פילוס. אמו של נסטור, כרומיוס, פריקלימנוס ובתם הנאווה פרו. כלוריס">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">כְּלוֹרִיס</h3>
@@ -3631,7 +3654,7 @@
     <a class="entry-search-link" href="search.html?q=כלוריס">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-chromius" data-id="chromius" data-letter="כ" data-cat="underworld" data-books="11" data-search="כרומיוס כרומיוס χρόμιος אחד מבניהם של נלאוס וכלוריס ואחיו של נסטור. כרומיוס">
+<article class="entry-card" id="entry-chromius" data-id="chromius" data-letter="כ" data-cat="underworld" data-books="11" data-search="כרומיוס כרומיוס χρόμιος χρομιοσ  אחד מבניהם של נלאוס וכלוריס ואחיו של נסטור. כרומיוס">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">כְּרוֹמְיוֹס</h3>
@@ -3652,7 +3675,7 @@
     <a class="entry-search-link" href="search.html?q=כרומיוס">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-charybdis" data-id="charybdis" data-letter="כ" data-cat="mythic" data-books="12" data-search="כריבדיס כריבדיס χάρυβδις מפלצת ים אימתנית החיה תחת סלע ועץ תאנה במצר הצר מול סקילה. שואבת ופולטת את מי הים האפלים שלוש פעמים ביום; אודיסאוס ניצל ממנה בפעם השנייה כשהיתלה על עץ התאנה עד שנפלטו שרידי ספינתו. כריבדיס חריבדיס">
+<article class="entry-card" id="entry-charybdis" data-id="charybdis" data-letter="כ" data-cat="mythic" data-books="12" data-search="כריבדיס כריבדיס χάρυβδις χαρυβδισ  מפלצת ים אימתנית החיה תחת סלע ועץ תאנה במצר הצר מול סקילה. שואבת ופולטת את מי הים האפלים שלוש פעמים ביום; אודיסאוס ניצל ממנה בפעם השנייה כשהיתלה על עץ התאנה עד שנפלטו שרידי ספינתו. כריבדיס חריבדיס">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">כָרִיבְּדִיס</h3>
@@ -3680,7 +3703,7 @@
     <span class="letter-count" data-letter-count="ל">8 ערכים</span>
   </div>
   <div class="entries-grid">
-<article class="entry-card" id="entry-laodamas" data-id="laodamas" data-letter="ל" data-cat="hosts" data-books="7,8" data-search="לאודמס לאודמס λαοδάμας בנו האהוב של אלקינואוס מלך הפאיאקים ואלוף האגרוף. מפנה לאודיסאוס את כיסאו ליד המלך ומזמין אותו להשתתף במשחקים. לאודמס לאודאמאס">
+<article class="entry-card" id="entry-laodamas" data-id="laodamas" data-letter="ל" data-cat="hosts" data-books="7,8" data-search="לאודמס לאודמס λαοδάμας λαοδαμασ  בנו האהוב של אלקינואוס מלך הפאיאקים ואלוף האגרוף. מפנה לאודיסאוס את כיסאו ליד המלך ומזמין אותו להשתתף במשחקים. לאודמס לאודאמאס">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">לָאוֹדַמָס</h3>
@@ -3701,7 +3724,7 @@
     <a class="entry-search-link" href="search.html?q=לאודמס">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-laertes" data-id="laertes" data-letter="ל" data-cat="ithaca" data-books="1,2,4,5,8,9,10,11,12,13,14,15" data-search="לארטס לארטס λαέρτης מלך איתקה לשעבר, בן ארקיסיוס, בעלה של אנטיקליאה ואביו הזקן של אודיסאוס. פרש לחווה וכרם מרוחקים מתוך יגון על היעדר בנו, ולכבודו אורגת פנלופה את תכריך הקבורה. לארטס לארטיס לאארתס">
+<article class="entry-card" id="entry-laertes" data-id="laertes" data-letter="ל" data-cat="ithaca" data-books="1,2,4,5,8,9,10,11,12,13,14,15" data-search="לארטס לארטס λαέρτης λαερτησ  מלך איתקה לשעבר, בן ארקיסיוס, בעלה של אנטיקליאה ואביו הזקן של אודיסאוס. פרש לחווה וכרם מרוחקים מתוך יגון על היעדר בנו, ולכבודו אורגת פנלופה את תכריך הקבורה. לארטס לארטיס לאארתס">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">לָאֶרְטֵס</h3>
@@ -3722,7 +3745,7 @@
     <a class="entry-search-link" href="search.html?q=לארטס">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-laerces" data-id="laerces" data-letter="ל" data-cat="hosts" data-books="3" data-search="לארקס לארקס λαέρκης הצורף המיומן בפילוס שמזמין נסטור כדי לצפות בזהב את קרני הפרה המוקרבת לאתנה. לארקס">
+<article class="entry-card" id="entry-laerces" data-id="laerces" data-letter="ל" data-cat="hosts" data-books="3" data-search="לארקס לארקס λαέρκης λαερκησ  הצורף המיומן בפילוס שמזמין נסטור כדי לצפות בזהב את קרני הפרה המוקרבת לאתנה. לארקס">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">לָאֶרְקֵס</h3>
@@ -3743,7 +3766,7 @@
     <a class="entry-search-link" href="search.html?q=לארקס">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-leda" data-id="leda" data-letter="ל" data-cat="underworld" data-books="11" data-search="לדה לדה λήδα אשת טינדראוס ואמם של התאומים קסטור ופולידוקס (וכן של הלנה). אודיסאוס רואה אותה בשאול ומספר על זכותם המיוחדת של בניה לחיות ולמות לסירוגין. לדה">
+<article class="entry-card" id="entry-leda" data-id="leda" data-letter="ל" data-cat="underworld" data-books="11" data-search="לדה לדה λήδα ληδα  אשת טינדראוס ואמם של התאומים קסטור ופולידוקס (וכן של הלנה). אודיסאוס רואה אותה בשאול ומספר על זכותם המיוחדת של בניה לחיות ולמות לסירוגין. לדה">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">לֵדָה</h3>
@@ -3764,7 +3787,7 @@
     <a class="entry-search-link" href="search.html?q=לדה">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-leto" data-id="leto" data-letter="ל" data-cat="gods" data-books="6,11" data-search="לטו לטו λητώ טיטאנית ואמם של התאומים האלוהיים אפולון וארטמיס מזרע זאוס. הענק טיטיוס נענש בשאול על שפגע בכבודה. לטו">
+<article class="entry-card" id="entry-leto" data-id="leto" data-letter="ל" data-cat="gods" data-books="6,11" data-search="לטו לטו λητώ λητω  טיטאנית ואמם של התאומים האלוהיים אפולון וארטמיס מזרע זאוס. הענק טיטיוס נענש בשאול על שפגע בכבודה. לטו">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">לֵטוֹ</h3>
@@ -3785,7 +3808,7 @@
     <a class="entry-search-link" href="search.html?q=לטו">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-leiocritus" data-id="leiocritus" data-letter="ל" data-cat="ithaca" data-books="2" data-search="ליאוקריטוס ליאוקריטוס λειώκριτος בן אונור, אחד המחזרים החצופים הסותם בלעג את דברי מנטור ומפזר את אספת איתקה בשיר השני. ליאוקריטוס">
+<article class="entry-card" id="entry-leiocritus" data-id="leiocritus" data-letter="ל" data-cat="ithaca" data-books="2" data-search="ליאוקריטוס ליאוקריטוס λειώκριτος λειωκριτοσ  בן אונור, אחד המחזרים החצופים הסותם בלעג את דברי מנטור ומפזר את אספת איתקה בשיר השני. ליאוקריטוס">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">לֵיאוֹקְרִיטוֹס</h3>
@@ -3806,7 +3829,7 @@
     <a class="entry-search-link" href="search.html?q=ליאוקריטוס">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-lamus" data-id="lamus" data-letter="ל" data-cat="mythic" data-books="10" data-search="למוס למוס λάμος המייסד המיתי של טלפילוס, עיר הליסטריגונים בעלת השערים הרחוקים. למוס">
+<article class="entry-card" id="entry-lamus" data-id="lamus" data-letter="ל" data-cat="mythic" data-books="10" data-search="למוס למוס λάμος λαμοσ  המייסד המיתי של טלפילוס, עיר הליסטריגונים בעלת השערים הרחוקים. למוס">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">לָמוֹס</h3>
@@ -3827,7 +3850,7 @@
     <a class="entry-search-link" href="search.html?q=למוס">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-lampetia" data-id="lampetia" data-letter="ל" data-cat="mythic" data-books="12" data-search="למפטיה למפטיה λαμπετίη נימפה בת הליוס וניאירה, הרועה יחד עם אחותה פאתוסה את עדרי השמש באי תרינאקיה. היא הממהרת לבשר לאביה כי מלחי אודיסאוס שחטו את פרותיו. למפטיה">
+<article class="entry-card" id="entry-lampetia" data-id="lampetia" data-letter="ל" data-cat="mythic" data-books="12" data-search="למפטיה למפטיה λαμπετίη λαμπετιη  נימפה בת הליוס וניאירה, הרועה יחד עם אחותה פאתוסה את עדרי השמש באי תרינאקיה. היא הממהרת לבשר לאביה כי מלחי אודיסאוס שחטו את פרותיו. למפטיה">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">לַמְפֶּטְיָה</h3>
@@ -3855,7 +3878,7 @@
     <span class="letter-count" data-letter-count="מ">17 ערכים</span>
   </div>
   <div class="entries-grid">
-<article class="entry-card" id="entry-maia" data-id="maia" data-letter="מ" data-cat="gods" data-books="14" data-search="מאיה מאיה μαῖα נימפה בת הטיטאן אטלס ואמו של האל הרמס מזאוס; נזכרת בשיר הארבעה־עשר כשאומיוס מפריש מנת קודש לנימפות ולהרמס בן מאיה. מאיה">
+<article class="entry-card" id="entry-maia" data-id="maia" data-letter="מ" data-cat="gods" data-books="14" data-search="מאיה מאיה μαῖα μαια  נימפה בת הטיטאן אטלס ואמו של האל הרמס מזאוס; נזכרת בשיר הארבעה־עשר כשאומיוס מפריש מנת קודש לנימפות ולהרמס בן מאיה. מאיה">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">מָאיָה</h3>
@@ -3876,7 +3899,7 @@
     <a class="entry-search-link" href="search.html?q=מאיה">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-maera" data-id="maera" data-letter="מ" data-cat="underworld" data-books="11" data-search="מאירה מאירה μαῖρα אחת מנשות הקדם המופיעות בתהלוכת הנשים בשאול בשיר האחד־עשר. מאירה">
+<article class="entry-card" id="entry-maera" data-id="maera" data-letter="מ" data-cat="underworld" data-books="11" data-search="מאירה מאירה μαῖρα μαιρα  אחת מנשות הקדם המופיעות בתהלוכת הנשים בשאול בשיר האחד־עשר. מאירה">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">מַאירָה</h3>
@@ -3897,7 +3920,7 @@
     <a class="entry-search-link" href="search.html?q=מאירה">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-megapenthes" data-id="megapenthes" data-letter="מ" data-cat="hosts" data-books="4,15" data-search="מגפנתס מגפנתס μεγαπένθης בנו של מנלאוס משפחה (משמעות שמו: ״גדול־הצער״). עם הגעת טלמאכוס לספרטה נחגגת חתונתו עם בת אלקטור. מגפנתס">
+<article class="entry-card" id="entry-megapenthes" data-id="megapenthes" data-letter="מ" data-cat="hosts" data-books="4,15" data-search="מגפנתס מגפנתס μεγαπένθης μεγαπενθησ  בנו של מנלאוס משפחה (משמעות שמו: ״גדול־הצער״). עם הגעת טלמאכוס לספרטה נחגגת חתונתו עם בת אלקטור. מגפנתס">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">מֶגַפֶּנְתֵּס</h3>
@@ -3918,7 +3941,7 @@
     <a class="entry-search-link" href="search.html?q=מגפנתס">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-megara" data-id="megara" data-letter="מ" data-cat="underworld" data-books="11" data-search="מגרה מגרה μεγάρα בת קראון מלך תבי ואשתו הראשונה של הרקלס, שאודיסאוס רואה בשאול. מגרה">
+<article class="entry-card" id="entry-megara" data-id="megara" data-letter="מ" data-cat="underworld" data-books="11" data-search="מגרה מגרה μεγάρα μεγαρα  בת קראון מלך תבי ואשתו הראשונה של הרקלס, שאודיסאוס רואה בשאול. מגרה">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">מֶגָרָה</h3>
@@ -3939,7 +3962,7 @@
     <a class="entry-search-link" href="search.html?q=מגרה">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-medon" data-id="medon" data-letter="מ" data-cat="ithaca" data-books="4" data-search="מדון מדון μέδων הכרוז הנאמן בארמון אודיסאוס. אף שהוא מקובל על המחזרים, הוא מאזין בסתר למזימתם לרצוח את טלמאכוס וממהר להזהיר את פנלופה. מדון">
+<article class="entry-card" id="entry-medon" data-id="medon" data-letter="מ" data-cat="ithaca" data-books="4" data-search="מדון מדון μέδων μεδων  הכרוז הנאמן בארמון אודיסאוס. אף שהוא מקובל על המחזרים, הוא מאזין בסתר למזימתם לרצוח את טלמאכוס וממהר להזהיר את פנלופה. מדון">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">מֵדוֹן</h3>
@@ -3960,7 +3983,7 @@
     <a class="entry-search-link" href="search.html?q=מדון">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-muse" data-id="muse" data-letter="מ" data-cat="gods" data-books="1,8" data-search="מוזה מוזה μοῦσα אלת השירה וההשראה האפית, שאליה פונה הומרוס בשורה הראשונה של האודיסאה (״ספרי לי, מוזה, על האיש רב־התחבולות״) ואשר מעניקה לפייטן דמודוקוס את מתנת השירה. מוזה">
+<article class="entry-card" id="entry-muse" data-id="muse" data-letter="מ" data-cat="gods" data-books="1,8" data-search="מוזה מוזה μοῦσα μουσα  אלת השירה וההשראה האפית, שאליה פונה הומרוס בשורה הראשונה של האודיסאה (״ספרי לי, מוזה, על האיש רב־התחבולות״) ואשר מעניקה לפייטן דמודוקוס את מתנת השירה. מוזה">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">מוּזָה</h3>
@@ -3981,7 +4004,7 @@
     <a class="entry-search-link" href="search.html?q=מוזה">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-minos" data-id="minos" data-letter="מ" data-cat="underworld" data-books="11" data-search="מינוס מינוס μίνως בנו המהולל של זאוס, מלך כרתים הקדום ואביה של אריאדנה. בשאול הוא יושב אוחז שרביט זהב ושופט בין רוחות המתים. מינוס">
+<article class="entry-card" id="entry-minos" data-id="minos" data-letter="מ" data-cat="underworld" data-books="11" data-search="מינוס מינוס μίνως μινωσ  בנו המהולל של זאוס, מלך כרתים הקדום ואביה של אריאדנה. בשאול הוא יושב אוחז שרביט זהב ושופט בין רוחות המתים. מינוס">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">מִינוֹס</h3>
@@ -4002,7 +4025,7 @@
     <a class="entry-search-link" href="search.html?q=מינוס">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-melampus" data-id="melampus" data-letter="מ" data-cat="heroes" data-books="15" data-search="מלמפוס מלמפוס μελάμπους חוזה מפורסם מפילוס ואבי שושלת הנביאים בארגוס; נכלא שנה בידי פילקוס בנסותו להביא את פרותיו עבור אחיו, נקם בנלאוס וייסד את השושלת שממנה יצא תאוקלימנוס. מלמפוס">
+<article class="entry-card" id="entry-melampus" data-id="melampus" data-letter="מ" data-cat="heroes" data-books="15" data-search="מלמפוס מלמפוס μελάμπους μελαμπουσ  חוזה מפורסם מפילוס ואבי שושלת הנביאים בארגוס; נכלא שנה בידי פילקוס בנסותו להביא את פרותיו עבור אחיו, נקם בנלאוס וייסד את השושלת שממנה יצא תאוקלימנוס. מלמפוס">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">מֶלַמְפּוּס</h3>
@@ -4023,7 +4046,7 @@
     <a class="entry-search-link" href="search.html?q=מלמפוס">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-memnon" data-id="memnon" data-letter="מ" data-cat="heroes" data-books="11" data-search="ממנון ממנון μέμνων בן אאוס אלת השחר ומלך האתיופים, שהיה היפה שבלוחמי טרויה והרג בקרב את אנטילוכוס בן נסטור. ממנון">
+<article class="entry-card" id="entry-memnon" data-id="memnon" data-letter="מ" data-cat="heroes" data-books="11" data-search="ממנון ממנון μέμνων μεμνων  בן אאוס אלת השחר ומלך האתיופים, שהיה היפה שבלוחמי טרויה והרג בקרב את אנטילוכוס בן נסטור. ממנון">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">מֶמְנוֹן</h3>
@@ -4044,7 +4067,7 @@
     <a class="entry-search-link" href="search.html?q=ממנון">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-mentor" data-id="mentor" data-letter="מ" data-cat="ithaca" data-books="2,3,4" data-search="מנטור מנטור μέντωρ רעו הוותיק של אודיסאוס באיתקה, שאודיסאוס הפקיד בידיו את הבית בצאתו לטרויה. נוזף בעם באספה, ואתנה לובשת את דמותו כדי ללוות ולהדריך את טלמאכוס במסעו. מנטור מינטור">
+<article class="entry-card" id="entry-mentor" data-id="mentor" data-letter="מ" data-cat="ithaca" data-books="2,3,4" data-search="מנטור מנטור μέντωρ μεντωρ  רעו הוותיק של אודיסאוס באיתקה, שאודיסאוס הפקיד בידיו את הבית בצאתו לטרויה. נוזף בעם באספה, ואתנה לובשת את דמותו כדי ללוות ולהדריך את טלמאכוס במסעו. מנטור מינטור">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">מֶנְטוֹר</h3>
@@ -4065,7 +4088,7 @@
     <a class="entry-search-link" href="search.html?q=מנטור">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-mantius" data-id="mantius" data-letter="מ" data-cat="heroes" data-books="15" data-search="מנטיוס מנטיוס μάντιος בנו של החוזה מלמפוס בארגוס, אביהם של פוליפידס ושל קליטוס וסבו של החוזה תאוקלימנוס. מנטיוס">
+<article class="entry-card" id="entry-mantius" data-id="mantius" data-letter="מ" data-cat="heroes" data-books="15" data-search="מנטיוס מנטיוס μάντιος μαντιοσ  בנו של החוזה מלמפוס בארגוס, אביהם של פוליפידס ושל קליטוס וסבו של החוזה תאוקלימנוס. מנטיוס">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">מַנְטִיוֹס</h3>
@@ -4086,7 +4109,7 @@
     <a class="entry-search-link" href="search.html?q=מנטיוס">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-mentes" data-id="mentes" data-letter="מ" data-cat="hosts" data-books="1" data-search="מנטס מנטס μέντης בן אנכיאלוס ומושל שבט הטפים אוהבי־המשוטים, ידיד אביו של טלמאכוס. אתנה לובשת את דמותו בביקורה הראשון באיתקה כדי לעודד את טלמאכוס. מנטס מינטס">
+<article class="entry-card" id="entry-mentes" data-id="mentes" data-letter="מ" data-cat="hosts" data-books="1" data-search="מנטס מנטס μέντης μεντησ  בן אנכיאלוס ומושל שבט הטפים אוהבי־המשוטים, ידיד אביו של טלמאכוס. אתנה לובשת את דמותו בביקורה הראשון באיתקה כדי לעודד את טלמאכוס. מנטס מינטס">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">מֶנְטֵס</h3>
@@ -4107,7 +4130,7 @@
     <a class="entry-search-link" href="search.html?q=מנטס">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-menelaus" data-id="menelaus" data-letter="מ" data-cat="heroes" data-books="1,3,4,8,11,13,14,15" data-search="מנלאוס מנלאוס μενέλαος בן אטראוס, אחי אגממנון, מלך ספרטה ובעלה של הלנה. לאחר נדודים ארוכים במצרים ובמזרח שב לביתו, מארח את טלמאכוס בשיר הרביעי ומספר לו על מפגשו עם פרוטאוס ועל היות אודיסאוס חי אצל קליפסו. מנלאוס מנילאוס">
+<article class="entry-card" id="entry-menelaus" data-id="menelaus" data-letter="מ" data-cat="heroes" data-books="1,3,4,8,11,13,14,15" data-search="מנלאוס מנלאוס μενέλαος μενελαοσ  בן אטראוס, אחי אגממנון, מלך ספרטה ובעלה של הלנה. לאחר נדודים ארוכים במצרים ובמזרח שב לביתו, מארח את טלמאכוס בשיר הרביעי ומספר לו על מפגשו עם פרוטאוס ועל היות אודיסאוס חי אצל קליפסו. מנלאוס מנילאוס">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">מֶנֶלָאוֹס</h3>
@@ -4128,7 +4151,7 @@
     <a class="entry-search-link" href="search.html?q=מנלאוס">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-mesaulius" data-id="mesaulius" data-letter="מ" data-cat="ithaca" data-books="14" data-search="מסאוליוס מסאוליוס μεσαύλιος עבד שרכש אומיוס מכספו שלו מידי הטפיים בהעדר אודיסאוס; מחלק את הלחם ומסייע במשק המכלאות בשיר הארבעה־עשר. מסאוליוס">
+<article class="entry-card" id="entry-mesaulius" data-id="mesaulius" data-letter="מ" data-cat="ithaca" data-books="14" data-search="מסאוליוס מסאוליוס μεσαύλιος μεσαυλιοσ  עבד שרכש אומיוס מכספו שלו מידי הטפיים בהעדר אודיסאוס; מחלק את הלחם ומסייע במשק המכלאות בשיר הארבעה־עשר. מסאוליוס">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">מֶסַאוּלְיוֹס</h3>
@@ -4149,7 +4172,7 @@
     <a class="entry-search-link" href="search.html?q=מסאוליוס">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-mastor" data-id="mastor" data-letter="מ" data-cat="ithaca" data-books="2" data-search="מסטור מסטור μάστωρ אביו של הנביא והזקן המכובד הליתרסס מאיתקה. מסטור">
+<article class="entry-card" id="entry-mastor" data-id="mastor" data-letter="מ" data-cat="ithaca" data-books="2" data-search="מסטור מסטור μάστωρ μαστωρ  אביו של הנביא והזקן המכובד הליתרסס מאיתקה. מסטור">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">מַסְטוֹר</h3>
@@ -4170,7 +4193,7 @@
     <a class="entry-search-link" href="search.html?q=מסטור">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-maron" data-id="maron" data-letter="מ" data-cat="hosts" data-books="9" data-search="מרון מרון μάρων בן אואנתס, כוהן אפולון באיסמרוס שבקיקונים. משחס אודיסאוס על חייו וחיי משפחתו, העניק לו מרון מתנות יקרות ושנים־עשר כדי יין מתוק ועז — שבו השתמש אודיסאוס להשתכרות פוליפמוס. מרון">
+<article class="entry-card" id="entry-maron" data-id="maron" data-letter="מ" data-cat="hosts" data-books="9" data-search="מרון מרון μάρων μαρων  בן אואנתס, כוהן אפולון באיסמרוס שבקיקונים. משחס אודיסאוס על חייו וחיי משפחתו, העניק לו מרון מתנות יקרות ושנים־עשר כדי יין מתוק ועז — שבו השתמש אודיסאוס להשתכרות פוליפמוס. מרון">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">מָרוֹן</h3>
@@ -4191,7 +4214,7 @@
     <a class="entry-search-link" href="search.html?q=מרון">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-mermerus" data-id="mermerus" data-letter="מ" data-cat="hosts" data-books="1" data-search="מרמרוס מרמרוס μέρμερος אביו של אילוס מהעיר אפירה, המוזכר בזיכרונות מנטס על נעורי אודיסאוס. מרמרוס">
+<article class="entry-card" id="entry-mermerus" data-id="mermerus" data-letter="מ" data-cat="hosts" data-books="1" data-search="מרמרוס מרמרוס μέρμερος μερμεροσ  אביו של אילוס מהעיר אפירה, המוזכר בזיכרונות מנטס על נעורי אודיסאוס. מרמרוס">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">מֶרְמֶרוֹס</h3>
@@ -4219,7 +4242,7 @@
     <span class="letter-count" data-letter-count="נ">9 ערכים</span>
   </div>
   <div class="entries-grid">
-<article class="entry-card" id="entry-naubolus" data-id="naubolus" data-letter="נ" data-cat="hosts" data-books="8" data-search="נאובולוס נאובולוס ναύβολος אביו של האלוף הפאיאקי אוריאלוס. נאובולוס">
+<article class="entry-card" id="entry-naubolus" data-id="naubolus" data-letter="נ" data-cat="hosts" data-books="8" data-search="נאובולוס נאובולוס ναύβολος ναυβολοσ  אביו של האלוף הפאיאקי אוריאלוס. נאובולוס">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">נַאוּבּוֹלוֹס</h3>
@@ -4240,7 +4263,7 @@
     <a class="entry-search-link" href="search.html?q=נאובולוס">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-nauteus" data-id="nauteus" data-letter="נ" data-cat="hosts" data-books="8" data-search="נאוטאוס נאוטאוס ναυτεύς צעיר פאיאקי המתחרה במשחקי האתלטיקה בחצר אלקינואוס. נאוטאוס">
+<article class="entry-card" id="entry-nauteus" data-id="nauteus" data-letter="נ" data-cat="hosts" data-books="8" data-search="נאוטאוס נאוטאוס ναυτεύς ναυτευσ  צעיר פאיאקי המתחרה במשחקי האתלטיקה בחצר אלקינואוס. נאוטאוס">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">נַאוּטֵאוּס</h3>
@@ -4261,7 +4284,7 @@
     <a class="entry-search-link" href="search.html?q=נאוטאוס">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-nausicaa" data-id="nausicaa" data-letter="נ" data-cat="hosts" data-books="6,7,8" data-search="נאוסיקאה נאוסיקאה ναυσικάα נסיכת הפאיאקים, בתם התמה והנבונה של אלקינואוס וארטה. בהשראת חלום מאתנה יוצאת לכבס בנהר, מוצאת את אודיסאוס הניצול מן הים, מעניקה לו בגדים ומכוונת אותו אל ארמון הוריה. נאוסיקאה נאוסיקא נאוסיקה">
+<article class="entry-card" id="entry-nausicaa" data-id="nausicaa" data-letter="נ" data-cat="hosts" data-books="6,7,8" data-search="נאוסיקאה נאוסיקאה ναυσικάα ναυσικαα  נסיכת הפאיאקים, בתם התמה והנבונה של אלקינואוס וארטה. בהשראת חלום מאתנה יוצאת לכבס בנהר, מוצאת את אודיסאוס הניצול מן הים, מעניקה לו בגדים ומכוונת אותו אל ארמון הוריה. נאוסיקאה נאוסיקא נאוסיקה">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">נַאוּסִיקָאָה</h3>
@@ -4282,7 +4305,7 @@
     <a class="entry-search-link" href="search.html?q=נאוסיקאה">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-nausithous" data-id="nausithous" data-letter="נ" data-cat="hosts" data-books="6,7,8" data-search="נאוסיתואוס נאוסיתואוס ναυσίθοος בנם של פוסידון ופריבויה ואביו של המלך אלקינואוס. הוביל את הפאיאקים מהיפריה אל האי סכריה הרחק מן הקיקלופים, והוריש לבנו נבואה עתיקה על זעמו של פוסידון. נאוסיתואוס">
+<article class="entry-card" id="entry-nausithous" data-id="nausithous" data-letter="נ" data-cat="hosts" data-books="6,7,8" data-search="נאוסיתואוס נאוסיתואוס ναυσίθοος ναυσιθοοσ  בנם של פוסידון ופריבויה ואביו של המלך אלקינואוס. הוביל את הפאיאקים מהיפריה אל האי סכריה הרחק מן הקיקלופים, והוריש לבנו נבואה עתיקה על זעמו של פוסידון. נאוסיתואוס">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">נַאוּסִיתוֹאוֹס</h3>
@@ -4303,7 +4326,7 @@
     <a class="entry-search-link" href="search.html?q=נאוסיתואוס">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-neoptolemus" data-id="neoptolemus" data-letter="נ" data-cat="heroes" data-books="11" data-search="נאופטולמוס נאופטולמוס νεοπτόλεμος בנו הצעיר והאמיץ של אכילס, שאודיסאוס העלה מן האי סקירוס לטרויה לאחר מות אביו. הצטיין במועצה ובקרב, יצא מסוס העץ בלא פגע ונישא להרמיונה בת מנלאוס. נאופטולמוס">
+<article class="entry-card" id="entry-neoptolemus" data-id="neoptolemus" data-letter="נ" data-cat="heroes" data-books="11" data-search="נאופטולמוס נאופטולמוס νεοπτόλεμος νεοπτολεμοσ  בנו הצעיר והאמיץ של אכילס, שאודיסאוס העלה מן האי סקירוס לטרויה לאחר מות אביו. הצטיין במועצה ובקרב, יצא מסוס העץ בלא פגע ונישא להרמיונה בת מנלאוס. נאופטולמוס">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">נֶאוֹפְּטוֹלֶמוֹס</h3>
@@ -4324,7 +4347,7 @@
     <a class="entry-search-link" href="search.html?q=נאופטולמוס">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-noemon" data-id="noemon" data-letter="נ" data-cat="ithaca" data-books="2,4" data-search="נואמון נואמון νοήμων בן פרוניוס, אזרח נדיב מאיתקה שהשאיל לטלמאכוס (ולאתנה בדמותו) את ספינתו המהירה. בשיר הרביעי חושף בתמימותו את הפלגת טלמאכוס בפני אנטינואוס. נואמון">
+<article class="entry-card" id="entry-noemon" data-id="noemon" data-letter="נ" data-cat="ithaca" data-books="2,4" data-search="נואמון נואמון νοήμων νοημων  בן פרוניוס, אזרח נדיב מאיתקה שהשאיל לטלמאכוס (ולאתנה בדמותו) את ספינתו המהירה. בשיר הרביעי חושף בתמימותו את הפלגת טלמאכוס בפני אנטינואוס. נואמון">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">נוֹאֵמוֹן</h3>
@@ -4345,7 +4368,7 @@
     <a class="entry-search-link" href="search.html?q=נואמון">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-notus" data-id="notus" data-letter="נ" data-cat="gods" data-books="5" data-search="נוטוס נוטוס νότος רוח הדרום הסוערת, הנושבת במצוקת אודיסאוס מול פוסידון ומחזירה אותו לאחר טביעת ספינתו היישר אל כריבדיס. נוטוס">
+<article class="entry-card" id="entry-notus" data-id="notus" data-letter="נ" data-cat="gods" data-books="5" data-search="נוטוס נוטוס νότος νοτοσ  רוח הדרום הסוערת, הנושבת במצוקת אודיסאוס מול פוסידון ומחזירה אותו לאחר טביעת ספינתו היישר אל כריבדיס. נוטוס">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">נוֹטוֹס</h3>
@@ -4366,7 +4389,7 @@
     <a class="entry-search-link" href="search.html?q=נוטוס">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-neleus" data-id="neleus" data-letter="נ" data-cat="underworld" data-books="3,4,11,15" data-search="נלאוס נלאוס νηλεύς בנם של פוסידון וטירו, מייסד ומלך פילוס הקדום, בעלה של כלוריס ואביו של נסטור. נלאוס">
+<article class="entry-card" id="entry-neleus" data-id="neleus" data-letter="נ" data-cat="underworld" data-books="3,4,11,15" data-search="נלאוס נלאוס νηλεύς νηλευσ  בנם של פוסידון וטירו, מייסד ומלך פילוס הקדום, בעלה של כלוריס ואביו של נסטור. נלאוס">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">נֵלֵאוּס</h3>
@@ -4387,7 +4410,7 @@
     <a class="entry-search-link" href="search.html?q=נלאוס">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-nestor" data-id="nestor" data-letter="נ" data-cat="heroes" data-books="1,3,4,11,15" data-search="נסטור נסטור νέστωρ בן נלאוס, מלך פילוס החכם והזקן (״מאלף־הסוסים מגרניה״) שמלך שלושה דורות. מארח את טלמאכוס בשיר השלישי, מספר על חורבן טרויה ושיבת האכאים ושולח עמו את בנו פיסיסטרטוס לספרטה. נסטור ניסטור">
+<article class="entry-card" id="entry-nestor" data-id="nestor" data-letter="נ" data-cat="heroes" data-books="1,3,4,11,15" data-search="נסטור נסטור νέστωρ νεστωρ  בן נלאוס, מלך פילוס החכם והזקן (״מאלף־הסוסים מגרניה״) שמלך שלושה דורות. מארח את טלמאכוס בשיר השלישי, מספר על חורבן טרויה ושיבת האכאים ושולח עמו את בנו פיסיסטרטוס לספרטה. נסטור ניסטור">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">נֶסְטוֹר</h3>
@@ -4415,7 +4438,7 @@
     <span class="letter-count" data-letter-count="ס">5 ערכים</span>
   </div>
   <div class="entries-grid">
-<article class="entry-card" id="entry-stratios" data-id="stratios" data-letter="ס" data-cat="hosts" data-books="3" data-search="סטרטיוס סטרטיוס στρατίος אחד מבניו של נסטור מלך פילוס, המשתתף בטקס הזבח לאתנה. סטרטיוס">
+<article class="entry-card" id="entry-stratios" data-id="stratios" data-letter="ס" data-cat="hosts" data-books="3" data-search="סטרטיוס סטרטיוס στρατίος στρατιοσ  אחד מבניו של נסטור מלך פילוס, המשתתף בטקס הזבח לאתנה. סטרטיוס">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">סְטְרָטִיוֹס</h3>
@@ -4436,7 +4459,7 @@
     <a class="entry-search-link" href="search.html?q=סטרטיוס">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-sisyphus" data-id="sisyphus" data-letter="ס" data-cat="underworld" data-books="11" data-search="סיזיפוס סיזיפוס σίσυφος מלך קורינתוס הערמומי הנידון בשאול לעונש אינסופי: לגלגל סלע כבד במעלה הר, וברגע שהוא כמעט מגיע לפסגה מתגלגל הסלע בחזרה לתחתית. סיזיפוס">
+<article class="entry-card" id="entry-sisyphus" data-id="sisyphus" data-letter="ס" data-cat="underworld" data-books="11" data-search="סיזיפוס סיזיפוס σίσυφος σισυφοσ  מלך קורינתוס הערמומי הנידון בשאול לעונש אינסופי: לגלגל סלע כבד במעלה הר, וברגע שהוא כמעט מגיע לפסגה מתגלגל הסלע בחזרה לתחתית. סיזיפוס">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">סִיזִיפוֹס</h3>
@@ -4457,7 +4480,7 @@
     <a class="entry-search-link" href="search.html?q=סיזיפוס">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-sirens" data-id="sirens" data-letter="ס" data-cat="mythic" data-books="12" data-search="סירנות סירנות σειρῆνες ישויות מיתיות ששירתן המכשפת והיודעת־כול מושכת מלחים אל מותם על חוף עצמות. אודיסאוס אוטם בשעווה את אוזני רעיו ומצווה לקושרו לתורן כדי להאזין לשירתן ולשרוד. סירנות סירנה">
+<article class="entry-card" id="entry-sirens" data-id="sirens" data-letter="ס" data-cat="mythic" data-books="12" data-search="סירנות סירנות σειρῆνες σειρηνεσ  ישויות מיתיות ששירתן המכשפת והיודעת־כול מושכת מלחים אל מותם על חוף עצמות. אודיסאוס אוטם בשעווה את אוזני רעיו ומצווה לקושרו לתורן כדי להאזין לשירתן ולשרוד. סירנות סירנה">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">סִירֶנוֹת</h3>
@@ -4478,7 +4501,7 @@
     <a class="entry-search-link" href="search.html?q=סירנות">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-salmoneus" data-id="salmoneus" data-letter="ס" data-cat="underworld" data-books="11" data-search="סלמונאוס סלמונאוס σαλμωνεύς אביה של טירו, אשת קרתאוס ואמו של נלאוס. סלמונאוס">
+<article class="entry-card" id="entry-salmoneus" data-id="salmoneus" data-letter="ס" data-cat="underworld" data-books="11" data-search="סלמונאוס סלמונאוס σαλμωνεύς σαλμωνευσ  אביה של טירו, אשת קרתאוס ואמו של נלאוס. סלמונאוס">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">סַלְמוֹנֵאוּס</h3>
@@ -4499,7 +4522,7 @@
     <a class="entry-search-link" href="search.html?q=סלמונאוס">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-scylla" data-id="scylla" data-letter="ס" data-cat="mythic" data-books="12" data-search="סקילה סקילה σκύλλα מפלצת אלמותית בת קרטאיס, בעלת שישה ראשים ושתים־עשרה רגליים השוכנת במערה גבוהה מול כריבדיס. ברגע מעבר הספינה חוטפת וטורפת שישה מטובי רעיו של אודיסאוס. סקילה">
+<article class="entry-card" id="entry-scylla" data-id="scylla" data-letter="ס" data-cat="mythic" data-books="12" data-search="סקילה סקילה σκύλλα σκυλλα  מפלצת אלמותית בת קרטאיס, בעלת שישה ראשים ושתים־עשרה רגליים השוכנת במערה גבוהה מול כריבדיס. ברגע מעבר הספינה חוטפת וטורפת שישה מטובי רעיו של אודיסאוס. סקילה">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">סְקִילָה</h3>
@@ -4527,7 +4550,7 @@
     <span class="letter-count" data-letter-count="פ">39 ערכים</span>
   </div>
   <div class="entries-grid">
-<article class="entry-card" id="entry-paeeon" data-id="paeeon" data-letter="פ" data-cat="gods" data-books="4" data-search="פאייאון פאייאון παιήων רופא האלים באולימפוס, שעל זרעו מיוחסים רופאי מצרים המופלאים. פאייאון">
+<article class="entry-card" id="entry-paeeon" data-id="paeeon" data-letter="פ" data-cat="gods" data-books="4" data-search="פאייאון פאייאון παιήων παιηων  רופא האלים באולימפוס, שעל זרעו מיוחסים רופאי מצרים המופלאים. פאייאון">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">פַּאיֵיאוֹן</h3>
@@ -4548,7 +4571,7 @@
     <a class="entry-search-link" href="search.html?q=פאייאון">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-phaethusa" data-id="phaethusa" data-letter="פ" data-cat="mythic" data-books="12" data-search="פאתוסה פאתוסה φαέθουσα נימפה בת הליוס וניאירה (משמעות שמה: ״הזוהרת״), השומרת עם אחותה למפטיה על עדרי השמש באי תרינאקיה. פאתוסה">
+<article class="entry-card" id="entry-phaethusa" data-id="phaethusa" data-letter="פ" data-cat="mythic" data-books="12" data-search="פאתוסה פאתוסה φαέθουσα φαεθουσα  נימפה בת הליוס וניאירה (משמעות שמה: ״הזוהרת״), השומרת עם אחותה למפטיה על עדרי השמש באי תרינאקיה. פאתוסה">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">פָאתוּסָה</h3>
@@ -4569,7 +4592,7 @@
     <a class="entry-search-link" href="search.html?q=פאתוסה">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-phaedra" data-id="phaedra" data-letter="פ" data-cat="underworld" data-books="11" data-search="פדרה פדרה φαίδρα בת מינוס מלך כרתים ואשת תסאוס, הנזכרת בין רוחות הנשים בשיר האחד־עשר. פדרה">
+<article class="entry-card" id="entry-phaedra" data-id="phaedra" data-letter="פ" data-cat="underworld" data-books="11" data-search="פדרה פדרה φαίδρα φαιδρα  בת מינוס מלך כרתים ואשת תסאוס, הנזכרת בין רוחות הנשים בשיר האחד־עשר. פדרה">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">פֶדְרָה</h3>
@@ -4590,7 +4613,7 @@
     <a class="entry-search-link" href="search.html?q=פדרה">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-poeas" data-id="poeas" data-letter="פ" data-cat="heroes" data-books="3" data-search="פויאס פויאס ποίας אביו של הקשת האכאי המהולל פילוקטטס. פויאס">
+<article class="entry-card" id="entry-poeas" data-id="poeas" data-letter="פ" data-cat="heroes" data-books="3" data-search="פויאס פויאס ποίας ποιασ  אביו של הקשת האכאי המהולל פילוקטטס. פויאס">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">פּוֹיָאס</h3>
@@ -4611,7 +4634,7 @@
     <a class="entry-search-link" href="search.html?q=פויאס">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-polybus" data-id="polybus" data-letter="פ" data-cat="ithaca" data-books="1,2,4,8,15" data-search="פוליבוס פוליבוס πόλυβος שם המופיע אצל שתי דמויות: אביו של המחזר הבכיר אורימאכוס באיתקה, וכן עשיר מתבאי שבמצרים (בעלה של אלקנדרה) שאירח את מנלאוס והלנה; גם פאיאקי המכין כדור מחול נקרא בשם זה. פוליבוס">
+<article class="entry-card" id="entry-polybus" data-id="polybus" data-letter="פ" data-cat="ithaca" data-books="1,2,4,8,15" data-search="פוליבוס פוליבוס πόλυβος πολυβοσ  שם המופיע אצל שתי דמויות: אביו של המחזר הבכיר אורימאכוס באיתקה, וכן עשיר מתבאי שבמצרים (בעלה של אלקנדרה) שאירח את מנלאוס והלנה; גם פאיאקי המכין כדור מחול נקרא בשם זה. פוליבוס">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">פּוֹלִיבּוֹס</h3>
@@ -4632,7 +4655,7 @@
     <a class="entry-search-link" href="search.html?q=פוליבוס">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-polydeuces" data-id="polydeuces" data-letter="פ" data-cat="underworld" data-books="11" data-search="פולידוקס פולידוקס πολυδεύκης בנם של לדה וטינדראוס (אחד התאומים הדיוסקורים, לצד קסטור), אגרופן מהולל שקיבל מזאוס חיים ומוות לסירוגין עם אחיו. פולידוקס">
+<article class="entry-card" id="entry-polydeuces" data-id="polydeuces" data-letter="פ" data-cat="underworld" data-books="11" data-search="פולידוקס פולידוקס πολυδεύκης πολυδευκησ  בנם של לדה וטינדראוס (אחד התאומים הדיוסקורים, לצד קסטור), אגרופן מהולל שקיבל מזאוס חיים ומוות לסירוגין עם אחיו. פולידוקס">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">פּוֹלִידֶוּקֵס</h3>
@@ -4653,7 +4676,7 @@
     <a class="entry-search-link" href="search.html?q=פולידוקס">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-polydamna" data-id="polydamna" data-letter="פ" data-cat="hosts" data-books="4" data-search="פולידמנה פולידמנה πολύδαμνα אשת תון המצרי, שנתנה להלנה סמים ועשבי מרפא מופלאים ממצרים ובהם סם השכחה מן הצער. פולידמנה">
+<article class="entry-card" id="entry-polydamna" data-id="polydamna" data-letter="פ" data-cat="hosts" data-books="4" data-search="פולידמנה פולידמנה πολύδαμνα πολυδαμνα  אשת תון המצרי, שנתנה להלנה סמים ועשבי מרפא מופלאים ממצרים ובהם סם השכחה מן הצער. פולידמנה">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">פּוֹלִידַמְנָה</h3>
@@ -4674,7 +4697,7 @@
     <a class="entry-search-link" href="search.html?q=פולידמנה">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-polites" data-id="polites" data-letter="פ" data-cat="heroes" data-books="10" data-search="פוליטס פוליטס πολίτης היקר והאהוב ברעי אודיסאוס. באי קירקה הוא קורא אל האלה השרה על הנול ומוביל את חבריו פנימה אל מלכודת הכישוף. פוליטס">
+<article class="entry-card" id="entry-polites" data-id="polites" data-letter="פ" data-cat="heroes" data-books="10" data-search="פוליטס פוליטס πολίτης πολιτησ  היקר והאהוב ברעי אודיסאוס. באי קירקה הוא קורא אל האלה השרה על הנול ומוביל את חבריו פנימה אל מלכודת הכישוף. פוליטס">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">פּוֹלִיטֵס</h3>
@@ -4695,7 +4718,7 @@
     <a class="entry-search-link" href="search.html?q=פוליטס">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-polyneus" data-id="polyneus" data-letter="פ" data-cat="hosts" data-books="8" data-search="פולינאוס פולינאוס πολύνηος אביו של אמפיאלוס, אלוף הקפיצה בקרב הפאיאקים. פולינאוס">
+<article class="entry-card" id="entry-polyneus" data-id="polyneus" data-letter="פ" data-cat="hosts" data-books="8" data-search="פולינאוס פולינאוס πολύνηος πολυνηοσ  אביו של אמפיאלוס, אלוף הקפיצה בקרב הפאיאקים. פולינאוס">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">פּוֹלִינֵאוֹס</h3>
@@ -4716,7 +4739,7 @@
     <a class="entry-search-link" href="search.html?q=פולינאוס">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-polyphides" data-id="polyphides" data-letter="פ" data-cat="heroes" data-books="15" data-search="פוליפידס פוליפידס πολυφείδης בנו של מנטיוס ואביו של תאוקלימנוס; אפולון הפך אותו לטוב שבנביאי האדם אחרי מות אמפיאראוס, והוא עקר להיפרסיה ושם התנבא. פוליפידס">
+<article class="entry-card" id="entry-polyphides" data-id="polyphides" data-letter="פ" data-cat="heroes" data-books="15" data-search="פוליפידס פוליפידס πολυφείδης πολυφειδησ  בנו של מנטיוס ואביו של תאוקלימנוס; אפולון הפך אותו לטוב שבנביאי האדם אחרי מות אמפיאראוס, והוא עקר להיפרסיה ושם התנבא. פוליפידס">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">פּוֹלִיפֵידֵס</h3>
@@ -4737,7 +4760,7 @@
     <a class="entry-search-link" href="search.html?q=פוליפידס">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-polyphemus" data-id="polyphemus" data-letter="פ" data-cat="mythic" data-books="1,9" data-search="פוליפמוס פוליפמוס πολύφημος הקיקלופ הענק חד־העין, בנם של פוסידון ותואוסה. כלא את אודיסאוס ורעיו במערתו וטרף שישה מהם; לאחר שעוור בידי ״שום־איש״, הטיל קללה אל אביו פוסידון שרדפה את אודיסאוס שנים ארוכות. פוליפמוס פוליפימוס">
+<article class="entry-card" id="entry-polyphemus" data-id="polyphemus" data-letter="פ" data-cat="mythic" data-books="1,9" data-search="פוליפמוס פוליפמוס πολύφημος πολυφημοσ  הקיקלופ הענק חד־העין, בנם של פוסידון ותואוסה. כלא את אודיסאוס ורעיו במערתו וטרף שישה מהם; לאחר שעוור בידי ״שום־איש״, הטיל קללה אל אביו פוסידון שרדפה את אודיסאוס שנים ארוכות. פוליפמוס פוליפימוס">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">פּוֹלִיפֶּמוֹס</h3>
@@ -4758,7 +4781,7 @@
     <a class="entry-search-link" href="search.html?q=פוליפמוס">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-polycaste" data-id="polycaste" data-letter="פ" data-cat="hosts" data-books="3" data-search="פוליקסטה פוליקסטה πολυκάστη בתו הצעירה והיפה של נסטור מלך פילוס, הרוחצת ומושחת בשמן את טלמאכוס כמיטב נימוסי האירוח ההומריים. פוליקסטה">
+<article class="entry-card" id="entry-polycaste" data-id="polycaste" data-letter="פ" data-cat="hosts" data-books="3" data-search="פוליקסטה פוליקסטה πολυκάστη πολυκαστη  בתו הצעירה והיפה של נסטור מלך פילוס, הרוחצת ומושחת בשמן את טלמאכוס כמיטב נימוסי האירוח ההומריים. פוליקסטה">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">פּוֹלִיקַסְטָה</h3>
@@ -4779,7 +4802,7 @@
     <a class="entry-search-link" href="search.html?q=פוליקסטה">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-ponteus" data-id="ponteus" data-letter="פ" data-cat="hosts" data-books="8" data-search="פונטאוס פונטאוס ποντεύς אציל פאיאקי צעיר שהתחרה במשחקי האתלטיקה בסכריה. פונטאוס">
+<article class="entry-card" id="entry-ponteus" data-id="ponteus" data-letter="פ" data-cat="hosts" data-books="8" data-search="פונטאוס פונטאוס ποντεύς ποντευσ  אציל פאיאקי צעיר שהתחרה במשחקי האתלטיקה בסכריה. פונטאוס">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">פּוֹנְטֵאוּס</h3>
@@ -4800,7 +4823,7 @@
     <a class="entry-search-link" href="search.html?q=פונטאוס">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-pontonous" data-id="pontonous" data-letter="פ" data-cat="hosts" data-books="7,8,13" data-search="פונטונואוס פונטונואוס ποντόνοος הכרוז הנאמן של חצר המלך אלקינואוס בסכריה, המוזג יין לנסכים ומוליך בעדינות את הפייטן העיוור דמודוקוס. פונטונואוס">
+<article class="entry-card" id="entry-pontonous" data-id="pontonous" data-letter="פ" data-cat="hosts" data-books="7,8,13" data-search="פונטונואוס פונטונואוס ποντόνοος ποντονοοσ  הכרוז הנאמן של חצר המלך אלקינואוס בסכריה, המוזג יין לנסכים ומוליך בעדינות את הפייטן העיוור דמודוקוס. פונטונואוס">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">פּוֹנְטוֹנוֹאוֹס</h3>
@@ -4821,7 +4844,7 @@
     <a class="entry-search-link" href="search.html?q=פונטונואוס">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-poseidon" data-id="poseidon" data-letter="פ" data-cat="gods" data-books="1,3,4,5,6,7,8,9,11,13" data-search="פוסידון פוסידון ποσειδῶν אל הים ו״מרעיד־הארץ״, אחיו של זאוס ואבי הקיקלופ פוליפמוס. רודף את אודיסאוס בזעם על עיוור בנו, מנפץ את רפסודתו בסערה והופך לאבן את ספינת הפאיאקים שהשיבוהו לאיתקה. פוסידון פוסיידון">
+<article class="entry-card" id="entry-poseidon" data-id="poseidon" data-letter="פ" data-cat="gods" data-books="1,3,4,5,6,7,8,9,11,13" data-search="פוסידון פוסידון ποσειδῶν ποσειδων  אל הים ו״מרעיד־הארץ״, אחיו של זאוס ואבי הקיקלופ פוליפמוס. רודף את אודיסאוס בזעם על עיוור בנו, מנפץ את רפסודתו בסערה והופך לאבן את ספינת הפאיאקים שהשיבוהו לאיתקה. פוסידון פוסיידון">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">פּוֹסֵידוֹן</h3>
@@ -4842,7 +4865,7 @@
     <a class="entry-search-link" href="search.html?q=פוסידון">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-phorcys" data-id="phorcys" data-letter="פ" data-cat="gods" data-books="1,13" data-search="פורקיס פורקיס φόρκυς אל ים קדום (״זקן הים״), אביה של תואוסה וסבו של פוליפמוס. על שמו קרוי נמל פורקיס באיתקה, שבו מנחיתים הפאיאקים את אודיסאוס הישן. פורקיס">
+<article class="entry-card" id="entry-phorcys" data-id="phorcys" data-letter="פ" data-cat="gods" data-books="1,13" data-search="פורקיס פורקיס φόρκυς φορκυσ  אל ים קדום (״זקן הים״), אביה של תואוסה וסבו של פוליפמוס. על שמו קרוי נמל פורקיס באיתקה, שבו מנחיתים הפאיאקים את אודיסאוס הישן. פורקיס">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">פּוֹרְקִיס</h3>
@@ -4863,7 +4886,7 @@
     <a class="entry-search-link" href="search.html?q=פורקיס">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-patroclus" data-id="patroclus" data-letter="פ" data-cat="heroes" data-books="3,11" data-search="פטרוקלוס פטרוקלוס πάτροκλος רעו האהוב של אכילס שנפל בשדה טרויה. צלו מלווה את אכילס גם בשאול. פטרוקלוס">
+<article class="entry-card" id="entry-patroclus" data-id="patroclus" data-letter="פ" data-cat="heroes" data-books="3,11" data-search="פטרוקלוס פטרוקלוס πάτροκλος πατροκλοσ  רעו האהוב של אכילס שנפל בשדה טרויה. צלו מלווה את אכילס גם בשאול. פטרוקלוס">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">פָּטְרוֹקְלוֹס</h3>
@@ -4884,7 +4907,7 @@
     <a class="entry-search-link" href="search.html?q=פטרוקלוס">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-pheidon" data-id="pheidon" data-letter="פ" data-cat="hosts" data-books="14" data-search="פידון פידון φείδων מלך התספרוטים הנדיב ב״שקר הכרתי״ הגדול של אודיסאוס, שלפי הבדיה אירח הן את הנודד והן את אודיסאוס עצמו בדרכו אל אורקל דודונה. פידון">
+<article class="entry-card" id="entry-pheidon" data-id="pheidon" data-letter="פ" data-cat="hosts" data-books="14" data-search="פידון פידון φείδων φειδων  מלך התספרוטים הנדיב ב״שקר הכרתי״ הגדול של אודיסאוס, שלפי הבדיה אירח הן את הנודד והן את אודיסאוס עצמו בדרכו אל אורקל דודונה. פידון">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">פֵידוֹן</h3>
@@ -4905,7 +4928,7 @@
     <a class="entry-search-link" href="search.html?q=פידון">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-pheydimus" data-id="pheydimus" data-letter="פ" data-cat="hosts" data-books="4,15" data-search="פידימוס פידימוס φαίδιμος מלך הצידונים שאירח את מנלאוס בנדודיו והעניק לו אגן ערבוב מכסף עם שפת זהב, מעשה ידי הפיסטוס. פידימוס">
+<article class="entry-card" id="entry-pheydimus" data-id="pheydimus" data-letter="פ" data-cat="hosts" data-books="4,15" data-search="פידימוס פידימוס φαίδιμος φαιδιμοσ  מלך הצידונים שאירח את מנלאוס בנדודיו והעניק לו אגן ערבוב מכסף עם שפת זהב, מעשה ידי הפיסטוס. פידימוס">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">פַיְדִימוֹס</h3>
@@ -4926,7 +4949,7 @@
     <a class="entry-search-link" href="search.html?q=פידימוס">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-philoctetes" data-id="philoctetes" data-letter="פ" data-cat="heroes" data-books="3,8" data-search="פילוקטטס פילוקטטס φιλοκτήτης בן פויאס והקשת המהולל ביותר מבין האכאים בטרויה (שאפילו אודיסאוס מכיר בעליונותו בקשת). שב לביתו בשלום לאחר המלחמה. פילוקטטס">
+<article class="entry-card" id="entry-philoctetes" data-id="philoctetes" data-letter="פ" data-cat="heroes" data-books="3,8" data-search="פילוקטטס פילוקטטס φιλοκτήτης φιλοκτητησ  בן פויאס והקשת המהולל ביותר מבין האכאים בטרויה (שאפילו אודיסאוס מכיר בעליונותו בקשת). שב לביתו בשלום לאחר המלחמה. פילוקטטס">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">פִילוֹקְטֵטֵס</h3>
@@ -4947,7 +4970,7 @@
     <a class="entry-search-link" href="search.html?q=פילוקטטס">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-phylacus" data-id="phylacus" data-letter="פ" data-cat="heroes" data-books="15" data-search="פילקוס פילקוס φύλακος מלך פילקה שבתסליה ובעל עדר הפרות שאסר את החוזה מלמפוס בכבלים קשים בהיכלו שנה תמימה. פילקוס">
+<article class="entry-card" id="entry-phylacus" data-id="phylacus" data-letter="פ" data-cat="heroes" data-books="15" data-search="פילקוס פילקוס φύλακος φυλακοσ  מלך פילקה שבתסליה ובעל עדר הפרות שאסר את החוזה מלמפוס בכבלים קשים בהיכלו שנה תמימה. פילקוס">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">פִילָקוֹס</h3>
@@ -4968,7 +4991,7 @@
     <a class="entry-search-link" href="search.html?q=פילקוס">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-peisistratus" data-id="peisistratus" data-letter="פ" data-cat="hosts" data-books="3,4,15" data-search="פיסיסטרטוס פיסיסטרטוס πεισίστρατος בנו הצעיר והנבון של נסטור מלך פילוס. מקבל את פני טלמאכוס בחמימות ונוהג עמו במרכבה כל הדרך אל ארמון מנלאוס בספרטה. פיסיסטרטוס פייסיסטרטוס">
+<article class="entry-card" id="entry-peisistratus" data-id="peisistratus" data-letter="פ" data-cat="hosts" data-books="3,4,15" data-search="פיסיסטרטוס פיסיסטרטוס πεισίστρατος πεισιστρατοσ  בנו הצעיר והנבון של נסטור מלך פילוס. מקבל את פני טלמאכוס בחמימות ונוהג עמו במרכבה כל הדרך אל ארמון מנלאוס בספרטה. פיסיסטרטוס פייסיסטרטוס">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">פֵּיסִיסְטְרָטוֹס</h3>
@@ -4989,7 +5012,7 @@
     <a class="entry-search-link" href="search.html?q=פיסיסטרטוס">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-piraeus" data-id="piraeus" data-letter="פ" data-cat="ithaca" data-books="15" data-search="פיריאוס (בן קליטיוס) פיראיוס πείραιος κλυτίδης הנאמן ברעיו של טלמאכוס שהפליגו עמו לפילוס; עם הנחיתה באיתקה מפקיד טלמאכוס בידיו את אירוח החוזה תאוקלימנוס. פיראיוס פיריאוס">
+<article class="entry-card" id="entry-piraeus" data-id="piraeus" data-letter="פ" data-cat="ithaca" data-books="15" data-search="פיריאוס (בן קליטיוס) פיראיוס πείραιος κλυτίδης πειραιοσ κλυτιδησ  הנאמן ברעיו של טלמאכוס שהפליגו עמו לפילוס; עם הנחיתה באיתקה מפקיד טלמאכוס בידיו את אירוח החוזה תאוקלימנוס. פיראיוס פיריאוס">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">פֵּירַיאוֹס (בֶּן קְלִיטִיוֹס)</h3>
@@ -5010,7 +5033,7 @@
     <a class="entry-search-link" href="search.html?q=פיראיוס">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-peirithous" data-id="peirithous" data-letter="פ" data-cat="underworld" data-books="11" data-search="פיריתואוס פיריתואוס πειρίθοος מלך הלפיתים ורעו הקרוב של תסאוס, שנכלא עמו בשאול לאחר שניסו לחטוף את פרספונה. פיריתואוס">
+<article class="entry-card" id="entry-peirithous" data-id="peirithous" data-letter="פ" data-cat="underworld" data-books="11" data-search="פיריתואוס פיריתואוס πειρίθοος πειριθοοσ  מלך הלפיתים ורעו הקרוב של תסאוס, שנכלא עמו בשאול לאחר שניסו לחטוף את פרספונה. פיריתואוס">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">פֵּירִיתוֹאוֹס</h3>
@@ -5031,7 +5054,7 @@
     <a class="entry-search-link" href="search.html?q=פיריתואוס">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-peleus" data-id="peleus" data-letter="פ" data-cat="heroes" data-books="5,8,11" data-search="פלאוס פלאוס πηλεύς מלך המירמידונים ואביו הזקן של אכילס. בשאול שואל אכילס בדאגה על גורלו ומצב כבודו בזקנתו. פלאוס">
+<article class="entry-card" id="entry-peleus" data-id="peleus" data-letter="פ" data-cat="heroes" data-books="5,8,11" data-search="פלאוס פלאוס πηλεύς πηλευσ  מלך המירמידונים ואביו הזקן של אכילס. בשאול שואל אכילס בדאגה על גורלו ומצב כבודו בזקנתו. פלאוס">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">פֵּלֵאוּס</h3>
@@ -5052,7 +5075,7 @@
     <a class="entry-search-link" href="search.html?q=פלאוס">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-pelias" data-id="pelias" data-letter="פ" data-cat="underworld" data-books="11" data-search="פליאס פליאס πελίας בנם של פוסידון וטירו ואחיו התאום של נלאוס, שמלך ביולקוס רחבת־המחולות. פליאס">
+<article class="entry-card" id="entry-pelias" data-id="pelias" data-letter="פ" data-cat="underworld" data-books="11" data-search="פליאס פליאס πελίας πελιασ  בנם של פוסידון וטירו ואחיו התאום של נלאוס, שמלך ביולקוס רחבת־המחולות. פליאס">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">פֶּלִיאָס</h3>
@@ -5073,7 +5096,7 @@
     <a class="entry-search-link" href="search.html?q=פליאס">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-phemius" data-id="phemius" data-letter="פ" data-cat="ithaca" data-books="1" data-search="פמיוס פמיוס φήμιος פייטן הארמון באיתקה, בן טרפיוס, הנאלץ לשיר בפני המחזרים בכפייה. שירתו על שיבתם המרה של האכאים מביאה את פנלופה לידי דמעות. פמיוס פימיוס">
+<article class="entry-card" id="entry-phemius" data-id="phemius" data-letter="פ" data-cat="ithaca" data-books="1" data-search="פמיוס פמיוס φήμιος φημιοσ  פייטן הארמון באיתקה, בן טרפיוס, הנאלץ לשיר בפני המחזרים בכפייה. שירתו על שיבתם המרה של האכאים מביאה את פנלופה לידי דמעות. פמיוס פימיוס">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">פֵמִיוֹס</h3>
@@ -5094,7 +5117,7 @@
     <a class="entry-search-link" href="search.html?q=פמיוס">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-penelope" data-id="penelope" data-letter="פ" data-cat="ithaca" data-books="1,2,4,5,11,13,14,15" data-search="פנלופה פנלופה πηνελόπεια בת איקריוס, אשת אודיסאוס ואמו של טלמאכוס. שומרת על נאמנותה לבעלה עשרים שנה ודוחה את המחזרים באמצעות תחבולת אריגת התכריך ללארטס ופרימתו בכל לילה. פנלופה פנלופי פינלופה">
+<article class="entry-card" id="entry-penelope" data-id="penelope" data-letter="פ" data-cat="ithaca" data-books="1,2,4,5,11,13,14,15" data-search="פנלופה פנלופה πηνελόπεια πηνελοπεια  בת איקריוס, אשת אודיסאוס ואמו של טלמאכוס. שומרת על נאמנותה לבעלה עשרים שנה ודוחה את המחזרים באמצעות תחבולת אריגת התכריך ללארטס ופרימתו בכל לילה. פנלופה פנלופי פינלופה">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">פֶּנֶלוֹפָּה</h3>
@@ -5115,7 +5138,7 @@
     <a class="entry-search-link" href="search.html?q=פנלופה">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-proteus" data-id="proteus" data-letter="פ" data-cat="mythic" data-books="4" data-search="פרוטאוס פרוטאוס πρωτεύς ״זקן הים״ האמיתי ומשרת פוסידון, אביה של אידותאה, היכול לשנות את צורתו לאריה, לנחש, למים ולאש. לאחר שמנלאוס לוכד אותו בעזרת בתו, הוא מגלה לו את גורל איאס, אגממנון ואודיסאוס. פרוטאוס פרוטיאוס">
+<article class="entry-card" id="entry-proteus" data-id="proteus" data-letter="פ" data-cat="mythic" data-books="4" data-search="פרוטאוס פרוטאוס πρωτεύς πρωτευσ  ״זקן הים״ האמיתי ומשרת פוסידון, אביה של אידותאה, היכול לשנות את צורתו לאריה, לנחש, למים ולאש. לאחר שמנלאוס לוכד אותו בעזרת בתו, הוא מגלה לו את גורל איאס, אגממנון ואודיסאוס. פרוטאוס פרוטיאוס">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">פְּרוֹטֵאוֹס</h3>
@@ -5136,7 +5159,7 @@
     <a class="entry-search-link" href="search.html?q=פרוטאוס">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-phronius" data-id="phronius" data-letter="פ" data-cat="ithaca" data-books="2,4" data-search="פרוניוס פרוניוס φρόνιος אביו של נואמון, שהשאיל לטלמאכוס את ספינתו המהירה. פרוניוס">
+<article class="entry-card" id="entry-phronius" data-id="phronius" data-letter="פ" data-cat="ithaca" data-books="2,4" data-search="פרוניוס פרוניוס φρόνιος φρονιοσ  אביו של נואמון, שהשאיל לטלמאכוס את ספינתו המהירה. פרוניוס">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">פְרוֹנִיוֹס</h3>
@@ -5157,7 +5180,7 @@
     <a class="entry-search-link" href="search.html?q=פרוניוס">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-procris" data-id="procris" data-letter="פ" data-cat="underworld" data-books="11" data-search="פרוקריס פרוקריס πρόκρις אחת מנשות הקדם האצילות שרואה אודיסאוס בשאול לצד פדרה ואריאדנה. פרוקריס">
+<article class="entry-card" id="entry-procris" data-id="procris" data-letter="פ" data-cat="underworld" data-books="11" data-search="פרוקריס פרוקריס πρόκρις προκρισ  אחת מנשות הקדם האצילות שרואה אודיסאוס בשאול לצד פדרה ואריאדנה. פרוקריס">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">פְּרוֹקְרִיס</h3>
@@ -5178,7 +5201,7 @@
     <a class="entry-search-link" href="search.html?q=פרוקריס">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-proreus" data-id="proreus" data-letter="פ" data-cat="hosts" data-books="8" data-search="פרוראוס פרוראוס πρωρεύς אציל פאיאקי צעיר שהשתתף במשחקי האתלטיקה בסכריה. פרוראוס">
+<article class="entry-card" id="entry-proreus" data-id="proreus" data-letter="פ" data-cat="hosts" data-books="8" data-search="פרוראוס פרוראוס πρωρεύς πρωρευσ  אציל פאיאקי צעיר שהשתתף במשחקי האתלטיקה בסכריה. פרוראוס">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">פְּרוֹרֵאוּס</h3>
@@ -5199,7 +5222,7 @@
     <a class="entry-search-link" href="search.html?q=פרוראוס">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-priam" data-id="priam" data-letter="פ" data-cat="heroes" data-books="3,5,11,13,14" data-search="פריאמוס פריאמוס πρίαμος מלך טרויה הזקן בעת המלחמה ואביה של הנביאה קסנדרה (ושל הקטור, פאריס ודייפובוס). פריאמוס">
+<article class="entry-card" id="entry-priam" data-id="priam" data-letter="פ" data-cat="heroes" data-books="3,5,11,13,14" data-search="פריאמוס פריאמוס πρίαμος πριαμοσ  מלך טרויה הזקן בעת המלחמה ואביה של הנביאה קסנדרה (ושל הקטור, פאריס ודייפובוס). פריאמוס">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">פְּרִיאָמוֹס</h3>
@@ -5220,7 +5243,7 @@
     <a class="entry-search-link" href="search.html?q=פריאמוס">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-periboea" data-id="periboea" data-letter="פ" data-cat="mythic" data-books="7" data-search="פריבויה פריבויה περίβοια בתו הצעירה והיפה של אורימדון מלך הגיגנטים. התאחדה עם פוסידון וילדה את נאוסיתואוס, אביו של אלקינואוס. פריבויה">
+<article class="entry-card" id="entry-periboea" data-id="periboea" data-letter="פ" data-cat="mythic" data-books="7" data-search="פריבויה פריבויה περίβοια περιβοια  בתו הצעירה והיפה של אורימדון מלך הגיגנטים. התאחדה עם פוסידון וילדה את נאוסיתואוס, אביו של אלקינואוס. פריבויה">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">פֶּרִיבּוֹיָה</h3>
@@ -5241,7 +5264,7 @@
     <a class="entry-search-link" href="search.html?q=פריבויה">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-perimedes" data-id="perimedes" data-letter="פ" data-cat="heroes" data-books="11,12" data-search="פרימדס פרימדס περιμήδης אחד מרעיו הבולטים של אודיסאוס, המסייע לאורילוכוס להחזיק את הקורבנות בטקס הנקיה ולקשור את אודיסאוס לתורן מול הסירנות. פרימדס">
+<article class="entry-card" id="entry-perimedes" data-id="perimedes" data-letter="פ" data-cat="heroes" data-books="11,12" data-search="פרימדס פרימדס περιμήδης περιμηδησ  אחד מרעיו הבולטים של אודיסאוס, המסייע לאורילוכוס להחזיק את הקורבנות בטקס הנקיה ולקשור את אודיסאוס לתורן מול הסירנות. פרימדס">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">פֶּרִימֵדֵס</h3>
@@ -5262,7 +5285,7 @@
     <a class="entry-search-link" href="search.html?q=פרימדס">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-prymneus" data-id="prymneus" data-letter="פ" data-cat="hosts" data-books="8" data-search="פרימנאוס פרימנאוס πρυμνεύς אציל פאיאקי צעיר שהתחרה במשחקי האתלטיקה בחצר אלקינואוס. פרימנאוס">
+<article class="entry-card" id="entry-prymneus" data-id="prymneus" data-letter="פ" data-cat="hosts" data-books="8" data-search="פרימנאוס פרימנאוס πρυμνεύς πρυμνευσ  אציל פאיאקי צעיר שהתחרה במשחקי האתלטיקה בחצר אלקינואוס. פרימנאוס">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">פְּרִימְנֵאוּס</h3>
@@ -5283,7 +5306,7 @@
     <a class="entry-search-link" href="search.html?q=פרימנאוס">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-periclymenus" data-id="periclymenus" data-letter="פ" data-cat="underworld" data-books="11" data-search="פריקלימנוס פריקלימנוס περικλύμενος אחד מבניהם של נלאוס וכלוריס ואחיו הגאה של נסטור. פריקלימנוס">
+<article class="entry-card" id="entry-periclymenus" data-id="periclymenus" data-letter="פ" data-cat="underworld" data-books="11" data-search="פריקלימנוס פריקלימנוס περικλύμενος περικλυμενοσ  אחד מבניהם של נלאוס וכלוריס ואחיו הגאה של נסטור. פריקלימנוס">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">פֶּרִיקְלִימֶנוֹס</h3>
@@ -5304,7 +5327,7 @@
     <a class="entry-search-link" href="search.html?q=פריקלימנוס">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-perseus" data-id="perseus" data-letter="פ" data-cat="hosts" data-books="3" data-search="פרסאוס פרסאוס περσεύς אחד מבניו של נסטור מלך פילוס, האוחז בקערת דם הזבח בטקס לכבוד אתנה. פרסאוס">
+<article class="entry-card" id="entry-perseus" data-id="perseus" data-letter="פ" data-cat="hosts" data-books="3" data-search="פרסאוס פרסאוס περσεύς περσευσ  אחד מבניו של נסטור מלך פילוס, האוחז בקערת דם הזבח בטקס לכבוד אתנה. פרסאוס">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">פֶּרְסֵאוּס</h3>
@@ -5325,7 +5348,7 @@
     <a class="entry-search-link" href="search.html?q=פרסאוס">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-persephone" data-id="persephone" data-letter="פ" data-cat="gods" data-books="10,11" data-search="פרספונה פרספונה περσεφόνεια מלכת השאול האיומה ורעייתו של האדס. מעוררת את רוחות הנשים בפני אודיסאוס בשיר האחד־עשר ושומרת על תבונתו הצלולה של טירסיאס. פרספונה">
+<article class="entry-card" id="entry-persephone" data-id="persephone" data-letter="פ" data-cat="gods" data-books="10,11" data-search="פרספונה פרספונה περσεφόνεια περσεφονεια  מלכת השאול האיומה ורעייתו של האדס. מעוררת את רוחות הנשים בפני אודיסאוס בשיר האחד־עשר ושומרת על תבונתו הצלולה של טירסיאס. פרספונה">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">פֶּרְסֶפוֹנֶה</h3>
@@ -5353,7 +5376,7 @@
     <span class="letter-count" data-letter-count="ק">19 ערכים</span>
   </div>
   <div class="entries-grid">
-<article class="entry-card" id="entry-cadmus" data-id="cadmus" data-letter="ק" data-cat="underworld" data-books="5" data-search="קדמוס קדמוס κάδμος מלך קדום ואביה של אינו־לוקותאה (שעל שמו נקראים גם אנשי תבי ״קדמאים״). קדמוס">
+<article class="entry-card" id="entry-cadmus" data-id="cadmus" data-letter="ק" data-cat="underworld" data-books="5" data-search="קדמוס קדמוס κάδμος καδμοσ  מלך קדום ואביה של אינו־לוקותאה (שעל שמו נקראים גם אנשי תבי ״קדמאים״). קדמוס">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">קַדְמוֹס</h3>
@@ -5374,7 +5397,7 @@
     <a class="entry-search-link" href="search.html?q=קדמוס">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-ctimene" data-id="ctimene" data-letter="ק" data-cat="ithaca" data-books="15" data-search="קטימנה קטימנה κτιμένη אחותו הצעירה של אודיסאוס ובתם של לארטס ואנטיקליאה; גודלה יחד עם אומיוס ונישאה לאיש באי סאמה. קטימנה">
+<article class="entry-card" id="entry-ctimene" data-id="ctimene" data-letter="ק" data-cat="ithaca" data-books="15" data-search="קטימנה קטימנה κτιμένη κτιμενη  אחותו הצעירה של אודיסאוס ובתם של לארטס ואנטיקליאה; גודלה יחד עם אומיוס ונישאה לאיש באי סאמה. קטימנה">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">קְטִימֶנֵה</h3>
@@ -5395,7 +5418,7 @@
     <a class="entry-search-link" href="search.html?q=קטימנה">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-ctesius" data-id="ctesius" data-letter="ק" data-cat="hosts" data-books="15" data-search="קטסיוס (בן אורמנוס) קטסיוס κτήσιος ὀρμενίδης מלך שתי הערים באי סיריה ואביו המלכותי של אומיוס רועה החזירים. קטסיוס">
+<article class="entry-card" id="entry-ctesius" data-id="ctesius" data-letter="ק" data-cat="hosts" data-books="15" data-search="קטסיוס (בן אורמנוס) קטסיוס κτήσιος ὀρμενίδης κτησιοσ ορμενιδησ  מלך שתי הערים באי סיריה ואביו המלכותי של אומיוס רועה החזירים. קטסיוס">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">קְטֵסִיוֹס (בֶּן אוֹרְמֶנוֹס)</h3>
@@ -5416,7 +5439,7 @@
     <a class="entry-search-link" href="search.html?q=קטסיוס">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-cyclopes" data-id="cyclopes" data-letter="ק" data-cat="mythic" data-books="1,2,6,7,9,10,12" data-search="קיקלופים קיקלופים κύκλωπες ענקים פראיים חסרי חוק ואספות החיים במערות בודדות, ובראשם פוליפמוס. בעבר התנכלו לשכניהם הפאיאקים עד שאלה נמלטו לסכריה. קיקלופ קיקלופים">
+<article class="entry-card" id="entry-cyclopes" data-id="cyclopes" data-letter="ק" data-cat="mythic" data-books="1,2,6,7,9,10,12" data-search="קיקלופים קיקלופים κύκλωπες κυκλωπεσ  ענקים פראיים חסרי חוק ואספות החיים במערות בודדות, ובראשם פוליפמוס. בעבר התנכלו לשכניהם הפאיאקים עד שאלה נמלטו לסכריה. קיקלופ קיקלופים">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">קִיקְלוֹפִּים</h3>
@@ -5437,7 +5460,7 @@
     <a class="entry-search-link" href="search.html?q=קיקלופ">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-circe" data-id="circe" data-letter="ק" data-cat="mythic" data-books="8,9,10,11,12" data-search="קירקה קירקה κίρκη אלה־מכשפה אדירה באי איאיה, בת הליוס ואחות איטס. הפכה מחצית מרעי אודיסאוס לחזירים, אך משהכניע אותה אודיסאוס בעזרת עשב המולי התירה את הכישוף, אירחה אותו שנה שלמה והדריכה אותו במסעו לשאול ומול הסירנות וסקילה. קירקה קירקי">
+<article class="entry-card" id="entry-circe" data-id="circe" data-letter="ק" data-cat="mythic" data-books="8,9,10,11,12" data-search="קירקה קירקה κίρκη κιρκη  אלה־מכשפה אדירה באי איאיה, בת הליוס ואחות איטס. הפכה מחצית מרעי אודיסאוס לחזירים, אך משהכניע אותה אודיסאוס בעזרת עשב המולי התירה את הכישוף, אירחה אותו שנה שלמה והדריכה אותו במסעו לשאול ומול הסירנות וסקילה. קירקה קירקי">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">קִירְקֵה</h3>
@@ -5458,7 +5481,7 @@
     <a class="entry-search-link" href="search.html?q=קירקה">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-clytoneus" data-id="clytoneus" data-letter="ק" data-cat="hosts" data-books="8" data-search="קליטונאוס קליטונאוס κλυτόνηος בנו של המלך אלקינואוס ואלוף הריצה בקרב הפאיאקים. קליטונאוס">
+<article class="entry-card" id="entry-clytoneus" data-id="clytoneus" data-letter="ק" data-cat="hosts" data-books="8" data-search="קליטונאוס קליטונאוס κλυτόνηος κλυτονηοσ  בנו של המלך אלקינואוס ואלוף הריצה בקרב הפאיאקים. קליטונאוס">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">קְלִיטוֹנֵאוֹס</h3>
@@ -5479,7 +5502,7 @@
     <a class="entry-search-link" href="search.html?q=קליטונאוס">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-clitus" data-id="clitus" data-letter="ק" data-cat="mythic" data-books="15" data-search="קליטוס קליטוס κλεῖτος בנו יפה התואר של מנטיוס משושלת מלמפוס, שאאוס אלת השחר חטפה אותו מפני יופיו כדי שיחיה בקרב בני האלמוות. קליטוס">
+<article class="entry-card" id="entry-clitus" data-id="clitus" data-letter="ק" data-cat="mythic" data-books="15" data-search="קליטוס קליטוס κλεῖτος κλειτοσ  בנו יפה התואר של מנטיוס משושלת מלמפוס, שאאוס אלת השחר חטפה אותו מפני יופיו כדי שיחיה בקרב בני האלמוות. קליטוס">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">קְלֵיטוֹס</h3>
@@ -5500,7 +5523,7 @@
     <a class="entry-search-link" href="search.html?q=קליטוס">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-clytius" data-id="clytius" data-letter="ק" data-cat="ithaca" data-books="15" data-search="קליטיוס קליטיוס κλύτιος איש איתקה ואביו של פיראיוס, רעו הנאמן של טלמאכוס. קליטיוס">
+<article class="entry-card" id="entry-clytius" data-id="clytius" data-letter="ק" data-cat="ithaca" data-books="15" data-search="קליטיוס קליטיוס κλύτιος κλυτιοσ  איש איתקה ואביו של פיראיוס, רעו הנאמן של טלמאכוס. קליטיוס">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">קְלִיטִיוֹס</h3>
@@ -5521,7 +5544,7 @@
     <a class="entry-search-link" href="search.html?q=קליטיוס">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-clytemnestra" data-id="clytemnestra" data-letter="ק" data-cat="heroes" data-books="3,11" data-search="קליטמנסטרה קליטמנסטרה κλυταιμνήστρα אשת אגממנון, שנפלה בפיתויי איגיסתוס והייתה שותפה לרצח בעלה וקסנדרה בשובו מטרויה. אגממנון בשאול מציב את בגידתה בניגוד לנאמנותה של פנלופה. קליטמנסטרה קליטמניסטרה">
+<article class="entry-card" id="entry-clytemnestra" data-id="clytemnestra" data-letter="ק" data-cat="heroes" data-books="3,11" data-search="קליטמנסטרה קליטמנסטרה κλυταιμνήστρα κλυταιμνηστρα  אשת אגממנון, שנפלה בפיתויי איגיסתוס והייתה שותפה לרצח בעלה וקסנדרה בשובו מטרויה. אגממנון בשאול מציב את בגידתה בניגוד לנאמנותה של פנלופה. קליטמנסטרה קליטמניסטרה">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">קְלִיטַמְנֶסְטְרָה</h3>
@@ -5542,7 +5565,7 @@
     <a class="entry-search-link" href="search.html?q=קליטמנסטרה">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-clymene" data-id="clymene" data-letter="ק" data-cat="underworld" data-books="11" data-search="קלימנה קלימנה κλυμένη אחת מנשות הקדם האצילות הנזכרות בתהלוכת הנשים בשיר השאול. קלימנה">
+<article class="entry-card" id="entry-clymene" data-id="clymene" data-letter="ק" data-cat="underworld" data-books="11" data-search="קלימנה קלימנה κλυμένη κλυμενη  אחת מנשות הקדם האצילות הנזכרות בתהלוכת הנשים בשיר השאול. קלימנה">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">קְלִימֶנֵה</h3>
@@ -5563,7 +5586,7 @@
     <a class="entry-search-link" href="search.html?q=קלימנה">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-clymenus" data-id="clymenus" data-letter="ק" data-cat="hosts" data-books="3" data-search="קלימנוס קלימנוס κλύμενος אביה של אורידיקה, אשתו של נסטור מלך פילוס. קלימנוס">
+<article class="entry-card" id="entry-clymenus" data-id="clymenus" data-letter="ק" data-cat="hosts" data-books="3" data-search="קלימנוס קלימנוס κλύμενος κλυμενοσ  אביה של אורידיקה, אשתו של נסטור מלך פילוס. קלימנוס">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">קְלִימֵנוֹס</h3>
@@ -5584,7 +5607,7 @@
     <a class="entry-search-link" href="search.html?q=קלימנוס">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-calypso" data-id="calypso" data-letter="ק" data-cat="mythic" data-books="1,4,5,7,8,9,12" data-search="קליפסו קליפסו καλυψώ נימפה אלוהית בת אטלס, השוכנת באי המרוחק אוגיגיה. אספה אליה את אודיסאוס הניצול והחזיקה אותו אצלה שבע שנים בהבטחה לאלמוות, עד שצייתה לצו זאוס שהביא הרמס ועזרה לו לבנות רפסודה. קליפסו קאליפסו">
+<article class="entry-card" id="entry-calypso" data-id="calypso" data-letter="ק" data-cat="mythic" data-books="1,4,5,7,8,9,12" data-search="קליפסו קליפסו καλυψώ καλυψω  נימפה אלוהית בת אטלס, השוכנת באי המרוחק אוגיגיה. אספה אליה את אודיסאוס הניצול והחזיקה אותו אצלה שבע שנים בהבטחה לאלמוות, עד שצייתה לצו זאוס שהביא הרמס ועזרה לו לבנות רפסודה. קליפסו קאליפסו">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">קָלִיפְּסוֹ</h3>
@@ -5605,7 +5628,7 @@
     <a class="entry-search-link" href="search.html?q=קליפסו">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-castor" data-id="castor" data-letter="ק" data-cat="underworld" data-books="11" data-search="קסטור קסטור κάστωρ מאלף הסוסים, בנם של לדה וטינדראוס ואחיו התאום של פולידוקס; השניים חולקים חיים ואלמוות לסירוגין תחת האדמה. קסטור">
+<article class="entry-card" id="entry-castor" data-id="castor" data-letter="ק" data-cat="underworld" data-books="11" data-search="קסטור קסטור κάστωρ καστωρ  מאלף הסוסים, בנם של לדה וטינדראוס ואחיו התאום של פולידוקס; השניים חולקים חיים ואלמוות לסירוגין תחת האדמה. קסטור">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">קַסְטוֹר</h3>
@@ -5626,7 +5649,7 @@
     <a class="entry-search-link" href="search.html?q=קסטור">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-castor_hylacides" data-id="castor_hylacides" data-letter="ק" data-cat="hosts" data-books="14" data-search="קסטור בן הילאקס קסטור בן הילאקס κάστωρ ὑλακίδης אציל עשיר ומכובד בכרתים ב״שקר הכרתי״ הגדול שממציא אודיסאוס; כביכול אביו של הנודד מפילגש קנויה, אשר כיבד אותו כבניו החוקיים. ">
+<article class="entry-card" id="entry-castor_hylacides" data-id="castor_hylacides" data-letter="ק" data-cat="hosts" data-books="14" data-search="קסטור בן הילאקס קסטור בן הילאקס κάστωρ ὑλακίδης καστωρ υλακιδησ  אציל עשיר ומכובד בכרתים ב״שקר הכרתי״ הגדול שממציא אודיסאוס; כביכול אביו של הנודד מפילגש קנויה, אשר כיבד אותו כבניו החוקיים. ">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">קַסְטוֹר בֶּן הִילָאקְס</h3>
@@ -5647,7 +5670,7 @@
     <a class="entry-search-link" href="search.html?q=קסטור">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-cassandra" data-id="cassandra" data-letter="ק" data-cat="heroes" data-books="11" data-search="קסנדרה קסנדרה κασσάνδρα בתו היפה של פריאמוס מלך טרויה שנלקחה כשבויה בידי אגממנון ונרצחה לצדו במיקנה בידי קליטמנסטרה. קסנדרה">
+<article class="entry-card" id="entry-cassandra" data-id="cassandra" data-letter="ק" data-cat="heroes" data-books="11" data-search="קסנדרה קסנדרה κασσάνδρα κασσανδρα  בתו היפה של פריאמוס מלך טרויה שנלקחה כשבויה בידי אגממנון ונרצחה לצדו במיקנה בידי קליטמנסטרה. קסנדרה">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">קָסַנְדְּרָה</h3>
@@ -5668,7 +5691,7 @@
     <a class="entry-search-link" href="search.html?q=קסנדרה">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-creon" data-id="creon" data-letter="ק" data-cat="underworld" data-books="11" data-search="קראון קראון κρέων מלך תבי רם־הרוח ואביה של מגרה, אשת הרקלס. קראון">
+<article class="entry-card" id="entry-creon" data-id="creon" data-letter="ק" data-cat="underworld" data-books="11" data-search="קראון קראון κρέων κρεων  מלך תבי רם־הרוח ואביה של מגרה, אשת הרקלס. קראון">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">קְרֵאוֹן</h3>
@@ -5689,7 +5712,7 @@
     <a class="entry-search-link" href="search.html?q=קראון">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-cronus" data-id="cronus" data-letter="ק" data-cat="gods" data-books="1,3,8,9,10,11,12,13,14,15" data-search="קרונוס קרונוס κρόνος מנהיג הטיטאנים הקדום ואביהם של זאוס, פוסידון והאדס. זאוס מכונה תכופות בשירה ״בן־קרונוס״. קרונוס">
+<article class="entry-card" id="entry-cronus" data-id="cronus" data-letter="ק" data-cat="gods" data-books="1,3,8,9,10,11,12,13,14,15" data-search="קרונוס קרונוס κρόνος κρονοσ  מנהיג הטיטאנים הקדום ואביהם של זאוס, פוסידון והאדס. זאוס מכונה תכופות בשירה ״בן־קרונוס״. קרונוס">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">קְרוֹנוֹס</h3>
@@ -5710,7 +5733,7 @@
     <a class="entry-search-link" href="search.html?q=קרונוס">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-crataeis" data-id="crataeis" data-letter="ק" data-cat="mythic" data-books="12" data-search="קרטאיס קרטאיס κράταιϊς ״האדירה״, אמה של המפלצת סקילה; קירקה מייעצת לאודיסאוס להזעיק אותה אם תנסה סקילה לתקוף שוב. קרטאיס">
+<article class="entry-card" id="entry-crataeis" data-id="crataeis" data-letter="ק" data-cat="mythic" data-books="12" data-search="קרטאיס קרטאיס κράταιϊς κραταιισ  ״האדירה״, אמה של המפלצת סקילה; קירקה מייעצת לאודיסאוס להזעיק אותה אם תנסה סקילה לתקוף שוב. קרטאיס">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">קְרָטַאיִס</h3>
@@ -5731,7 +5754,7 @@
     <a class="entry-search-link" href="search.html?q=קרטאיס">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-cretheus" data-id="cretheus" data-letter="ק" data-cat="underworld" data-books="11" data-search="קרתאוס קרתאוס κρηθεύς בן איולוס ובעלה של טירו, אבי איסון, פרס ואמיתאון. קרתאוס">
+<article class="entry-card" id="entry-cretheus" data-id="cretheus" data-letter="ק" data-cat="underworld" data-books="11" data-search="קרתאוס קרתאוס κρηθεύς κρηθευσ  בן איולוס ובעלה של טירו, אבי איסון, פרס ואמיתאון. קרתאוס">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">קְרֵתֵאוּס</h3>
@@ -5759,7 +5782,7 @@
     <span class="letter-count" data-letter-count="ר">1 ערכים</span>
   </div>
   <div class="entries-grid">
-<article class="entry-card" id="entry-rhadamanthus" data-id="rhadamanthus" data-letter="ר" data-cat="underworld" data-books="4" data-search="רדמנתוס רדמנתוס ῥαδάμανθυς בן זאוס ואירופה ואחי מינוס, ה״זהוב־השיער״ המושל בשדות האליזיון שבקצה הארץ. הפאיאקים הסיעו אותו בספינתם עד אובויה כדי לצפות בענק טיטיוס. רדמנתוס">
+<article class="entry-card" id="entry-rhadamanthus" data-id="rhadamanthus" data-letter="ר" data-cat="underworld" data-books="4" data-search="רדמנתוס רדמנתוס ῥαδάμανθυς ραδαμανθυσ  בן זאוס ואירופה ואחי מינוס, ה״זהוב־השיער״ המושל בשדות האליזיון שבקצה הארץ. הפאיאקים הסיעו אותו בספינתם עד אובויה כדי לצפות בענק טיטיוס. רדמנתוס">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">רָדָמַנְתּוּס</h3>
@@ -5787,7 +5810,7 @@
     <span class="letter-count" data-letter-count="ת">8 ערכים</span>
   </div>
   <div class="entries-grid">
-<article class="entry-card" id="entry-theoclymenus" data-id="theoclymenus" data-letter="ת" data-cat="hosts" data-books="15" data-search="תאוקלימנוס תאוקלימנוס θεοκλύμενος חוזה נמלט מארגוס, בנו של פוליפידס וצאצא מלמפוס, המבקש חסות מטלמאכוס בחוף פילוס ומנבא מלכות נצחית לבית אודיסאוס באיתקה. תאוקלימנוס">
+<article class="entry-card" id="entry-theoclymenus" data-id="theoclymenus" data-letter="ת" data-cat="hosts" data-books="15" data-search="תאוקלימנוס תאוקלימנוס θεοκλύμενος θεοκλυμενοσ  חוזה נמלט מארגוס, בנו של פוליפידס וצאצא מלמפוס, המבקש חסות מטלמאכוס בחוף פילוס ומנבא מלכות נצחית לבית אודיסאוס באיתקה. תאוקלימנוס">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">תֵאוֹקְלִימֶנוֹס</h3>
@@ -5808,7 +5831,7 @@
     <a class="entry-search-link" href="search.html?q=תאוקלימנוס">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-thoon" data-id="thoon" data-letter="ת" data-cat="hosts" data-books="8" data-search="תואון תואון θόων אציל פאיאקי צעיר שהתחרה במשחקים בחצר אלקינואוס. תואון">
+<article class="entry-card" id="entry-thoon" data-id="thoon" data-letter="ת" data-cat="hosts" data-books="8" data-search="תואון תואון θόων θοων  אציל פאיאקי צעיר שהתחרה במשחקים בחצר אלקינואוס. תואון">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">תּוֹאוֹן</h3>
@@ -5829,7 +5852,7 @@
     <a class="entry-search-link" href="search.html?q=תואון">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-thoosa" data-id="thoosa" data-letter="ת" data-cat="mythic" data-books="1" data-search="תואוסה תואוסה θόωσα נימפת ים ובתו של פורקיס, שהתאחדה עם פוסידון במערות חלולות וילדה את הקיקלופ פוליפמוס. תואוסה">
+<article class="entry-card" id="entry-thoosa" data-id="thoosa" data-letter="ת" data-cat="mythic" data-books="1" data-search="תואוסה תואוסה θόωσα θοωσα  נימפת ים ובתו של פורקיס, שהתאחדה עם פוסידון במערות חלולות וילדה את הקיקלופ פוליפמוס. תואוסה">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">תּוֹאוֹסָה</h3>
@@ -5850,7 +5873,7 @@
     <a class="entry-search-link" href="search.html?q=תואוסה">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-thoas" data-id="thoas" data-letter="ת" data-cat="heroes" data-books="14" data-search="תואס תואס θόας בן אנדרימון ומנהיג האיטולים במלחמת טרויה. במשל הגלימה של אודיסאוס הוא מזנק בשליחות אל הספינות ומשאיר מאחור את גלימת הארגמן שלו. תואס">
+<article class="entry-card" id="entry-thoas" data-id="thoas" data-letter="ת" data-cat="heroes" data-books="14" data-search="תואס תואס θόας θοασ  בן אנדרימון ומנהיג האיטולים במלחמת טרויה. במשל הגלימה של אודיסאוס הוא מזנק בשליחות אל הספינות ומשאיר מאחור את גלימת הארגמן שלו. תואס">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">תּוֹאַס</h3>
@@ -5871,7 +5894,7 @@
     <a class="entry-search-link" href="search.html?q=תואס">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-thon" data-id="thon" data-letter="ת" data-cat="hosts" data-books="4" data-search="תון תון θῶν מושל ואציל מצרי, בעלה של פולידמנה שהעניקה להלנה סמי מרפא ממצרים. תון">
+<article class="entry-card" id="entry-thon" data-id="thon" data-letter="ת" data-cat="hosts" data-books="4" data-search="תון תון θῶν θων  מושל ואציל מצרי, בעלה של פולידמנה שהעניקה להלנה סמי מרפא ממצרים. תון">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">תּוֹן</h3>
@@ -5892,7 +5915,7 @@
     <a class="entry-search-link" href="search.html?q=תון">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-thyestes" data-id="thyestes" data-letter="ת" data-cat="heroes" data-books="4" data-search="תיאסטס תיאסטס θυέστης אחיו היריב של אטראוס ואביו של איגיסתוס, שבארצו ארב איגיסתוס לאגממנון. תיאסטס">
+<article class="entry-card" id="entry-thyestes" data-id="thyestes" data-letter="ת" data-cat="heroes" data-books="4" data-search="תיאסטס תיאסטס θυέστης θυεστησ  אחיו היריב של אטראוס ואביו של איגיסתוס, שבארצו ארב איגיסתוס לאגממנון. תיאסטס">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">תִּיאֶסְטֵס</h3>
@@ -5913,7 +5936,7 @@
     <a class="entry-search-link" href="search.html?q=תיאסטס">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-themis" data-id="themis" data-letter="ת" data-cat="gods" data-books="2" data-search="תמיס תמיס θέμις אלת הצדק, הסדר הטבעי ואספות העם, המכנסת ומפזרת את מושבי בני האדם; בשמה פונה טלמאכוס אל תושבי איתקה. תמיס">
+<article class="entry-card" id="entry-themis" data-id="themis" data-letter="ת" data-cat="gods" data-books="2" data-search="תמיס תמיס θέμις θεμισ  אלת הצדק, הסדר הטבעי ואספות העם, המכנסת ומפזרת את מושבי בני האדם; בשמה פונה טלמאכוס אל תושבי איתקה. תמיס">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">תֶּמִיס</h3>
@@ -5934,7 +5957,7 @@
     <a class="entry-search-link" href="search.html?q=תמיס">🔍 כל המופעים בחיפוש</a>
   </div>
 </article>
-<article class="entry-card" id="entry-theseus" data-id="theseus" data-letter="ת" data-cat="underworld" data-books="11" data-search="תסאוס תסאוס θησεύς גיבור אתונה המהולל, שניסה להביא את אריאדנה מכרתים וירד לשאול עם רעו פיריתואוס. אודיסאוס מייחל לראותו בשאול אך נסוג מאימת הגורגונה. תסאוס">
+<article class="entry-card" id="entry-theseus" data-id="theseus" data-letter="ת" data-cat="underworld" data-books="11" data-search="תסאוס תסאוס θησεύς θησευσ  גיבור אתונה המהולל, שניסה להביא את אריאדנה מכרתים וירד לשאול עם רעו פיריתואוס. אודיסאוס מייחל לראותו בשאול אך נסוג מאימת הגורגונה. תסאוס">
   <div class="entry-head">
     <div class="entry-title-group">
       <h3 class="entry-name">תֵּסֵאוּס</h3>
@@ -5961,7 +5984,7 @@
 
     <div class="page-footer-links">
       <a class="footer-nav-link" href="index.html">→ חזרה לשער הספר (דף הבית)</a>
-      <a class="footer-nav-link" href="places.html">למעבר אל מפתח המקומות והאתרים ←</a>
+      <div class="footer-other-indexes"><a class="footer-nav-link" href="places.html">מפתח המקומות והאתרים ←</a> · <a class="footer-nav-link" href="terms.html">מפתח המונחים המיתולוגיים ←</a></div>
     </div>
   </main>
 
@@ -6078,6 +6101,6 @@
       if (sp.get('q') || sp.get('book')) applyFilters();
     })();
   </script>
-  <script src="assets/js/site-nav.js?v=16" data-root=""></script>
+  <script src="assets/js/site-nav.js?v=17" data-root=""></script>
 </body>
 </html>
