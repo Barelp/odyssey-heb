@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://barelp.github.io/odyssey-heb/sitemap.xml
