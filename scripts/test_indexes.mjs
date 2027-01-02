@@ -83,7 +83,7 @@ for (const [label, db, htmlFile, jsonFile, isTerms] of [
     const html = fs.readFileSync(path.join(ROOT, htmlFile), 'utf8');
     assert.match(html, /<html dir="rtl" lang="he">/);
     assert.ok(!/\bfetch\s*\(/.test(html), `${htmlFile} must not call fetch()`);
-    assert.ok(html.includes('site-nav.js?v=20'), `${htmlFile} must load site-nav.js?v=20`);
+    assert.ok(html.includes('site-nav.js?v=21'), `${htmlFile} must load site-nav.js?v=21`);
     assert.ok(html.includes('href="names.html"'), `${htmlFile} must link to names.html`);
     assert.ok(html.includes('href="places.html"'), `${htmlFile} must link to places.html`);
     assert.ok(html.includes('href="terms.html"'), `${htmlFile} must link to terms.html`);
