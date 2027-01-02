@@ -1065,7 +1065,7 @@
       <h3>תוכן העניינים — ניווט מהיר</h3>
       <button class="ody-drawer-close" type="button" aria-label="סגור">✕</button>
     </div>
-    <a href="${root}index.html" data-rel="index.html"><strong>שער הספר (דף הבית)</strong></a>
+    <a href="${root}index.html" data-rel="index.html"><strong>🏠 שער הספר (דף הבית)</strong></a>
     <a href="${root}search.html" data-rel="search.html"><strong>🔍 חיפוש בשירה ובביאורים</strong></a>
     <div class="ody-drawer-section" id="odyGuidesContainer"></div>
     <div class="ody-drawer-toolbar">

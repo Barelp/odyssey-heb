@@ -83,7 +83,7 @@ for (const [label, db, htmlFile, jsonFile, isTerms] of [
     const html = fs.readFileSync(path.join(ROOT, htmlFile), 'utf8');
     assert.match(html, /<html dir="rtl" lang="he">/);
     assert.ok(!/\bfetch\s*\(/.test(html), `${htmlFile} must not call fetch()`);
-    assert.ok(html.includes('site-nav.js?v=19'), `${htmlFile} must load site-nav.js?v=19`);
+    assert.ok(html.includes('site-nav.js?v=20'), `${htmlFile} must load site-nav.js?v=20`);
     assert.ok(html.includes('href="names.html"'), `${htmlFile} must link to names.html`);
     assert.ok(html.includes('href="places.html"'), `${htmlFile} must link to places.html`);
     assert.ok(html.includes('href="terms.html"'), `${htmlFile} must link to terms.html`);
@@ -323,6 +323,7 @@ test('סנכרון ניווט: פריט "מפתחות" אחד בתפריט הצ�
   assert.ok(indexHtml.includes('href="terms.html"'), 'index.html TOC must link to terms.html');
 
   const navJs = fs.readFileSync(path.join(ROOT, 'assets/js/site-nav.js'), 'utf8');
+  assert.ok(navJs.includes('<strong>🏠 שער הספר (דף הבית)</strong>'), 'site-nav.js must include home icon for Home item');
   assert.ok(navJs.includes('"slug": "indexes"'), 'site-nav.js must include single indexes group');
   assert.ok(navJs.includes('"title": "מַפְתְּחוֹת"'), 'site-nav.js must label the group מַפְתְּחוֹת');
   assert.ok(!navJs.includes('"slug": "names"'), 'site-nav.js must NOT have separate top-level names item');
