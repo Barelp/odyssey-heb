@@ -13,12 +13,13 @@
 - `assets/js/site-nav.js` — תפריט ניווט צף (תוכן העניינים + כפתור חיפוש אוניברסלי) עם נתוני תוכן העניינים מוטמעים ישירות בקובץ (מסונכרן עם `data/toc.json` ו־`index.html`)
 - `assets/js/hebrew-morph.js`, `assets/js/search-engine.js`, `assets/js/search-index.js` — מנוע החיפוש המורפולוגי ובסיס הנתונים
 - `scripts/build_search_index.py` ו־`scripts/hebrew_morph_data.json` — כלי בניית אינדקס החיפוש (ללא תלויות חיצוניות)
-- `sitemap.xml`, `robots.txt` ו־`scripts/build_sitemap.py` — מפת האתר למנועי חיפוש וסקריפט היצירה האוטומטית שלה
+- `sitemap.xml`, `robots.txt`, `scripts/build_sitemap.py` ו־`scripts/build_seo_tags.py` — מפת האתר, תגיות SEO/JSON-LD וסקריפטי הבנייה האוטומטיים
 - `.nojekyll` — מבטיח הגשה ישירה ב־GitHub Pages ללא עיבוד Jekyll
 
-## עדכון אינדקס החיפוש ומפת האתר (בעת הוספת שירים או עמודים חדשים)
+## עדכון אינדקס החיפוש, תגיות SEO ומפת האתר (בעת הוספת שירים או עמודים חדשים)
 ```bash
 python3 scripts/build_search_index.py
+python3 scripts/build_seo_tags.py
 python3 scripts/build_sitemap.py
 ```
 

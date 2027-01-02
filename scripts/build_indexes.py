@@ -909,14 +909,64 @@ def render_html(dataset: dict, kind: str) -> str:
         for href, lbl in cfg["other_links"]
     )
     plain_title = strip_nikkud(meta["title"])
+    full_title = f"{plain_title} — האודיסאה להומרוס (מהדורה מבוארת)"
+    page_url = f"https://barelp.github.io/odyssey-heb/{page_file}"
+    og_image = "https://barelp.github.io/odyssey-heb/assets/images/og-cover.jpg"
+    seo_ld = {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "CollectionPage",
+                "@id": f"{page_url}#webpage",
+                "url": page_url,
+                "name": full_title,
+                "description": meta["subtitle"],
+                "inLanguage": "he",
+                "isPartOf": {"@id": "https://barelp.github.io/odyssey-heb/#website"},
+                "about": {"@id": "https://barelp.github.io/odyssey-heb/#book"},
+            },
+            {
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                    {
+                        "@type": "ListItem",
+                        "position": 1,
+                        "name": "האודיסאה להומרוס",
+                        "item": "https://barelp.github.io/odyssey-heb/",
+                    },
+                    {
+                        "@type": "ListItem",
+                        "position": 2,
+                        "name": plain_title,
+                        "item": page_url,
+                    },
+                ],
+            },
+        ],
+    }
+    seo_ld_json = json.dumps(seo_ld, ensure_ascii=False, indent=2).replace("</", "<\\/")
     return f'''<!DOCTYPE html>
 <html dir="rtl" lang="he">
 <head>
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>{html.escape(plain_title)} — האודיסאה להומרוס (מהדורה מבוארת)</title>
+  <title>{html.escape(full_title)}</title>
   <meta name="description" content="{html.escape(meta['subtitle'])}"/>
-  <link rel="canonical" href="https://barelp.github.io/odyssey-heb/{page_file}"/>
+  <link rel="canonical" href="{page_url}"/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:locale" content="he_IL"/>
+  <meta property="og:site_name" content="האודיסאה להומרוס"/>
+  <meta property="og:url" content="{page_url}"/>
+  <meta property="og:title" content="{html.escape(full_title)}"/>
+  <meta property="og:description" content="{html.escape(meta['subtitle'])}"/>
+  <meta property="og:image" content="{og_image}"/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <meta name="twitter:title" content="{html.escape(full_title)}"/>
+  <meta name="twitter:description" content="{html.escape(meta['subtitle'])}"/>
+  <meta name="twitter:image" content="{og_image}"/>
+  <script type="application/ld+json">
+{seo_ld_json}
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""/>
   <link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;700;900&amp;family=Heebo:wght@300;400;500;700&amp;display=swap" rel="stylesheet"/>

@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import datetime
 import json
+import re
 import subprocess
 import sys
 import xml.etree.ElementTree as ET
@@ -29,6 +30,7 @@ OUT_SITEMAP_PATH = ROOT / "sitemap.xml"
 BASE_URL = "https://barelp.github.io/odyssey-heb/"
 
 SITEMAP_NS = "http://www.sitemaps.org/schemas/sitemap/0.9"
+GOOGLE_VERIFICATION_RE = re.compile(r"^google[0-9a-f]+\.html$")
 
 
 def get_git_lastmod_map() -> Dict[str, str]:
@@ -136,6 +138,8 @@ def check_unlisted_html(listed_paths: set[str]) -> List[str]:
     for html_file in sorted(ROOT.rglob("*.html")):
         rel = html_file.relative_to(ROOT).as_posix()
         if rel.startswith(".") or "/." in rel:
+            continue
+        if GOOGLE_VERIFICATION_RE.match(rel):
             continue
         if rel not in listed_paths:
             unlisted.append(rel)

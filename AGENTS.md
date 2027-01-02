@@ -35,7 +35,9 @@ https://barelp.github.io/odyssey-heb/
     2. מוסיפים ל־`data/characters.json`, `data/places.json` ו־`data/terms.json` כל דמות, מקום או מונח מיתולוגי חדש (שם מנוקד + הסבר קצר ללא ניקוד; בשמות דו־משמעיים משתמשים ב־`pointedForms` או `excludePhrases` למניעת התאמות שווא).
     3. מריצים מחדש `python3 scripts/build_indexes.py` ומאמתים תקינות באמצעות `node scripts/test_indexes.mjs` (ובנוסף מריצים `python3 scripts/build_search_index.py` ו־`node scripts/test_search.mjs`).
   - קישורים למפתחות נמצאים בתפריט/תוכן העניינים בלבד (`assets/js/site-nav.js`, `data/toc.json`, ואזור תוכן העניינים ב־`index.html`), ולא בבאנרים העליונים.
-- **מפת אתר וקידום במנועי חיפוש (SEO):**
+- **מפת אתר, תגיות SEO ואימות Google:**
   - קובץ מפת האתר `sitemap.xml` נוצר אוטומטית ע״י `python3 scripts/build_sitemap.py` מתוך `data/toc.json` והיסטוריית `git`, וקובץ `robots.txt` מפנה אליו.
-  - בכל הוספת שיר, עמוד או עדכון ב־`data/toc.json`, יש להריץ מחדש `python3 scripts/build_sitemap.py` כדי לסנכרן את `sitemap.xml`.
+  - תגיות `meta description`, `canonical`, Open Graph, Twitter Card ונתונים מובנים (`JSON-LD`) מנוהלות אוטומטית ע״י `python3 scripts/build_seo_tags.py` (ועבור עמודי המפתחות ע״י `scripts/build_indexes.py`).
+  - קובץ אימות Google Search Console בשורש המאגר (`googled31e83bf5bb8de1e.html`) חייב להישאר ללא שינוי ומוחרג אוטומטית מ־`sitemap.xml`.
+  - בכל הוספת שיר, עמוד או עדכון ב־`data/toc.json`, יש להריץ גם `python3 scripts/build_seo_tags.py` וגם `python3 scripts/build_sitemap.py`.
 
