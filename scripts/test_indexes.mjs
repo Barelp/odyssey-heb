@@ -83,7 +83,7 @@ for (const [label, db, htmlFile, jsonFile, isTerms] of [
     const html = fs.readFileSync(path.join(ROOT, htmlFile), 'utf8');
     assert.match(html, /<html dir="rtl" lang="he">/);
     assert.ok(!/\bfetch\s*\(/.test(html), `${htmlFile} must not call fetch()`);
-    assert.ok(html.includes('site-nav.js?v=21'), `${htmlFile} must load site-nav.js?v=21`);
+    assert.ok(html.includes('site-nav.js?v=22'), `${htmlFile} must load site-nav.js?v=22`);
     assert.ok(html.includes('href="names.html"'), `${htmlFile} must link to names.html`);
     assert.ok(html.includes('href="places.html"'), `${htmlFile} must link to places.html`);
     assert.ok(html.includes('href="terms.html"'), `${htmlFile} must link to terms.html`);
@@ -343,6 +343,16 @@ test('סנכרון ניווט: פריט "מפתחות" אחד בתפריט הצ�
   );
   const indexSectionPaths = (indexesGuide.sections || []).map((s) => s.path);
   assert.deepEqual(indexSectionPaths, ['names.html', 'places.html', 'terms.html']);
+
+  assert.ok(navJs.includes('"slug": "appendices"'), 'site-nav.js must include appendices group');
+  assert.ok(navJs.includes('"title": "נִסְפָּחִים"'), 'site-nav.js must label the group נִסְפָּחִים');
+  assert.ok(navJs.includes('"path": "iliad.html"'), 'site-nav.js must include iliad.html');
+
+  const appendicesGuide = toc.guides.find((g) => g.slug === 'appendices');
+  assert.ok(appendicesGuide, 'data/toc.json must include appendices guide');
+  assert.equal(appendicesGuide.title, 'נִסְפָּחִים');
+  assert.equal(appendicesGuide.path, 'iliad.html');
+  assert.ok(indexHtml.includes('href="iliad.html"'), 'index.html TOC must link to iliad.html');
 });
 
 console.log(

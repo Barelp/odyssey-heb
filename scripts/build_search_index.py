@@ -690,11 +690,13 @@ def discover_sources() -> Tuple[List[dict], List[Tuple[str, int, int, str, str]]
     books_meta: List[dict] = []
     source_files: List[Tuple[str, int, int, str, str]] = []
 
-    # מבוא כללי ואודות (book_num = 0)
+    # מבוא כללי, אודות ונספחים (book_num = 0)
     if (ROOT / "intro.html").exists():
         source_files.append(("intro.html", 0, 0, "מבוא כללי לאודיסאה", "prose"))
     if (ROOT / "about.html").exists():
         source_files.append(("about.html", 0, 0, "אודות המהדורה והתרגום", "prose"))
+    if (ROOT / "iliad.html").exists():
+        source_files.append(("iliad.html", 0, 0, "נספח: האיליאדה — האפוס המקביל", "prose"))
 
     for bnum in sorted(toc_books.keys()):
         b = toc_books[bnum]

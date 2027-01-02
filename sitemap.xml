@@ -37,6 +37,12 @@
     <priority>0.85</priority>
   </url>
   <url>
+    <loc>https://barelp.github.io/odyssey-heb/iliad.html</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
     <loc>https://barelp.github.io/odyssey-heb/search.html</loc>
     <lastmod>2027-01-02</lastmod>
     <changefreq>monthly</changefreq>

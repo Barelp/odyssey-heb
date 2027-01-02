@@ -36,7 +36,7 @@ TOC_PATH = ROOT / "data" / "toc.json"
 CHARS_PATH = ROOT / "data" / "characters.json"
 PLACES_PATH = ROOT / "data" / "places.json"
 TERMS_PATH = ROOT / "data" / "terms.json"
-SITE_NAV_VERSION = "21"
+SITE_NAV_VERSION = "22"
 
 NIKKUD_RE = re.compile(r"[\u0591-\u05BD\u05BF\u05C1-\u05C2\u05C4-\u05C5\u05C7]")
 DAGESH_RE = re.compile(r"[\u05BC\u05BF]")

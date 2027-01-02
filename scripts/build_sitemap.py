@@ -98,6 +98,7 @@ def collect_entries() -> List[Tuple[str, str, str, str]]:
     guide_defaults: Dict[str, Tuple[str, str]] = {
         "intro.html": ("monthly", "0.9"),
         "about.html": ("monthly", "0.7"),
+        "iliad.html": ("monthly", "0.85"),
         "names.html": ("weekly", "0.85"),
         "places.html": ("weekly", "0.85"),
         "terms.html": ("weekly", "0.85"),

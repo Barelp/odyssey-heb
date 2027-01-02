@@ -262,7 +262,6 @@ def main() -> int:
     intro_title = "מבוא כללי לאודיסאה — האודיסאה להומרוס (מהדורה מבוארת)"
     intro_desc = (
         "מבוא כללי לאודיסאה להומרוס: תקציר מסע השיבה של אודיסאוס, "
-        "האיליאדה — האפוס המקביל, הקשר בין האפוסים ותקציר העלילה, "
         "סוגי הישויות בסדר הקוסמי, השאול (האדס), טרויה ואיתקה, "
         "מפת הזירה ההומרית וביטויים מן האודיסאה."
     )
@@ -295,6 +294,48 @@ def main() -> int:
     )
     if process_file("intro.html", intro_block, r"</title>"):
         updated_count += 1
+
+    # 2b. iliad.html (נספח: האיליאדה — האפוס המקביל)
+    if (ROOT / "iliad.html").is_file():
+        total_count += 1
+        iliad_url = BASE_URL + "iliad.html"
+        iliad_title = "האיליאדה: האפוס המקביל — נספח לאודיסאה להומרוס"
+        iliad_desc = (
+            "נספח על האיליאדה להומרוס, האפוס המקביל לאודיסאה: הקשר בין שתי היצירות, "
+            "טבלת השוואה בין האיליאדה לאודיסאה ותקציר מלא של 24 שירי האיליאדה."
+        )
+        iliad_ld = {
+            "@context": "https://schema.org",
+            "@graph": [
+                {
+                    "@type": "Article",
+                    "@id": f"{iliad_url}#article",
+                    "url": iliad_url,
+                    "headline": iliad_title,
+                    "description": iliad_desc,
+                    "inLanguage": "he",
+                    "image": OG_IMAGE,
+                    "isPartOf": {"@id": f"{BASE_URL}#website"},
+                    "about": {"@id": f"{BASE_URL}#book"},
+                },
+                breadcrumb_ld(
+                    [
+                        (SITE_NAME, BASE_URL),
+                        ("נספחים: האיליאדה — האפוס המקביל", iliad_url),
+                    ]
+                ),
+            ],
+        }
+        iliad_block = render_meta_block(
+            url=iliad_url,
+            title=iliad_title,
+            description=iliad_desc,
+            og_type="article",
+            ld_data=iliad_ld,
+            indent="  ",
+        )
+        if process_file("iliad.html", iliad_block, r"</title>"):
+            updated_count += 1
 
     # 3. about.html
     total_count += 1
